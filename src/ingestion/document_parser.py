@@ -1,0 +1,1 @@
+"""Document parser — implementation pending."""

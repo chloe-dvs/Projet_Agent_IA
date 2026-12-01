@@ -1,0 +1,9 @@
+
+# Course Planning Tutor
+.venv/
+__pycache__/
+.env
+.pytest_cache/
+data/students/
+data/academic/chromadb/
+logs/

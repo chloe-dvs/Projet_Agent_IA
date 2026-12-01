@@ -1,0 +1,1 @@
+"""Schedule view — implementation pending."""

@@ -1,0 +1,1 @@
+"""Academic extraction — implementation pending."""

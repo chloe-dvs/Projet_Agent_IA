@@ -1,0 +1,16 @@
+langchain
+langchain-core
+langchain-ollama
+langchain-chroma
+langchain-text-splitters
+langgraph
+chromadb
+pydantic
+pypdf
+pandas
+openpyxl
+icalendar
+recurring-ical-events
+streamlit
+python-dotenv
+pytest
