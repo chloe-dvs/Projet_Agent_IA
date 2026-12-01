@@ -1,1 +1,139 @@
-"""Tests to implement."""
+from datetime import date, datetime, time
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from src.schemas import (
+    CalendarEvent,
+    Exam,
+    StudentPreferences,
+    Unavailability,
+)
+from src.tools.calendar_tools import (
+    calculate_available_slots,
+    merge_busy_intervals,
+    parse_personal_calendar,
+)
+
+TZ = ZoneInfo("Europe/Paris")
+
+
+def _make_preferences(**overrides) -> StudentPreferences:
+    defaults = {
+        "selected_modules": ["BAYES"],
+        "start_date": date(2026, 12, 2),
+        "end_date": date(2026, 12, 2),
+        "earliest_time": time(8, 0),
+        "latest_time": time(22, 0),
+        "session_duration": 60,
+        "allow_weekend": True,
+    }
+    defaults.update(overrides)
+    return StudentPreferences(**defaults)
+
+
+def test_parse_personal_calendar_with_recurrence(tmp_path: Path):
+    ics_content = "\r\n".join([
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//GRP04//CoursePlanningTutor//FR",
+        "BEGIN:VEVENT",
+        "SUMMARY:Entraînement sport",
+        "DTSTART:20261201T180000",
+        "DTEND:20261201T190000",
+        "RRULE:FREQ=WEEKLY;COUNT=2",
+        "END:VEVENT",
+        "END:VCALENDAR",
+    ])
+    ics_file = tmp_path / "perso.ics"
+    ics_file.write_text(ics_content, encoding="utf-8")
+
+    events = parse_personal_calendar(
+        str(ics_file),
+        start_date=date(2026, 12, 1),
+        end_date=date(2026, 12, 10),
+    )
+
+    assert len(events) == 2
+    assert events[0].title == "Entraînement sport"
+    assert events[0].start == datetime(2026, 12, 1, 18, 0, tzinfo=TZ)
+    assert events[1].start == datetime(2026, 12, 8, 18, 0, tzinfo=TZ)
+
+
+def test_merge_busy_intervals():
+    prefs = _make_preferences(
+        unavailability=[
+            Unavailability(date=date(2026, 12, 2), all_day=False, start=time(12, 0), end=time(13, 30))
+        ]
+    )
+    academic = [
+        CalendarEvent(
+            title="Cours IA",
+            start=datetime(2026, 12, 2, 10, 0, tzinfo=TZ),
+            end=datetime(2026, 12, 2, 12, 30, tzinfo=TZ),
+            source="academic",
+        )
+    ]
+    exams = [
+        Exam(module_id="BAYES", start=datetime(2026, 12, 2, 15, 0, tzinfo=TZ), end=None)
+    ]
+
+    merged = merge_busy_intervals(academic, exams, [], prefs)
+
+    # 10h-12h30 et 12h-13h30 fusionnent en 10h-13h30 ; l'examen dure 2h par défaut (15h-17h)
+    assert merged == [
+        (datetime(2026, 12, 2, 10, 0, tzinfo=TZ), datetime(2026, 12, 2, 13, 30, tzinfo=TZ)),
+        (datetime(2026, 12, 2, 15, 0, tzinfo=TZ), datetime(2026, 12, 2, 17, 0, tzinfo=TZ)),
+    ]
+
+
+def test_calculate_available_slots_doc_example():
+    # Exemple du document : cours 8h-16h, RDV 16h-17h, sport 18h-19h, fin autorisée 22h
+    prefs = _make_preferences()
+    academic = [
+        CalendarEvent(
+            title="Cours",
+            start=datetime(2026, 12, 2, 8, 0, tzinfo=TZ),
+            end=datetime(2026, 12, 2, 16, 0, tzinfo=TZ),
+            source="academic",
+        )
+    ]
+    personal = [
+        CalendarEvent(
+            title="Rendez-vous",
+            start=datetime(2026, 12, 2, 16, 0, tzinfo=TZ),
+            end=datetime(2026, 12, 2, 17, 0, tzinfo=TZ),
+            source="personal",
+        ),
+        CalendarEvent(
+            title="Sport",
+            start=datetime(2026, 12, 2, 18, 0, tzinfo=TZ),
+            end=datetime(2026, 12, 2, 19, 0, tzinfo=TZ),
+            source="personal",
+        ),
+    ]
+
+    busy = merge_busy_intervals(academic, [], personal, prefs)
+    slots = calculate_available_slots(busy, prefs)
+
+    assert len(slots) == 2
+    assert (slots[0].start, slots[0].end) == (
+        datetime(2026, 12, 2, 17, 0, tzinfo=TZ),
+        datetime(2026, 12, 2, 18, 0, tzinfo=TZ),
+    )
+    assert (slots[1].start, slots[1].end) == (
+        datetime(2026, 12, 2, 19, 0, tzinfo=TZ),
+        datetime(2026, 12, 2, 22, 0, tzinfo=TZ),
+    )
+
+
+def test_weekend_excluded():
+    # 5 et 6 décembre 2026 = samedi et dimanche
+    prefs = _make_preferences(
+        start_date=date(2026, 12, 5),
+        end_date=date(2026, 12, 6),
+        allow_weekend=False,
+    )
+
+    slots = calculate_available_slots([], prefs)
+
+    assert slots == []
