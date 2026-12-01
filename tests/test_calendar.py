@@ -45,7 +45,7 @@ def test_parse_personal_calendar_with_recurrence(tmp_path: Path):
         "END:VCALENDAR",
     ])
     ics_file = tmp_path / "perso.ics"
-    ics_file.write_text(ics_content, encoding="utf-8")
+    ics_file.write_bytes(ics_content.encode("utf-8"))
 
     events = parse_personal_calendar(
         str(ics_file),
@@ -59,11 +59,27 @@ def test_parse_personal_calendar_with_recurrence(tmp_path: Path):
     assert events[1].start == datetime(2026, 12, 8, 18, 0, tzinfo=TZ)
 
 
-def test_merge_busy_intervals():
+def test_merge_busy_intervals_and_recurring_unavailability():
+    # Période du mardi 1er déc au mercredi 9 déc 2026
     prefs = _make_preferences(
+        start_date=date(2026, 12, 1),
+        end_date=date(2026, 12, 9),
         unavailability=[
-            Unavailability(date=date(2026, 12, 2), all_day=False, start=time(12, 0), end=time(13, 30))
-        ]
+            Unavailability(
+                start_date=date(2026, 12, 2),
+                all_day=False,
+                start_time=time(12, 0),
+                end_time=time(13, 30),
+                reason="Déjeuner",
+            ),
+            Unavailability(
+                weekday="tuesday",
+                all_day=False,
+                start_time=time(18, 0),
+                end_time=time(20, 0),
+                reason="Sport hebdomadaire",
+            ),
+        ],
     )
     academic = [
         CalendarEvent(
@@ -79,15 +95,16 @@ def test_merge_busy_intervals():
 
     merged = merge_busy_intervals(academic, exams, [], prefs)
 
-    # 10h-12h30 et 12h-13h30 fusionnent en 10h-13h30 ; l'examen dure 2h par défaut (15h-17h)
+    # Mardis 1 et 8 déc (18h-20h) + Mercredi 2 déc (10h-13h30 fusionné et 15h-17h examen)
     assert merged == [
+        (datetime(2026, 12, 1, 18, 0, tzinfo=TZ), datetime(2026, 12, 1, 20, 0, tzinfo=TZ)),
         (datetime(2026, 12, 2, 10, 0, tzinfo=TZ), datetime(2026, 12, 2, 13, 30, tzinfo=TZ)),
         (datetime(2026, 12, 2, 15, 0, tzinfo=TZ), datetime(2026, 12, 2, 17, 0, tzinfo=TZ)),
+        (datetime(2026, 12, 8, 18, 0, tzinfo=TZ), datetime(2026, 12, 8, 20, 0, tzinfo=TZ)),
     ]
 
 
 def test_calculate_available_slots_doc_example():
-    # Exemple du document : cours 8h-16h, RDV 16h-17h, sport 18h-19h, fin autorisée 22h
     prefs = _make_preferences()
     academic = [
         CalendarEvent(
@@ -120,14 +137,15 @@ def test_calculate_available_slots_doc_example():
         datetime(2026, 12, 2, 17, 0, tzinfo=TZ),
         datetime(2026, 12, 2, 18, 0, tzinfo=TZ),
     )
+    assert slots[0].minutes == 60
     assert (slots[1].start, slots[1].end) == (
         datetime(2026, 12, 2, 19, 0, tzinfo=TZ),
         datetime(2026, 12, 2, 22, 0, tzinfo=TZ),
     )
+    assert slots[1].minutes == 180
 
 
 def test_weekend_excluded():
-    # 5 et 6 décembre 2026 = samedi et dimanche
     prefs = _make_preferences(
         start_date=date(2026, 12, 5),
         end_date=date(2026, 12, 6),

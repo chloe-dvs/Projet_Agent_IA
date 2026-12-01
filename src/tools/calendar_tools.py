@@ -5,21 +5,71 @@ from zoneinfo import ZoneInfo
 import recurring_ical_events
 from icalendar import Calendar
 
-from src.schemas import AvailableSlot, CalendarEvent, Exam, StudentPreferences
+from src.schemas import (
+    AvailableSlot,
+    CalendarEvent,
+    Exam,
+    StudentPreferences,
+    Unavailability,
+)
 
 TZ = ZoneInfo("Europe/Paris")
 DEFAULT_EXAM_DURATION = timedelta(hours=2)
 MIN_SLOT_MINUTES = 30
 
+WEEKDAY_MAP: dict[str, int] = {
+    "monday": 0,
+    "tuesday": 1,
+    "wednesday": 2,
+    "thursday": 3,
+    "friday": 4,
+    "saturday": 5,
+    "sunday": 6,
+}
+
 
 def _normalize_dt(value: date | datetime) -> datetime:
-    """Normalise une date ou un datetime (naïf ou avec fuseau) vers Europe/Paris."""
+    """Normalise une date ou un datetime (naïf ou aware) vers Europe/Paris."""
     if isinstance(value, datetime):
         if value.tzinfo is None:
             return value.replace(tzinfo=TZ)
         return value.astimezone(TZ)
-    # Cas d'un objet `date` pur (événement ICS journée entière)
     return datetime.combine(value, time.min, tzinfo=TZ)
+
+
+def _expand_unavailability(
+    unav: Unavailability,
+    period_start: date,
+    period_end: date,
+) -> list[tuple[datetime, datetime]]:
+    """Déplie une indisponibilité (ponctuelle, multi-jours ou récurrente) en intervalles."""
+    range_start = unav.start_date or period_start
+    if unav.end_date is not None:
+        range_end = unav.end_date
+    elif unav.weekday is not None:
+        range_end = period_end
+    else:
+        range_end = range_start
+
+    target_weekday = WEEKDAY_MAP[unav.weekday] if unav.weekday is not None else None
+    intervals: list[tuple[datetime, datetime]] = []
+
+    current_day = range_start
+    while current_day <= range_end:
+        if target_weekday is None or current_day.weekday() == target_weekday:
+            if unav.all_day or unav.start_time is None or unav.end_time is None:
+                start_dt = datetime.combine(current_day, time.min, tzinfo=TZ)
+                end_dt = datetime.combine(current_day + timedelta(days=1), time.min, tzinfo=TZ)
+            else:
+                start_dt = datetime.combine(current_day, unav.start_time, tzinfo=TZ)
+                end_dt = datetime.combine(current_day, unav.end_time, tzinfo=TZ)
+
+            if end_dt > start_dt:
+                intervals.append((start_dt, end_dt))
+
+        current_day += timedelta(days=1)
+
+    return intervals
 
 
 def parse_personal_calendar(
@@ -27,17 +77,7 @@ def parse_personal_calendar(
     start_date: date,
     end_date: date,
 ) -> list[CalendarEvent]:
-    """
-    Parse a personal calendar file and return a list of CalendarEvent objects.
-
-    Args:
-        file_path (str): The path to the personal calendar file.
-        start_date (date): The start date for filtering events.
-        end_date (date): The end date for filtering events.
-
-    Returns:
-        list[CalendarEvent]: A list of CalendarEvent objects.
-    """
+    """Parse un fichier .ics personnel et retourne les événements sur [start_date, end_date]."""
     path = Path(file_path)
     if not file_path or not path.exists():
         return []
@@ -67,7 +107,6 @@ def parse_personal_calendar(
         elif duration_prop is not None:
             end_dt = start_dt + duration_prop.dt
         else:
-            # Si ni DTEND ni DURATION : 1 journée si événement all-day, sinon 1h par défaut
             is_all_day = not isinstance(raw_start, datetime)
             end_dt = start_dt + (timedelta(days=1) if is_all_day else timedelta(hours=1))
 
@@ -94,18 +133,7 @@ def merge_busy_intervals(
     personal_events: list[CalendarEvent],
     preferences: StudentPreferences,
 ) -> list[tuple[datetime, datetime]]:
-    """
-    Merge busy intervals from academic events, exams, and personal events.
-
-    Args:
-        academic_events (list[CalendarEvent]): A list of academic calendar events.
-        exams (list[Exam]): A list of exam events.
-        personal_events (list[CalendarEvent]): A list of personal calendar events.
-        preferences (StudentPreferences): Student preferences for scheduling.
-
-    Returns:
-        list[tuple[datetime, datetime]]: A list of merged busy intervals as tuples of start and end datetimes.
-    """
+    """Fusionne les intervalles occupés (EDT, examens, ICS personnel, indisponibilités)."""
     raw_intervals: list[tuple[datetime, datetime]] = []
 
     # 1. EDT académique + calendrier personnel
@@ -115,7 +143,7 @@ def merge_busy_intervals(
         if end_dt > start_dt:
             raw_intervals.append((start_dt, end_dt))
 
-    # 2. Examens (avec durée par défaut de 2h si end est None)
+    # 2. Examens (durée par défaut de 2h si end est None)
     for exam in exams:
         start_dt = _normalize_dt(exam.start)
         end_dt = (
@@ -126,22 +154,15 @@ def merge_busy_intervals(
         if end_dt > start_dt:
             raw_intervals.append((start_dt, end_dt))
 
-    # 3. Indisponibilités ponctuelles saisies par l'étudiant
+    # 3. Indisponibilités (ponctuelles, multi-jours ou récurrentes)
     for unav in preferences.unavailability:
-        if unav.all_day or unav.start is None or unav.end is None:
-            start_dt = datetime.combine(unav.date, time.min, tzinfo=TZ)
-            end_dt = datetime.combine(unav.date + timedelta(days=1), time.min, tzinfo=TZ)
-        else:
-            start_dt = datetime.combine(unav.date, unav.start, tzinfo=TZ)
-            end_dt = datetime.combine(unav.date, unav.end, tzinfo=TZ)
-
-        if end_dt > start_dt:
-            raw_intervals.append((start_dt, end_dt))
+        raw_intervals.extend(
+            _expand_unavailability(unav, preferences.start_date, preferences.end_date)
+        )
 
     if not raw_intervals:
         return []
 
-    # Tri puis fusion des intervalles qui se chevauchent ou se touchent
     raw_intervals.sort(key=lambda interval: (interval[0], interval[1]))
     merged: list[tuple[datetime, datetime]] = [raw_intervals[0]]
 
@@ -159,22 +180,12 @@ def calculate_available_slots(
     busy_intervals: list[tuple[datetime, datetime]],
     preferences: StudentPreferences,
 ) -> list[AvailableSlot]:
-    """
-    Calculate available time slots based on busy intervals and student preferences.
-
-    Args:
-        busy_intervals (list[tuple[datetime, datetime]]): A list of merged busy intervals.
-        preferences (StudentPreferences): Student preferences for scheduling.
-
-    Returns:
-        list[AvailableSlot]: A list of available time slots as AvailableSlot objects.
-    """
+    """Calcule les créneaux libres à partir des intervalles occupés et des préférences."""
     available_slots: list[AvailableSlot] = []
     min_slot_delta = timedelta(minutes=min(MIN_SLOT_MINUTES, preferences.session_duration))
 
     current_day = preferences.start_date
     while current_day <= preferences.end_date:
-        # Respect de la contrainte week-end (5 = samedi, 6 = dimanche)
         if not preferences.allow_weekend and current_day.weekday() >= 5:
             current_day += timedelta(days=1)
             continue
@@ -188,7 +199,6 @@ def calculate_available_slots(
 
         cursor = day_start
         for busy_start, busy_end in busy_intervals:
-            # Ignorer les intervalles hors de la journée courante
             if busy_end <= day_start:
                 continue
             if busy_start >= day_end:
