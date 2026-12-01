@@ -4,7 +4,14 @@ Conventions (valables pour tout le projet) :
 - Durées : en MINUTES (int), sauf `max_daily_hours` (heures, float) côté formulaire.
 - Dates/heures : datetime "aware" en Europe/Paris. Un datetime naïf reçu est
   interprété comme heure de Paris et converti automatiquement.
-- Identifiants de modules : ceux de modules.json (P1), en MAJUSCULES (ex. "BAYES").
+- Hiérarchie académique (NE PAS CONFONDRE) :
+    Module  (ex. "Advanced statistics")
+      └── Course = matière (ex. "Bayesian Statistics")   <- BRIQUE DE BASE
+            └── CourseDocument = support PDF (ex. "Ch. 3 — Gibbs Sampling")
+  L'étudiant choisit des matières (Course), jamais un module entier.
+  Les tâches et séances portent sur une matière, éventuellement un document.
+- Identifiants (module_id, course_id, document_id) : ceux produits par la pipeline
+  P1, normalisés en MAJUSCULES (ex. "BAYES").
 - Pondérations de persona : clés fixes (PERSONA_CRITERIA), somme = 1.
 """
 
@@ -47,29 +54,86 @@ class _TimedModel(BaseModel):
 # P1 — Données académiques
 # ---------------------------------------------------------------------------
 
-class Module(BaseModel):
+def _ids_upper(v: list[str]) -> list[str]:
+    ids = [x.strip().upper() for x in v]
+    if len(set(ids)) != len(ids):
+        raise ValueError(f"Identifiants en double : {ids}")
+    return ids
+
+
+class CourseDocument(BaseModel):
+    """Un support de cours (PDF) d'une matière."""
+
     id: str
+    course_id: str
+    title: str
+    source_path: str                      # chemin dans data/raw/
+    chapter: Optional[str] = None
+    order: Optional[int] = Field(default=None, ge=0)  # ordre dans la matière
+
+    @field_validator("id", "course_id")
+    @classmethod
+    def _upper(cls, v: str) -> str:
+        return v.strip().upper()
+
+
+class Course(BaseModel):
+    """Une matière : brique de base choisie par l'étudiant."""
+
+    id: str
+    module_id: str
     name: str
-    programme: str = "2IA"
     coefficient: Optional[float] = Field(default=None, gt=0)
     chapters: list[str] = Field(default_factory=list)
     learning_objectives: list[str] = Field(default_factory=list)
+    documents: list[CourseDocument] = Field(default_factory=list)
+
+    @field_validator("id", "module_id")
+    @classmethod
+    def _upper(cls, v: str) -> str:
+        return v.strip().upper()
+
+    @model_validator(mode="after")
+    def _docs_belong(self):
+        wrong = [d.id for d in self.documents if d.course_id != self.id]
+        if wrong:
+            raise ValueError(f"Documents rattachés à une autre matière : {wrong}")
+        return self
+
+
+class Module(BaseModel):
+    """Un module : regroupe plusieurs matières."""
+
+    id: str
+    name: str
+    programme: str = "2IA"
+    courses: list[Course] = Field(default_factory=list)
 
     @field_validator("id")
     @classmethod
     def _upper(cls, v: str) -> str:
         return v.strip().upper()
 
+    @model_validator(mode="after")
+    def _courses_belong(self):
+        wrong = [c.id for c in self.courses if c.module_id != self.id]
+        if wrong:
+            raise ValueError(f"Matières rattachées à un autre module : {wrong}")
+        return self
+
 
 class Exam(_TimedModel):
-    module_id: str
+    """Un examen. Il peut couvrir une ou plusieurs matières."""
+
+    course_ids: list[str] = Field(min_length=1)
     start: datetime
     end: Optional[datetime] = None
+    title: str = ""
 
-    @field_validator("module_id")
+    @field_validator("course_ids")
     @classmethod
-    def _upper(cls, v: str) -> str:
-        return v.strip().upper()
+    def _ids(cls, v: list[str]) -> list[str]:
+        return _ids_upper(v)
 
 
 class CalendarEvent(_TimedModel):
@@ -77,19 +141,30 @@ class CalendarEvent(_TimedModel):
     start: datetime
     end: datetime
     source: Literal["academic", "personal", "manual"]
+    course_id: Optional[str] = None       # renseigné pour un cours/TD/TP académique
 
 
 class AcademicData(BaseModel):
+    """Sortie de la pipeline P1 (offline), après approbation du groupe."""
+
     modules: list[Module]
     exams: list[Exam] = Field(default_factory=list)
     timetable: list[CalendarEvent] = Field(default_factory=list)
 
+    @property
+    def courses(self) -> dict[str, Course]:
+        return {c.id: c for m in self.modules for c in m.courses}
+
     @model_validator(mode="after")
-    def _exams_known_modules(self):
-        known = {m.id for m in self.modules}
-        unknown = {e.module_id for e in self.exams} - known
+    def _references(self):
+        known = set(self.courses)
+        n_courses = sum(len(m.courses) for m in self.modules)
+        if len(known) != n_courses:
+            raise ValueError("Identifiants de matières en double entre modules")
+        unknown = {cid for e in self.exams for cid in e.course_ids} - known
+        unknown |= {ev.course_id for ev in self.timetable if ev.course_id} - known
         if unknown:
-            raise ValueError(f"Examens pour des modules inconnus : {sorted(unknown)}")
+            raise ValueError(f"Références à des matières inconnues : {sorted(unknown)}")
         return self
 
 
@@ -143,37 +218,26 @@ class StudentPreferences(BaseModel):
     """
 
     programme: str = "2IA"
-    selected_modules: list[str] = Field(min_length=1)
+    selected_courses: list[str] = Field(min_length=1)    # ids de matières (Course)
+    difficult_courses: list[str] = Field(default_factory=list)  # sous-ensemble de selected_courses
     start_date: date
     end_date: date
     max_daily_hours: float = Field(default=3, gt=0, le=12)
     earliest_time: time = time(8, 0)
     latest_time: time = time(21, 0)
     session_duration: int = 60  # minutes, parmi SESSION_DURATIONS
+    mix_courses: bool = True    # False = une seule matière par séance
     allow_weekend: bool = True
     organization_style: Literal["structured", "flexible"] = "flexible"
     priority: Literal["deadline", "weakness", "balanced"] = "balanced"
     unavailability: list[Unavailability] = Field(default_factory=list)
     personal_calendar_path: Optional[str] = None
     additional_preferences: str = ""
-    mastery_levels: dict[str, int] = Field(default_factory=dict)  # module_id -> 1..5
 
-    @field_validator("selected_modules")
+    @field_validator("selected_courses", "difficult_courses")
     @classmethod
-    def _modules(cls, v: list[str]) -> list[str]:
-        ids = [m.strip().upper() for m in v]
-        if len(set(ids)) != len(ids):
-            raise ValueError("Modules en double dans selected_modules")
-        return ids
-
-    @field_validator("mastery_levels")
-    @classmethod
-    def _mastery(cls, v: dict[str, int]) -> dict[str, int]:
-        out = {k.strip().upper(): lvl for k, lvl in v.items()}
-        bad = {k: lvl for k, lvl in out.items() if not 1 <= lvl <= 5}
-        if bad:
-            raise ValueError(f"Niveaux hors de l'échelle 1–5 : {bad}")
-        return out
+    def _courses(cls, v: list[str]) -> list[str]:
+        return _ids_upper(v)
 
     @field_validator("session_duration")
     @classmethod
@@ -190,9 +254,9 @@ class StudentPreferences(BaseModel):
             raise ValueError("latest_time doit être après earliest_time")
         if self.max_daily_hours * 60 < self.session_duration:
             raise ValueError("max_daily_hours trop faible pour une seule séance")
-        unknown = set(self.mastery_levels) - set(self.selected_modules)
+        unknown = set(self.difficult_courses) - set(self.selected_courses)
         if unknown:
-            raise ValueError(f"Niveaux pour des modules non sélectionnés : {sorted(unknown)}")
+            raise ValueError(f"Matières difficiles non sélectionnées : {sorted(unknown)}")
         for u in self.unavailability:
             if u.start_date and not (self.start_date <= u.start_date <= self.end_date):
                 raise ValueError(f"Indisponibilité hors période : {u.start_date}")
@@ -237,7 +301,8 @@ class StudentFeedback(BaseModel):
 
 class RevisionTask(BaseModel):
     id: str
-    module_id: str
+    course_id: str
+    document_id: Optional[str] = None     # support PDF visé, selon l'avancement
     title: str
     objective: str  # objectif vérifiable
     estimated_duration: int = Field(gt=0)  # minutes
@@ -248,6 +313,11 @@ class RevisionTask(BaseModel):
     @classmethod
     def _tz(cls, v):
         return _to_paris(v) if v else v
+
+    @field_validator("course_id", "document_id")
+    @classmethod
+    def _upper(cls, v):
+        return v.strip().upper() if v else v
 
 
 class AvailableSlot(_TimedModel):
@@ -262,7 +332,8 @@ class AvailableSlot(_TimedModel):
 class StudySession(_TimedModel):
     id: str
     task_id: str
-    module_id: str
+    course_id: str
+    document_id: Optional[str] = None
     objective: str
     start: datetime
     end: datetime
