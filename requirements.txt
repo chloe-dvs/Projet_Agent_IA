@@ -14,3 +14,7 @@ recurring-ical-events
 streamlit
 python-dotenv
 pytest
+requests
+pypdf
+pdfplumber
+reportlab
