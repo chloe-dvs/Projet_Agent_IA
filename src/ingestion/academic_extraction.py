@@ -22,17 +22,20 @@ def extract_academic_data(folder_path: str | Path = INPUT_DIR,
         except Exception as exc:
             logger.error("%s: %s", path, exc)
             continue
-        if module.id in modules:
+        key = (module.id, module.module_name)
+        if key in modules:
+            logger.warning("Duplicate module: %s", key)
             continue
-        modules[module.id] = module
+
+        modules[key] = module
     if not modules:
         raise ValueError("No modules extracted")
     return AcademicData(modules=list(modules.values()))
 
 
-if __name__ == "__main__":
-    logging.basicConfig(level=logging.INFO)
-    data = extract_academic_data()
-    print(data.model_dump_json(indent=2, serialize_as_any=True))
-    print(f"Number of modules: {len(data.modules)}")
-    print(f"Number of subjects: {len(data.subjects)}")
+# if __name__ == "__main__":
+#     logging.basicConfig(level=logging.INFO)
+#     data = extract_academic_data()
+    # print(data.model_dump_json(indent=2, serialize_as_any=True))
+    # print(f"Number of modules: {len(data.modules)}")
+    # print(f"Number of subjects: {len(data.subjects)}")

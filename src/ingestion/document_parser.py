@@ -8,6 +8,9 @@ pédagogique, évaluation  -> et génère un PDF de synthèse.
 Rien n'est codé en dur pour un module précis : le script se base sur la
 structure du gabarit (« Matière N : », tableau d'heures, libellés des champs).
 
+Les PDF dont la couche de texte est illisible (polices sans table Unicode,
+texte du type "(cid:12)") sont automatiquement passés par OCR (ocrmypdf).
+
 Usage :
     python extract_guide.py guide.pdf                  # -> guide_synthese.pdf
     python extract_guide.py guide1.pdf guide2.pdf      # un PDF de sortie par fichier
@@ -16,11 +19,14 @@ Usage :
     python extract_guide.py guide.pdf --json           # écrit aussi un .json
     python extract_guide.py ./dossier                  # tous les PDF du dossier (récursif)
 
-Dépendances : pip install pdfplumber reportlab pypdf
+Dépendances : pip install pdfplumber reportlab pypdf ocrmypdf
+              + Tesseract (pack de langue « fra ») et Ghostscript dans le PATH
 """
 import argparse
 import json
 import re
+import subprocess
+import sys
 import unicodedata
 from collections import Counter
 from pathlib import Path
@@ -44,6 +50,7 @@ from reportlab.platypus import (HRFlowable, Paragraph, SimpleDocTemplate,
 BASE_DIR = Path(__file__).resolve().parents[2]  # src/ingestion/document_parser.py
 INPUT_DIR = str(BASE_DIR / "data")
 OUTPUT_DIR = str(BASE_DIR / "output")
+OCR_CACHE_DIR = Path(OUTPUT_DIR) / "ocr_cache"
 
 # --------------------------------------------------------------------------
 # Configuration par langue (libellés du gabarit, pas du contenu d'un module)
@@ -51,13 +58,13 @@ OUTPUT_DIR = str(BASE_DIR / "output")
 # --------------------------------------------------------------------------
 LANGS = {
     "fr": {
-        "section_start": r"^matiere\s*(\d+)\s*:?\s*$",
+        "section_start": r"^matieres?\s*(\d+)\s*(?::.*)?$",
         # lignes qui terminent la dernière matière (partie « module »)
         "section_end": [r"^methode et organisation pedagogique\s*$",
                         r"^modalite d'evaluation", r"^approbation",
                         r"^teaching guide", r"^academic teaching"],
         "name": r"^titre de la matiere\s*:\s*(.+)$",
-        "code": r"\bcode\s*:\s*(\S+)",
+        "code": r"\bcode\s*:\s*([a-z0-9]+(?:[ \t]*[-–—][ \t]*[a-z0-9]+)*[ \t]*\.?\d*(?:[ \t]*\.[ \t]*\d+)+)",
         "module": r"titre du module\s*:\s*(.+)$",
         "labels": [
             ("titre", r"titre(?!\s+(?:de la|du)\b)", False),
@@ -84,11 +91,11 @@ LANGS = {
         "module_label": "Module", "none": "Non renseigné",
     },
     "en": {
-        "section_start": r"^class\s*(\d+)\s*:?\s*$",
+        "section_start": r"^class\s*(\d+)\s*(?::.*)?$",
         "section_end": [r"^method and teaching organisation",
                         r"^testing procedures", r"^approbation"],
         "name": r"^title\s*:\s*(.+)$",
-        "code": r"\bcode\s*:\s*([a-z0-9_.-]+(?:\s+\d+(?:\.\d+)+)?)",
+        "code": r"\bcode\s*:\s*([a-z0-9]+(?:[ \t]*[-–—][ \t]*[a-z0-9]+)*[ \t]*\.?\d*(?:[ \t]*\.[ \t]*\d+)+)",
         "module": r"module title\s*:\s*(.+)$",
         "labels": [
             ("titre", r"title\b", False),
@@ -142,6 +149,49 @@ def group_lines(words, tol=3):
         else:
             lines.append([w])
     return [sorted(l, key=lambda w: w["x0"]) for l in lines]
+
+
+# --------------------------------------------------------------------------
+# OCR de secours pour les PDF à texte illisible
+# --------------------------------------------------------------------------
+def is_garbled(text: str) -> bool:
+    """Texte inutilisable : beaucoup de (cid:N) ou presque aucune lettre."""
+    if not text.strip():
+        return True
+    if text.count("(cid:") > 20:
+        return True
+    letters = sum(c.isalpha() for c in text)
+    return letters / max(len(text), 1) < 0.4
+
+
+def ensure_readable_pdf(pdf_path):
+    """Retourne le PDF lui-même s'il est lisible, sinon une copie passée par OCR
+    (mise en cache dans OUTPUT_DIR/ocr_cache)."""
+    pdf_path = Path(pdf_path)
+    with pdfplumber.open(pdf_path) as pdf:
+        sample = "\n".join((p.extract_text() or "") for p in pdf.pages[:3])
+    if not is_garbled(sample):
+        return pdf_path
+
+    OCR_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    fixed = OCR_CACHE_DIR / pdf_path.name
+    if not fixed.exists():
+        print(f"{pdf_path.name}: texte illisible -> OCR en cours...")
+        try:
+            subprocess.run(
+                [sys.executable, "-m", "ocrmypdf", "--force-ocr", "-l", "fra",
+                 str(pdf_path), str(fixed)],
+                check=True,
+            )
+        except (subprocess.CalledProcessError, FileNotFoundError) as exc:
+            if fixed.exists():
+                fixed.unlink()
+            raise RuntimeError(
+                f"OCR impossible pour {pdf_path.name} : {exc}. "
+                "Vérifiez que ocrmypdf, Tesseract (fra) et Ghostscript "
+                "sont installés et dans le PATH."
+            ) from exc
+    return fixed
 
 
 # --------------------------------------------------------------------------
@@ -473,7 +523,7 @@ def detect_pdf_type(pdf_path):
         "objectifs pedagogiques",
     )):
         return "syllabus"
-    if re.search(r"^\s*(?:matiere|class)\s*\d+\s*:?\s*$", text, re.MULTILINE):
+    if re.search(r"^\s*(?:matieres?|class)\s*\d+\s*(?::.*)?$", text, re.MULTILINE):
         return "guide"
     return "unknown"
 
@@ -501,13 +551,11 @@ def to_module(data, programme="2IA") -> ParsedModule:
     if any(not re.fullmatch(r".+[-.]\d+", code) for code in codes):
         raise ValueError(f"Missing or unrecognized subject codes: {codes}")
 
-    parents = {
-        re.sub(r"[-.]\d+$", "", code)
-        for code in codes
-    }
-    if len(parents) != 1:
-        raise ValueError(f"Inconsistent module IDs: {parents}")
-    module_id = parents.pop()
+    parent_counts = Counter(re.sub(r"[-.]\d+$", "", code) for code in codes)
+    if len(parent_counts) != 1:
+        print(f"WARNING: inconsistent module IDs {dict(parent_counts)} "
+              f"-> using the most common one")
+    module_id = parent_counts.most_common(1)[0][0]
     subjects = [ParsedSubject(
         id=code, module_id=module_id, name=row["nom"],
         ects=optional_number(row.get("ects")),
@@ -525,6 +573,7 @@ def to_module(data, programme="2IA") -> ParsedModule:
 
 def extract(pdf_path, lang="fr", programme="2IA") -> ParsedModule:
     """Common entry point for both PDF templates."""
+    pdf_path = ensure_readable_pdf(pdf_path)  # OCR si le texte est illisible
     pdf_type = detect_pdf_type(pdf_path)
     print(f"{Path(pdf_path).name}: {pdf_type}")
     if pdf_type == "guide":
@@ -603,6 +652,7 @@ def build_pdf(data: ParsedModule, out_path, lang="fr"):
                       bottomMargin=2 * cm,
                       title=f"{cfg['module_label']} {data.module_name}").build(story)
 
+
 def check_empty_pdfs(folder_path: str | Path) -> list[Path]:
     folder = Path(folder_path)
     empty_pdfs = []
@@ -643,6 +693,8 @@ def check_empty_pdfs(folder_path: str | Path) -> list[Path]:
             print(f"{pdf_path.name}: Not empty")
 
     return empty_pdfs
+
+
 # --------------------------------------------------------------------------
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
