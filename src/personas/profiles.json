@@ -1,1 +1,40 @@
-[]
+{
+  "personas": [
+    {
+      "id": "balanced",
+      "name": "Balanced",
+      "description": "Équilibre entre les matières et charge lissée",
+      "main_criterion": "balance",
+      "weights": {"urgency": 0.20, "difficulty": 0.20, "regularity": 0.15, "balance": 0.35, "flexibility": 0.10}
+    },
+    {
+      "id": "deadline_driven",
+      "name": "Deadline-Driven",
+      "description": "Priorité aux examens et rendus imminents",
+      "main_criterion": "urgency",
+      "weights": {"urgency": 0.50, "difficulty": 0.20, "regularity": 0.10, "balance": 0.10, "flexibility": 0.10}
+    },
+    {
+      "id": "improvement_focused",
+      "name": "Improvement-Focused",
+      "description": "Priorité aux matières les moins maîtrisées",
+      "main_criterion": "difficulty",
+      "weights": {"urgency": 0.20, "difficulty": 0.50, "regularity": 0.10, "balance": 0.10, "flexibility": 0.10}
+    },
+    {
+      "id": "structured",
+      "name": "Structured",
+      "description": "Horaires fixes et réguliers",
+      "main_criterion": "regularity",
+      "weights": {"urgency": 0.20, "difficulty": 0.15, "regularity": 0.40, "balance": 0.15, "flexibility": 0.10}
+    },
+    {
+      "id": "flexible",
+      "name": "Flexible",
+      "description": "Organisation adaptable, disponibilités variables",
+      "main_criterion": "flexibility",
+      "weights": {"urgency": 0.20, "difficulty": 0.15, "regularity": 0.10, "balance": 0.15, "flexibility": 0.40}
+    }
+  ],
+  "_notes": "Pondérations proposées dans l'architecture v2, non validées scientifiquement. L'ordre de la liste sert de départage en cas d'égalité (balanced d'abord)."
+}

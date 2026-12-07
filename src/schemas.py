@@ -234,6 +234,20 @@ class StudentPreferences(BaseModel):
     unavailability: list[Unavailability] = Field(default_factory=list)
     personal_calendar_path: Optional[str] = None
     additional_preferences: str = ""
+    # Réponses aux questions d'habitudes (1 = pas du tout, 5 = tout à fait),
+    # une par critère de PERSONA_CRITERIA. Sert uniquement au matching de persona.
+    habits: dict[str, int] = Field(default_factory=dict)
+
+    @field_validator("habits")
+    @classmethod
+    def _habits(cls, v: dict[str, int]) -> dict[str, int]:
+        unknown = set(v) - set(PERSONA_CRITERIA)
+        if unknown:
+            raise ValueError(f"Critères d'habitudes inconnus : {sorted(unknown)}")
+        bad = {k: x for k, x in v.items() if not 1 <= x <= 5}
+        if bad:
+            raise ValueError(f"Réponses hors de l'échelle 1–5 : {bad}")
+        return v
 
     @field_validator("selected_subjects", "difficult_subjects")
     @classmethod
