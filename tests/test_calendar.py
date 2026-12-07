@@ -19,7 +19,7 @@ TZ = ZoneInfo("Europe/Paris")
 
 def _make_preferences(**overrides) -> StudentPreferences:
     defaults = {
-        "selected_modules": ["BAYES"],
+        "selected_subjects": ["BAYES"],
         "start_date": date(2026, 12, 2),
         "end_date": date(2026, 12, 2),
         "earliest_time": time(8, 0),
@@ -45,7 +45,7 @@ def test_parse_personal_calendar_with_recurrence(tmp_path: Path):
         "END:VCALENDAR",
     ])
     ics_file = tmp_path / "perso.ics"
-    ics_file.write_bytes(ics_content.encode("utf-8"))
+    ics_file.write_text(ics_content, encoding="utf-8")
 
     events = parse_personal_calendar(
         str(ics_file),
@@ -60,7 +60,6 @@ def test_parse_personal_calendar_with_recurrence(tmp_path: Path):
 
 
 def test_merge_busy_intervals_and_recurring_unavailability():
-    # Période du mardi 1er déc au mercredi 9 déc 2026
     prefs = _make_preferences(
         start_date=date(2026, 12, 1),
         end_date=date(2026, 12, 9),
@@ -90,12 +89,11 @@ def test_merge_busy_intervals_and_recurring_unavailability():
         )
     ]
     exams = [
-        Exam(module_id="BAYES", start=datetime(2026, 12, 2, 15, 0, tzinfo=TZ), end=None)
+        Exam(subject_ids=["BAYES"], start=datetime(2026, 12, 2, 15, 0, tzinfo=TZ), end=None)
     ]
 
     merged = merge_busy_intervals(academic, exams, [], prefs)
 
-    # Mardis 1 et 8 déc (18h-20h) + Mercredi 2 déc (10h-13h30 fusionné et 15h-17h examen)
     assert merged == [
         (datetime(2026, 12, 1, 18, 0, tzinfo=TZ), datetime(2026, 12, 1, 20, 0, tzinfo=TZ)),
         (datetime(2026, 12, 2, 10, 0, tzinfo=TZ), datetime(2026, 12, 2, 13, 30, tzinfo=TZ)),

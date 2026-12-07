@@ -5,7 +5,11 @@ from time import monotonic
 from typing import Literal
 from zoneinfo import ZoneInfo
 
-from src.planning.constraints import can_place_session, validate_schedule
+from src.planning.constraints import (
+    build_exams_by_subject,
+    can_place_session,
+    validate_schedule,
+)
 from src.planning.scoring import score_schedule
 from src.schemas import (
     AvailableSlot,
@@ -95,10 +99,11 @@ class TreeOfThoughtsPlanner:
         self,
         tasks: list[RevisionTask],
         strategy: StrategyName,
-        mastery_levels: dict[str, int],
+        difficult_subjects: list[str],
     ) -> list[RevisionTask]:
         """Ordonne les tâches selon la stratégie de la branche."""
         far_future = datetime(2099, 12, 31, 23, 59, tzinfo=TZ)
+        difficult_set = set(difficult_subjects)
 
         if strategy == "deadline_first":
             return sorted(
@@ -110,26 +115,26 @@ class TreeOfThoughtsPlanner:
             return sorted(
                 tasks,
                 key=lambda t: (
-                    mastery_levels.get(t.module_id, 3),
+                    0 if t.subject_id in difficult_set else 1,
                     _norm(t.deadline) if t.deadline else far_future,
                     -t.priority,
                 ),
             )
 
-        # strategy == "balanced" : round-robin entre les modules
-        by_module: dict[str, list[RevisionTask]] = defaultdict(list)
+        # strategy == "balanced" : round-robin entre les matières
+        by_subject: dict[str, list[RevisionTask]] = defaultdict(list)
         for task in sorted(
             tasks,
             key=lambda t: (_norm(t.deadline) if t.deadline else far_future, -t.priority),
         ):
-            by_module[task.module_id].append(task)
+            by_subject[task.subject_id].append(task)
 
         ordered: list[RevisionTask] = []
-        module_ids = sorted(by_module.keys())
-        while any(by_module[m] for m in module_ids):
-            for m in module_ids:
-                if by_module[m]:
-                    ordered.append(by_module[m].pop(0))
+        subject_ids = sorted(by_subject.keys())
+        while any(by_subject[sid] for sid in subject_ids):
+            for sid in subject_ids:
+                if by_subject[sid]:
+                    ordered.append(by_subject[sid].pop(0))
         return ordered
 
     def _find_candidate_placements(
@@ -139,18 +144,18 @@ class TreeOfThoughtsPlanner:
         slots: list[AvailableSlot],
         busy_intervals: list[tuple[datetime, datetime]],
         preferences: StudentPreferences,
-        exams_by_module: dict[str, Exam],
+        exams_by_subject: dict[str, datetime],
     ) -> list[StudySession]:
         """Propose jusqu'à `max_candidates_per_task` placements valides et variés pour une tâche."""
         free_intervals = _subtract_sessions_from_slots(slots, existing_sessions)
         duration = timedelta(minutes=task.estimated_duration)
 
         daily_load: dict = defaultdict(int)
-        modules_per_day: dict = defaultdict(set)
+        subjects_per_day: dict = defaultdict(set)
         for s in existing_sessions:
             day = _norm(s.start).date()
             daily_load[day] += int((_norm(s.end) - _norm(s.start)).total_seconds() // 60)
-            modules_per_day[day].add(s.module_id)
+            subjects_per_day[day].add(s.subject_id)
 
         valid_candidates: list[StudySession] = []
         for free_start, free_end in free_intervals:
@@ -159,13 +164,14 @@ class TreeOfThoughtsPlanner:
             cand = StudySession(
                 id=self._next_id("sess"),
                 task_id=task.id,
-                module_id=task.module_id,
+                subject_id=task.subject_id,
+                document_id=task.document_id,
                 objective=task.objective,
                 start=free_start,
                 end=free_start + duration,
             )
             ok, _ = can_place_session(
-                cand, existing_sessions, busy_intervals, preferences, exams_by_module
+                cand, existing_sessions, busy_intervals, preferences, exams_by_subject
             )
             if ok:
                 valid_candidates.append(cand)
@@ -173,10 +179,6 @@ class TreeOfThoughtsPlanner:
         if not valid_candidates:
             return []
 
-        # Sélection de placements diversifiés pour le branchement ToT :
-        # 1. Au plus tôt (urgence)
-        # 2. Jour le moins chargé (régularité / flexibilité)
-        # 3. Jour sans ce module (équilibre inter-modules)
         chosen: list[StudySession] = []
         seen_starts: set[datetime] = set()
 
@@ -185,16 +187,19 @@ class TreeOfThoughtsPlanner:
                 seen_starts.add(session.start)
                 chosen.append(session)
 
+        # 1. Au plus tôt (urgence)
         _add_if_new(valid_candidates[0])
 
+        # 2. Jour le moins chargé (régularité / flexibilité)
         least_loaded = min(valid_candidates, key=lambda c: (daily_load[c.start.date()], c.start))
         _add_if_new(least_loaded)
 
-        different_module_days = [
-            c for c in valid_candidates if task.module_id not in modules_per_day[c.start.date()]
+        # 3. Jour sans cette matière (équilibre inter-matières)
+        different_subject_days = [
+            c for c in valid_candidates if task.subject_id not in subjects_per_day[c.start.date()]
         ]
-        if different_module_days:
-            _add_if_new(different_module_days[0])
+        if different_subject_days:
+            _add_if_new(different_subject_days[0])
         elif len(valid_candidates) > 1:
             _add_if_new(valid_candidates[-1])
 
@@ -207,7 +212,7 @@ class TreeOfThoughtsPlanner:
         slots: list[AvailableSlot],
         busy_intervals: list[tuple[datetime, datetime]],
         preferences: StudentPreferences,
-        exams_by_module: dict[str, Exam],
+        exams_by_subject: dict[str, datetime],
     ) -> list[ToTNode]:
         """Étend un nœud en tentant de placer la prochaine tâche de sa file."""
         if not node.remaining_task_ids:
@@ -223,10 +228,9 @@ class TreeOfThoughtsPlanner:
             slots=slots,
             busy_intervals=busy_intervals,
             preferences=preferences,
-            exams_by_module=exams_by_module,
+            exams_by_subject=exams_by_subject,
         )
 
-        # Aucun créneau valide : on marque la tâche comme non planifiée et on continue
         if not placements:
             return [
                 ToTNode(
@@ -240,20 +244,18 @@ class TreeOfThoughtsPlanner:
                 )
             ]
 
-        children: list[ToTNode] = []
-        for session in placements:
-            children.append(
-                ToTNode(
-                    node_id=self._next_id("node"),
-                    parent_id=node.node_id,
-                    strategy=node.strategy,
-                    depth=node.depth + 1,
-                    sessions=[*node.sessions, session],
-                    remaining_task_ids=rest_ids,
-                    unscheduled_task_ids=list(node.unscheduled_task_ids),
-                )
+        return [
+            ToTNode(
+                node_id=self._next_id("node"),
+                parent_id=node.node_id,
+                strategy=node.strategy,
+                depth=node.depth + 1,
+                sessions=[*node.sessions, session],
+                remaining_task_ids=rest_ids,
+                unscheduled_task_ids=list(node.unscheduled_task_ids),
             )
-        return children
+            for session in placements
+        ]
 
     def search(
         self,
@@ -270,14 +272,13 @@ class TreeOfThoughtsPlanner:
         self._node_counter = 0
         start_time = monotonic()
         tasks_by_id = {t.id: t for t in tasks}
-        exams_by_module = {e.module_id: e for e in exams}
+        exams_by_subject = build_exams_by_subject(exams)
         base_sessions = list(fixed_sessions or [])
 
-        # 1. Initialisation des 3 branches racines (une par stratégie)
         active_nodes: list[ToTNode] = []
         all_nodes: list[ToTNode] = []
         for strategy in STRATEGIES:
-            ordered = self.order_tasks(tasks, strategy, preferences.mastery_levels)
+            ordered = self.order_tasks(tasks, strategy, preferences.difficult_subjects)
             root = ToTNode(
                 node_id=self._next_id("root"),
                 parent_id=None,
@@ -289,7 +290,6 @@ class TreeOfThoughtsPlanner:
             active_nodes.append(root)
             all_nodes.append(root)
 
-        # 2. Expansion niveau par niveau avec élagage (beam search)
         depth = 0
         while (
             active_nodes
@@ -305,7 +305,7 @@ class TreeOfThoughtsPlanner:
                     slots=slots,
                     busy_intervals=busy_intervals,
                     preferences=preferences,
-                    exams_by_module=exams_by_module,
+                    exams_by_subject=exams_by_subject,
                 )
                 for child in children:
                     child.score, child.sub_scores = score_schedule(
@@ -321,8 +321,7 @@ class TreeOfThoughtsPlanner:
             next_level.sort(key=lambda n: (n.score, len(n.sessions)), reverse=True)
 
             kept = next_level[: self.beam_width]
-            pruned = next_level[self.beam_width :]
-            for p_node in pruned:
+            for p_node in next_level[self.beam_width :]:
                 p_node.pruned = True
                 p_node.prune_reason = "Élagué par beam search (score inférieur)"
 
@@ -330,7 +329,6 @@ class TreeOfThoughtsPlanner:
             active_nodes = kept
             depth += 1
 
-        # 3. Sélection du meilleur nœud faisable
         best_node = max(active_nodes, key=lambda n: (n.score, len(n.sessions)))
         sorted_sessions = sorted(best_node.sessions, key=lambda s: _norm(s.start))
         unscheduled = [*best_node.unscheduled_task_ids, *best_node.remaining_task_ids]
@@ -364,7 +362,6 @@ def summarize_tot_trace(nodes: list[ToTNode]) -> dict:
     }
 
 
-# Interfaces simplifiées alignées sur la section 7 du document d'architecture
 def generate_candidates(
     student_id: str,
     tasks: list[RevisionTask],
@@ -375,7 +372,7 @@ def generate_candidates(
     busy_intervals: list[tuple[datetime, datetime]],
     fixed_sessions: list[StudySession] | None = None,
 ) -> tuple[list[StudySchedule], list[ToTNode]]:
-    """Génère le meilleur planning par stratégie et retourne (candidats, trace complète)."""
+    """Génère le meilleur planning via ToT et retourne (candidats, trace complète)."""
     planner = TreeOfThoughtsPlanner()
     best_schedule, all_nodes = planner.search(
         student_id=student_id,

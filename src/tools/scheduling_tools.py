@@ -7,7 +7,6 @@ from src.planning.task_decomposition import decompose_tasks, split_long_tasks
 from src.planning.tree_of_thoughts import TreeOfThoughtsPlanner, summarize_tot_trace
 from src.schemas import (
     AcademicData,
-    AvailableSlot,
     RevisionTask,
     StudentPreferences,
     StudentProfile,
@@ -42,11 +41,7 @@ def run_planning_pipeline(
     existing_tasks: list[RevisionTask] | None = None,
     use_llm: bool = True,
 ) -> dict[str, Any]:
-    """Exécute le pipeline complet P3 (calendrier -> tâches -> ToT -> validation).
-
-    En mode replanning (`previous_schedule` fourni), les séances `completed` sont
-    conservées et leurs tâches ne sont pas replanifiées.
-    """
+    """Exécute le pipeline complet P3 (calendrier -> tâches -> ToT -> validation)."""
     prefs = profile.preferences
     persona = profile.persona or DEFAULT_PERSONA
 
@@ -80,7 +75,7 @@ def run_planning_pipeline(
         tasks = [t for t in existing_tasks if t.id not in completed_task_ids]
     else:
         raw_tasks = decompose_tasks(
-            modules=academic_data.modules,
+            subjects=list(academic_data.subjects.values()),
             rag_contexts=rag_contexts,
             exams=academic_data.exams,
             preferences=prefs,
@@ -146,7 +141,7 @@ def generate_candidates_tool(
 ) -> str:
     """Génère le meilleur planning faisable via Tree of Thoughts à partir du profil
     étudiant (JSON StudentProfile), des données académiques (JSON AcademicData) et
-    des extraits RAG par module (JSON dict)."""
+    des extraits RAG par matière (JSON dict)."""
     profile = StudentProfile.model_validate_json(profile_json)
     academic = AcademicData.model_validate_json(academic_data_json)
     rag_contexts: dict[str, str] = json.loads(rag_contexts_json)

@@ -1,7 +1,5 @@
-"""Constraints — implementation pending."""
-
 from collections import defaultdict
-from datetime import datetime, timedelta
+from datetime import datetime
 from zoneinfo import ZoneInfo
 
 from src.schemas import (
@@ -22,12 +20,23 @@ def _overlaps(start_a: datetime, end_a: datetime, start_b: datetime, end_b: date
     return start_a < end_b and start_b < end_a
 
 
+def build_exams_by_subject(exams: list[Exam]) -> dict[str, datetime]:
+    """Associe chaque subject_id à la date de son examen le plus proche."""
+    exams_by_subject: dict[str, datetime] = {}
+    for exam in exams:
+        exam_start = _norm(exam.start)
+        for sid in exam.subject_ids:
+            if sid not in exams_by_subject or exam_start < exams_by_subject[sid]:
+                exams_by_subject[sid] = exam_start
+    return exams_by_subject
+
+
 def can_place_session(
     candidate: StudySession,
     existing_sessions: list[StudySession],
     busy_intervals: list[tuple[datetime, datetime]],
     preferences: StudentPreferences,
-    exams_by_module: dict[str, Exam],
+    exams_by_subject: dict[str, datetime],
 ) -> tuple[bool, str | None]:
     """Vérifie si une séance candidate respecte toutes les contraintes strictes."""
     start = _norm(candidate.start)
@@ -44,10 +53,10 @@ def can_place_session(
     if start.time() < preferences.earliest_time or end.time() > preferences.latest_time:
         return False, f"Hors plage horaire autorisée ({start.time()}-{end.time()})."
 
-    # 3. Révision strictement avant l'examen du module
-    exam = exams_by_module.get(candidate.module_id)
-    if exam is not None and end > _norm(exam.start):
-        return False, f"Séance après l'examen de {candidate.module_id}."
+    # 3. Révision strictement avant l'examen de la matière
+    exam_start = exams_by_subject.get(candidate.subject_id)
+    if exam_start is not None and end > exam_start:
+        return False, f"Séance après l'examen de {candidate.subject_id}."
 
     # 4. Aucun chevauchement avec les indisponibilités / cours / examens
     for busy_start, busy_end in busy_intervals:
@@ -79,7 +88,7 @@ def validate_schedule(
 ) -> ValidationReport:
     """Audit complet des contraintes strictes sur un planning."""
     violations: list[str] = []
-    exams_by_module = {exam.module_id: exam for exam in exams}
+    exams_by_subject = build_exams_by_subject(exams)
     daily_minutes: dict = defaultdict(int)
 
     sorted_sessions = sorted(sessions, key=lambda s: _norm(s.start))
@@ -96,9 +105,9 @@ def validate_schedule(
         if start.time() < preferences.earliest_time or end.time() > preferences.latest_time:
             violations.append(f"[{session.id}] Hors horaires autorisés ({start.time()}-{end.time()}).")
 
-        exam = exams_by_module.get(session.module_id)
-        if exam is not None and end > _norm(exam.start):
-            violations.append(f"[{session.id}] Séance après la date d'examen de {session.module_id}.")
+        exam_start = exams_by_subject.get(session.subject_id)
+        if exam_start is not None and end > exam_start:
+            violations.append(f"[{session.id}] Séance après la date d'examen de {session.subject_id}.")
 
         for busy_start, busy_end in busy_intervals:
             if _overlaps(start, end, _norm(busy_start), _norm(busy_end)):

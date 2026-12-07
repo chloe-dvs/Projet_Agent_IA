@@ -67,7 +67,8 @@ PERSONAS = {
 
 def _make_prefs(**overrides) -> StudentPreferences:
     defaults = {
-        "selected_modules": ["BAYES", "IA"],
+        "selected_subjects": ["BAYES", "IA"],
+        "difficult_subjects": [],
         "start_date": date(2026, 12, 2),
         "end_date": date(2026, 12, 5),
         "max_daily_hours": 3.0,
@@ -75,16 +76,15 @@ def _make_prefs(**overrides) -> StudentPreferences:
         "latest_time": time(20, 0),
         "session_duration": 60,
         "allow_weekend": True,
-        "mastery_levels": {"BAYES": 3, "IA": 3},
     }
     defaults.update(overrides)
     return StudentPreferences(**defaults)
 
 
-def _make_task(task_id: str, module_id: str = "BAYES", duration: int = 60) -> RevisionTask:
+def _make_task(task_id: str, subject_id: str = "BAYES", duration: int = 60) -> RevisionTask:
     return RevisionTask(
         id=task_id,
-        module_id=module_id,
+        subject_id=subject_id,
         title=f"Tâche {task_id}",
         objective=f"Objectif {task_id}",
         estimated_duration=duration,
@@ -95,14 +95,14 @@ def _make_task(task_id: str, module_id: str = "BAYES", duration: int = 60) -> Re
 def _make_session(
     session_id: str,
     task_id: str,
-    module_id: str,
+    subject_id: str,
     start: datetime,
     end: datetime,
 ) -> StudySession:
     return StudySession(
         id=session_id,
         task_id=task_id,
-        module_id=module_id,
+        subject_id=subject_id,
         objective=f"Objectif {task_id}",
         start=start,
         end=end,
@@ -110,7 +110,6 @@ def _make_session(
 
 
 def test_empty_schedule_scores_zero():
-    """Un planning vide ne doit jamais être favorisé."""
     prefs = _make_prefs()
     tasks = [_make_task("t1", "BAYES")]
 
@@ -127,7 +126,6 @@ def test_empty_schedule_scores_zero():
 
 
 def test_higher_coverage_yields_higher_score():
-    """Couvrir 100 % des tâches obtient un meilleur score que 50 %."""
     prefs = _make_prefs()
     tasks = [_make_task("t1", "BAYES", 60), _make_task("t2", "BAYES", 60)]
 
@@ -151,9 +149,8 @@ def test_higher_coverage_yields_higher_score():
 
 
 def test_urgency_favors_earlier_session_before_exam():
-    """Placer une séance tôt avant l'examen augmente U(P) et le score Deadline-Driven."""
     prefs = _make_prefs()
-    exam = Exam(module_id="BAYES", start=datetime(2026, 12, 5, 14, 0, tzinfo=TZ))
+    exam = Exam(subject_ids=["BAYES"], start=datetime(2026, 12, 5, 14, 0, tzinfo=TZ))
     tasks = [_make_task("t1", "BAYES", 60)]
 
     early = _make_session(
@@ -174,35 +171,33 @@ def test_urgency_favors_earlier_session_before_exam():
     assert early_score > late_score
 
 
-def test_difficulty_favors_low_mastery_module():
-    """Réviser un module peu maîtrisé (1/5) score mieux que 5/5 sous Improvement-Focused."""
-    prefs = _make_prefs(mastery_levels={"BAYES": 1, "IA": 5})
+def test_difficulty_favors_difficult_subject():
+    prefs = _make_prefs(difficult_subjects=["BAYES"])
     tasks = [_make_task("t1", "BAYES", 60), _make_task("t2", "IA", 60)]
 
-    weak_session = _make_session(
-        "s_weak", "t1", "BAYES",
+    difficult_session = _make_session(
+        "s_diff", "t1", "BAYES",
         datetime(2026, 12, 2, 9, 0, tzinfo=TZ),
         datetime(2026, 12, 2, 10, 0, tzinfo=TZ),
     )
-    strong_session = _make_session(
-        "s_strong", "t2", "IA",
+    normal_session = _make_session(
+        "s_norm", "t2", "IA",
         datetime(2026, 12, 2, 9, 0, tzinfo=TZ),
         datetime(2026, 12, 2, 10, 0, tzinfo=TZ),
     )
 
-    weak_score, weak_details = score_schedule(
-        [weak_session], tasks, PERSONAS["Improvement-Focused"], prefs, []
+    diff_score, diff_details = score_schedule(
+        [difficult_session], tasks, PERSONAS["Improvement-Focused"], prefs, []
     )
-    strong_score, strong_details = score_schedule(
-        [strong_session], tasks, PERSONAS["Improvement-Focused"], prefs, []
+    norm_score, norm_details = score_schedule(
+        [normal_session], tasks, PERSONAS["Improvement-Focused"], prefs, []
     )
 
-    assert weak_details["difficulty"] > strong_details["difficulty"]
-    assert weak_score > strong_score
+    assert diff_details["difficulty"] > norm_details["difficulty"]
+    assert diff_score > norm_score
 
 
-def test_balance_favors_even_module_distribution():
-    """Répartir le temps entre les modules sélectionnés score mieux sous Balanced."""
+def test_balance_favors_even_subject_distribution():
     prefs = _make_prefs()
     tasks = [_make_task("t1", "BAYES", 60), _make_task("t2", "IA", 60)]
 
@@ -239,7 +234,6 @@ def test_balance_favors_even_module_distribution():
 
 
 def test_regularity_favors_ideal_duration_and_even_daily_load():
-    """Des séances de durée idéale réparties régulièrement scorent mieux sous Structured."""
     prefs = _make_prefs(session_duration=60)
     tasks = [_make_task("t1", "BAYES", 60), _make_task("t2", "BAYES", 60)]
 
@@ -259,12 +253,12 @@ def test_regularity_favors_ideal_duration_and_even_daily_load():
         _make_session(
             "s1", "t1", "BAYES",
             datetime(2026, 12, 2, 9, 0, tzinfo=TZ),
-            datetime(2026, 12, 2, 9, 30, tzinfo=TZ),  # 30 min
+            datetime(2026, 12, 2, 9, 30, tzinfo=TZ),
         ),
         _make_session(
             "s2", "t2", "BAYES",
             datetime(2026, 12, 3, 9, 0, tzinfo=TZ),
-            datetime(2026, 12, 3, 10, 30, tzinfo=TZ),  # 90 min
+            datetime(2026, 12, 3, 10, 30, tzinfo=TZ),
         ),
     ]
 
@@ -276,7 +270,6 @@ def test_regularity_favors_ideal_duration_and_even_daily_load():
 
 
 def test_scores_and_subscores_stay_within_bounds():
-    """Le score global et tous les sous-scores restent strictement dans [0, 1]."""
     prefs = _make_prefs()
     tasks = [_make_task("t1", "BAYES", 60)]
     slots = [

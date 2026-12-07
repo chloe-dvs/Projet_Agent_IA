@@ -83,7 +83,8 @@ def parse_personal_calendar(
         return []
 
     with path.open("rb") as f:
-        cal = Calendar.from_ical(f.read())
+        raw_bytes = f.read().replace(b"\r\r\n", b"\r\n")
+        cal = Calendar.from_ical(raw_bytes)
 
     window_start = datetime.combine(start_date, time.min, tzinfo=TZ)
     window_end = datetime.combine(end_date + timedelta(days=1), time.min, tzinfo=TZ)
