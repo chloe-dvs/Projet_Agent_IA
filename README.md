@@ -35,9 +35,7 @@ L'objectif est de transformer les informations académiques et les disponibilit�
 
 L'architecture sépare le traitement offline des données académiques de la planification interactive. Elle repose sur un agent unique, et non sur une architecture multi-agent.
 
-Le schéma de conception initial est disponible dans [ce fichier](Architecture%20du%20tuteur%20de%20planification%20des%20cours.png). Le diagramme ci-dessous représente le workflow actuel.
-
-Le diagramme suivant résume le flux effectivement implémenté :
+Le schéma de conception initial est disponible dans [ce fichier](Architecture%20du%20tuteur%20de%20planification%20des%20cours.png). Le diagramme suivant résume le flux effectivement implémenté : l'agent appelle deux outils, dont le second exécute le pipeline de planification de P3.
 
 ```mermaid
 flowchart TD
@@ -47,8 +45,10 @@ flowchart TD
     E[Étudiant — Streamlit] --> F[P2 Préférences et persona]
     F --> G[P4 Agent ReAct — LangGraph]
     C --> G
-    D --> G
-    G --> H[P3 Tâches et créneaux libres]
+    G --> R[Outil retrieve_academic_context]
+    D --> R
+    R --> S[Outil generate_study_schedule]
+    S --> H[P3 Tâches et créneaux libres]
     H --> I[Tree of Thoughts — scoring]
     I --> J[Validation des contraintes]
     J --> K{Planning valide et non vide ?}
@@ -71,7 +71,7 @@ Le document [Course_Planning_Tutor_v2.pdf](Course_Planning_Tutor_v2.pdf) présen
 | ReportLab | Production de synthèses PDF |
 | Sentence Transformers — multilingual-e5-small | Embeddings sémantiques multilingues |
 | ChromaDB | Stockage et recherche vectorielle persistante |
-| Ollama — Qwen2.5:3b par défaut | Modèle de langage local, Tool Calling, extraction de préférences et décomposition pédagogique |
+| Ollama — Mistral (`mistral:latest`) par défaut | Modèle de langage local, Tool Calling, extraction de préférences et décomposition pédagogique |
 | LangChain | Prompts, messages, communication avec le LLM et outils |
 | LangGraph | Orchestration et interruption pour approbation humaine |
 | icalendar / recurring-ical-events | Traitement de calendriers et d'événements récurrents |
@@ -120,7 +120,7 @@ Le pipeline `src/ingestion/pipeline.py` réalise l'extraction puis contrôle les
 - doublons et valeurs académiques incohérentes ;
 - cohérence des dates, lorsque celles-ci existent.
 
-Les anomalies sont distinguées en erreurs et avertissements. Une erreur bloquante empêche l'écriture de la base validée ; les avertissements sont journalisés. Le pipeline offline produit `output/academic_data.json` pour l’indexation. Dans la version livrée, `src/rag/academic_loader.py` reconstruit les objets `AcademicData` directement depuis les documents et métadonnées de ChromaDB, sans calculer d’embeddings. Le JSON intermédiaire n’est pas inclus dans la dernière archive.
+Les anomalies sont distinguées en erreurs et avertissements. Une erreur bloquante empêche l'écriture de la base validée ; les avertissements sont journalisés. Le pipeline offline produit `output/academic_data.json` pour l’indexation. Dans la version livrée, `src/rag/academic_loader.py` reconstruit les objets `AcademicData` directement depuis les documents et métadonnées de ChromaDB, sans calculer d’embeddings. Le JSON intermédiaire n’est pas inclus dans la dernière archive : la base de connaissances utilisée par l'application est ChromaDB uniquement.
 
 ### 4.4 Retrieval-Augmented Generation (RAG)
 
@@ -235,7 +235,7 @@ P4 assure l'intégration end-to-end des composants P1, P2 et P3 dans une applica
 
 ### 7.1 Agent ReAct et utilisation d'outils
 
-L'agent (`src/agents/planning_agent.py`) utilise ChatOllama avec des outils LangChain. Sa boucle est bornée à six itérations et impose la récupération du contexte avant la génération du planning.
+L'agent (`src/agents/planning_agent.py`) utilise ChatOllama avec des outils LangChain. Sa boucle est bornée à six itérations et impose la récupération du contexte avant la génération du planning : le LLM appelle lui-même les deux outils, et la boucle garantit l'ordre (récupération, puis génération).
 
 | Outil | Entrée | Sortie |
 |---|---|---|
@@ -328,7 +328,7 @@ Projet_Agent_IA/
 │   ├── ui/                     # Formulaire et affichage
 │   └── progress.py             # Progression du workflow
 ├── tests/                      # Tests automatisés
-├── evaluation/                 # Scénarios à compléter
+├── evaluation/                 # Audit complet (audit_full.py), audits texte libre et résultats
 └── docs/                       # Documentation complémentaire
 ```
 
@@ -370,7 +370,7 @@ python -m src.ingestion.pipeline
 python -m src.rag.ingestion
 ```
 
-Attention : cette reconstruction remplace le JSON existant par les données extraites des PDF ; conserver une copie des éventuels examens et horaires ajoutés séparément. Pour les PDF nécessitant l'OCR, installer également OCRmyPDF et ses dépendances système.
+Attention : cette reconstruction régénère les données extraites des PDF ; conserver une copie des éventuels examens et horaires ajoutés séparément. Pour les PDF nécessitant l'OCR, installer également OCRmyPDF et ses dépendances système.
 
 Après une reconstruction, relancer l’application avec `streamlit run app.py`.
 
@@ -388,6 +388,7 @@ Les tests implémentés couvrent principalement :
 | Planification | Charge quotidienne, échéances, manque de temps, découpage et conservation des séances terminées |
 | Scoring | Bornes du score, couverture, urgence, difficulté, régularité et équilibre |
 | Mémoire | Isolation des profils et mise à jour de progression |
+| Audit | Le script d'audit complet fonctionne en mode simulé et son contrôleur détecte les fautes (`tests/test_audit_full.py`) |
 
 Commande :
 
@@ -413,11 +414,26 @@ Le 8 décembre 2026, l'exécution locale sous Windows a donné **43 tests réuss
 | Modification | Retour au formulaire | Retour au formulaire et possibilité de régénérer |
 | Export ICS | Événements correspondant aux séances | Fichier généré et contenu inspecté : cinq événements sans chevauchement sur un essai |
 
-Un audit partiel de la version du 8 décembre a également relevé 90 tests réussis ; la suite complète n’a pas été exécutée dans cet environnement en raison de dépendances manquantes. Les tests du formulaire, de l’affichage et du chargement académique ont été ajoutés depuis les premiers essais. Les tests automatisés dédiés à l’ingestion, au RAG, au workflow complet et à l’export restent à compléter. Les scénarios manuels ci-dessus ne remplacent pas ces tests de régression.
+Un audit partiel de la version du 8 décembre a également relevé 90 tests réussis ; la suite complète n’a pas été exécutée dans cet environnement en raison de dépendances manquantes. Les tests du formulaire, de l’affichage, du chargement académique et du script d'audit ont été ajoutés depuis les premiers essais. Les tests automatisés dédiés à l’ingestion, au RAG, au workflow complet et à l’export restent à compléter. Les scénarios manuels ci-dessus ne remplacent pas ces tests de régression.
 
-Les scénarios ci-dessus documentent des essais historiques ; ils doivent être rejoués sur la version finale pour établir un taux de réussite de bout en bout. Le fichier `evaluation/scenarios.json` reste à compléter si l’équipe souhaite une représentation exploitable automatiquement.
+### Audit complet sur 30 étudiants synthétiques
 
-### Performances observées
+Un audit de bout en bout a été réalisé le 8 décembre 2026 avec `mistral:latest` (`python -m evaluation.audit_full --n 30 --seed 42`). Il suit le chemin de l'application (formulaire, texte libre, persona, graphe LangGraph, agent et outils, pause de validation) et vérifie chaque planning contre la vérité terrain de l'étudiant. Le script n'approuve jamais : les chemins d'approbation, de refus et d'export ne sont donc pas exercés par cet audit. Le compte rendu complet se trouve dans `evaluation/results/full_audit_*/compte_rendu.md`.
+
+| Indicateur | Mesure | Cible |
+|---|---:|---:|
+| Plannings sans aucune violation de contrainte dure | 100 % | 100 % |
+| Scénarios entièrement réussis | 80 % | 90 % (non atteinte) |
+| Textes libres correctement compris | 100 % | 85 % |
+| Persona conforme au profil de travail | 100 % | 90 % |
+| Couverture moyenne des tâches de révision | 90 % | 80 % |
+| Agent : appel des 2 outils, dans l'ordre | 100 % | 100 % |
+| Validation humaine : pause atteinte, aucune écriture avant accord | 100 % | 100 % |
+| Temps moyen pour produire un planning | 33,3 s (médiane 33,2 s) | — |
+
+Ces mesures portent sur des étudiants synthétiques ; elles ne remplacent pas une étude avec de vrais utilisateurs.
+
+### Performances observées (essais historiques)
 
 | Mesure | Résultat |
 |---|---:|
@@ -425,7 +441,7 @@ Les scénarios ci-dessus documentent des essais historiques ; ils doivent être 
 | Décomposition pédagogique, deux matières | 52,29 à 96,75 s |
 | Dernier essai à deux matières | 10 tâches, 11 après découpage, validation positive |
 
-Ces durées proviennent des logs de décomposition sur Qwen2.5:3b exécuté sur CPU. Elles ne représentent pas la latence totale de génération. Les essais utilisent des matières et contextes différents ; il ne s'agit pas d'un benchmark contrôlé. Les temps détaillés de l'agent, du RAG et de l'optimisation restent à mesurer.
+Ces durées proviennent des logs de décomposition de premiers essais sur Qwen2.5:3b exécuté sur CPU, avant le passage à Mistral. Elles ne représentent pas la latence totale de génération. Les essais utilisent des matières et contextes différents ; il ne s'agit pas d'un benchmark contrôlé. La mesure de référence actuelle est le temps moyen de l'audit complet ci-dessus.
 
 ### Indicateurs de réussite proposés dans le Project Canvas
 
@@ -456,8 +472,8 @@ Un deuxième scénario peut imposer un temps insuffisant afin de vérifier que l
 | Personas heuristiques | Calibrer les pondérations à partir de retours étudiants |
 | Suivi de progression non intégré à l'interface | Connecter la mémoire et proposer une replanification incrémentale |
 | Import ICS enregistré avant approbation du planning | Envisager une zone temporaire avant sauvegarde définitive |
-| Latence des appels LLM séquentiels sur CPU | Instrumenter les étapes, mettre en cache les ressources et réutiliser les tâches lorsque pertinent |
-| Évaluation expérimentale incomplète | Compléter les tests et mener une étude utilisateur |
+| Latence des appels LLM séquentiels sur CPU (environ 33 s en moyenne par planning) | Instrumenter les étapes, mettre en cache les ressources et réutiliser les tâches lorsque pertinent |
+| Évaluation sur étudiants synthétiques uniquement ; 80 % des scénarios entièrement réussis (cible 90 %) | Analyser les échecs, mener une étude utilisateur et compléter les tests des chemins d'approbation, de refus et d'export |
 | Validation de certains cas limites | Renforcer le contrôle des dates de séances et des bornes des indisponibilités récurrentes |
 
 ### Protection des données
