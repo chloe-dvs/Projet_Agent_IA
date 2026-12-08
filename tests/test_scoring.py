@@ -148,8 +148,10 @@ def test_higher_coverage_yields_higher_score():
     assert full_score > partial_score
 
 
-def test_urgency_favors_earlier_session_before_exam():
-    prefs = _make_prefs()
+def test_urgency_favors_session_close_to_exam():
+    """« Je préfère travailler au plus proche d'un examen » = 5 : plus la séance est
+    proche de l'examen (tout en restant avant), meilleur est le sous-score d'urgence."""
+    prefs = _make_prefs(habits={"urgency": 5})
     exam = Exam(subject_ids=["BAYES"], start=datetime(2026, 12, 5, 14, 0, tzinfo=TZ))
     tasks = [_make_task("t1", "BAYES", 60)]
 
@@ -167,8 +169,8 @@ def test_urgency_favors_earlier_session_before_exam():
     early_score, early_details = score_schedule([early], tasks, PERSONAS["Deadline-Driven"], prefs, [exam])
     late_score, late_details = score_schedule([late], tasks, PERSONAS["Deadline-Driven"], prefs, [exam])
 
-    assert early_details["urgency"] > late_details["urgency"]
-    assert early_score > late_score
+    assert late_details["urgency"] > early_details["urgency"]
+    assert late_score > early_score
 
 
 def test_difficulty_favors_difficult_subject():
@@ -325,3 +327,24 @@ def test_preferred_periods_bonus_favors_afternoon_and_stays_bounded():
     assert morning_details["preferred_share"] == 0.0
     assert afternoon_score > morning_score
     assert 0.0 <= afternoon_score <= 1.0
+
+
+def _urgency_pair(answer):
+    prefs = _make_prefs(habits={"urgency": answer})
+    exam = Exam(subject_ids=["BAYES"], start=datetime(2026, 12, 5, 14, 0, tzinfo=TZ))
+    tasks = [_make_task("t1", "BAYES", 60)]
+    early = _make_session("e", "t1", "BAYES", datetime(2026, 12, 2, 9, 0, tzinfo=TZ), datetime(2026, 12, 2, 10, 0, tzinfo=TZ))
+    late = _make_session("l", "t1", "BAYES", datetime(2026, 12, 5, 10, 0, tzinfo=TZ), datetime(2026, 12, 5, 11, 0, tzinfo=TZ))
+    _, d_early = score_schedule([early], tasks, PERSONAS["Deadline-Driven"], prefs, [exam])
+    _, d_late = score_schedule([late], tasks, PERSONAS["Deadline-Driven"], prefs, [exam])
+    return d_early["urgency"], d_late["urgency"]
+
+
+def test_urgency_answer_1_favors_anticipation():
+    early, late = _urgency_pair(1)
+    assert early > late
+
+
+def test_urgency_answer_3_is_neutral():
+    early, late = _urgency_pair(3)
+    assert early == late == 0.5

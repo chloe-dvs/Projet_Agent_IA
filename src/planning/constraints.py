@@ -1,5 +1,5 @@
 from collections import defaultdict
-from datetime import datetime
+from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
 from src.schemas import (
@@ -10,6 +10,10 @@ from src.schemas import (
 )
 
 TZ = ZoneInfo("Europe/Paris")
+
+# Pause minimale entre une séance de révision et toute autre occupation
+# (autre séance, cours, indisponibilité, examen).
+MIN_BREAK = timedelta(minutes=15)
 
 
 def _norm(dt: datetime) -> datetime:
@@ -58,18 +62,19 @@ def can_place_session(
     if exam_start is not None and end > exam_start:
         return False, f"Séance après l'examen de {candidate.subject_id}."
 
-    # 4. Aucun chevauchement avec les indisponibilités / cours / examens
+    # 4. Aucun chevauchement avec les indisponibilités / cours / examens,
+    #    pause de MIN_BREAK comprise avant et après
     for busy_start, busy_end in busy_intervals:
-        if _overlaps(start, end, _norm(busy_start), _norm(busy_end)):
-            return False, f"Chevauchement avec un créneau occupé ({busy_start} - {busy_end})."
+        if _overlaps(start - MIN_BREAK, end + MIN_BREAK, _norm(busy_start), _norm(busy_end)):
+            return False, f"Moins de 15 min de pause avec un créneau occupé ({busy_start} - {busy_end})."
 
     # 5. Aucun chevauchement avec les séances déjà planifiées + max quotidien
     day_minutes = int((end - start).total_seconds() // 60)
     for session in existing_sessions:
         s_start = _norm(session.start)
         s_end = _norm(session.end)
-        if _overlaps(start, end, s_start, s_end):
-            return False, f"Chevauchement avec la séance {session.id}."
+        if _overlaps(start - MIN_BREAK, end + MIN_BREAK, s_start, s_end):
+            return False, f"Moins de 15 min de pause avec la séance {session.id}."
         if s_start.date() == start.date():
             day_minutes += int((s_end - s_start).total_seconds() // 60)
 
@@ -110,15 +115,16 @@ def validate_schedule(
             violations.append(f"[{session.id}] Séance après la date d'examen de {session.subject_id}.")
 
         for busy_start, busy_end in busy_intervals:
-            if _overlaps(start, end, _norm(busy_start), _norm(busy_end)):
-                violations.append(f"[{session.id}] Chevauchement avec événement occupé.")
+            if _overlaps(start - MIN_BREAK, end + MIN_BREAK, _norm(busy_start), _norm(busy_end)):
+                violations.append(f"[{session.id}] Chevauchement ou moins de 15 min de pause avec un événement occupé.")
                 break
 
         if i > 0:
             prev_end = _norm(sorted_sessions[i - 1].end)
-            if start < prev_end:
+            if start < prev_end + MIN_BREAK:
                 violations.append(
-                    f"[{session.id}] Chevauchement avec la séance précédente ({sorted_sessions[i - 1].id})."
+                    f"[{session.id}] Chevauchement ou moins de 15 min de pause avec la séance précédente "
+                    f"({sorted_sessions[i - 1].id})."
                 )
 
     max_minutes = int(preferences.max_daily_hours * 60)

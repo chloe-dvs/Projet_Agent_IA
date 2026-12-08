@@ -6,6 +6,7 @@ from typing import Literal
 from zoneinfo import ZoneInfo
 
 from src.planning.constraints import (
+    MIN_BREAK,
     build_exams_by_subject,
     can_place_session,
     validate_schedule,
@@ -87,7 +88,7 @@ class TreeOfThoughtsPlanner:
         beam_width: int = 3,
         max_depth: int = 30,
         max_seconds: float = 5.0,
-        max_candidates_per_task: int = 3,
+        max_candidates_per_task: int = 4,
     ) -> None:
         self.beam_width = beam_width
         self.max_depth = max_depth
@@ -166,21 +167,26 @@ class TreeOfThoughtsPlanner:
             if (free_end - free_start) < duration:
                 continue
 
-            # Départs à tester dans cet intervalle libre :
-            # toujours free_start, plus le début des plages préférées si renseignées
-            candidate_starts: list[datetime] = [free_start]
+            # Départs à tester dans cet intervalle libre : au plus tôt et au plus tard
+            # (avec ou sans la pause de MIN_BREAK : can_place_session tranche),
+            # plus le début des plages préférées si renseignées
+            candidate_starts: list[datetime] = []
+            for start_dt in (free_start, free_start + MIN_BREAK,
+                             free_end - duration, free_end - MIN_BREAK - duration):
+                if free_start <= start_dt and start_dt + duration <= free_end and start_dt not in candidate_starts:
+                    candidate_starts.append(start_dt)
             if preferences.preferred_periods:
                 for period in preferences.preferred_periods:
                     p_start_time, p_end_time = PERIOD_HOURS[period]
                     p_start = datetime.combine(free_start.date(), p_start_time, tzinfo=TZ)
                     p_end = datetime.combine(free_start.date(), p_end_time, tzinfo=TZ)
-                    eff_start = max(free_start, p_start)
-                    if (
-                        eff_start < p_end
-                        and eff_start + duration <= free_end
-                        and eff_start not in candidate_starts
-                    ):
-                        candidate_starts.append(eff_start)
+                    for eff_start in (max(free_start, p_start), max(free_start + MIN_BREAK, p_start)):
+                        if (
+                            eff_start < p_end
+                            and eff_start + duration <= free_end
+                            and eff_start not in candidate_starts
+                        ):
+                            candidate_starts.append(eff_start)
 
             for start_dt in candidate_starts:
                 cand = StudySession(
@@ -252,6 +258,11 @@ class TreeOfThoughtsPlanner:
             _add_if_new(preferred_days[0])
         elif len(candidate_pool) > 1:
             _add_if_new(candidate_pool[-1])
+
+        # 4. Au plus tard avant l'examen de la matière (urgence : réviser au plus près
+        #    de l'examen). Le score, pondéré par le persona, départage les branches.
+        if task.subject_id in exams_by_subject:
+            _add_if_new(max(candidate_pool, key=lambda c: c.start))
 
         return chosen
 

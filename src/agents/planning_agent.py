@@ -12,6 +12,7 @@ from langchain_core.messages import SystemMessage, HumanMessage, ToolMessage
 from langchain_ollama import ChatOllama
 from src.config import OLLAMA_MODEL, OLLAMA_BASE_URL
 from src.tools.scheduling_tools import run_planning_pipeline
+from src.progress import report_progress, scaled
 
 
 def plan(profile, academic):
@@ -28,7 +29,9 @@ def plan(profile, academic):
             contexts[sid] = '\n'.join(filter(None, [subject.name, subject.summary, subject.prerequisites, subject.evaluation]))
         try:
             retriever = get_retriever()
-            for sid in contexts:
+            for index, sid in enumerate(contexts):
+                report_progress(scaled(0.08, 0.28, index, len(contexts)),
+                                f"Recherche dans les syllabus (ChromaDB) : {academic.subjects[sid].name}")
                 hits = retriever.search("Objectifs pédagogiques, programme et notions à réviser", subject_id=sid, top_k=5)
                 if hits:
                     contexts[sid] += "\n" + "\n".join(hit["text"] for hit in hits)
@@ -53,6 +56,7 @@ def plan(profile, academic):
         return json.dumps({'valid': s.validation.is_valid, 'sessions': len(s.sessions), 'score': s.score, 'unscheduled': len(s.unscheduled_tasks)})
 
     tools = {t.name: t for t in (retrieve_academic_context, generate_study_schedule)}
+    report_progress(0.05, "L'agent prépare la planification…")
     llm = ChatOllama(model=OLLAMA_MODEL, base_url=OLLAMA_BASE_URL, temperature=0).bind_tools(list(tools.values()))
     messages = [SystemMessage(content='You are a study planning agent. Call retrieve_academic_context first, then generate_study_schedule. Never invent data or save anything. Use tools, not prose.'), HumanMessage(content='Generate my revision schedule for the selected subjects.')]
     for _ in range(6):

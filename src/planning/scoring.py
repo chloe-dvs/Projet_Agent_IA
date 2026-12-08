@@ -59,15 +59,23 @@ def score_schedule(
             if sid not in exams_by_subject or exam_start < exams_by_subject[sid]:
                 exams_by_subject[sid] = exam_start
 
-    # 1. Urgence U(P) : récompense les séances placées tôt avant l'examen de la matière
+    # 1. Urgence U(P) : position des séances par rapport à l'examen de la matière,
+    #    selon la réponse à « Je préfère travailler au plus proche d'un examen » (1–5) :
+    #      5 -> récompense les séances au plus près de l'examen,
+    #      1 -> récompense les séances le plus tôt possible (anticipation),
+    #      3 ou pas de réponse -> neutre (0,5 pour toutes les séances).
+    #    closeness = 1 juste avant l'examen, 0 au tout début de la période.
     period_start = datetime.combine(preferences.start_date, preferences.earliest_time, tzinfo=TZ)
+    urgency_answer = preferences.habits.get("urgency", 3)
+    direction = (urgency_answer - 3) / 2          # -1 (au plus tôt) … +1 (au plus près)
     urgency_scores: list[float] = []
     for s in sessions:
         exam_dt = exams_by_subject.get(s.subject_id)
         if exam_dt and exam_dt > period_start:
             total_span = (exam_dt - period_start).total_seconds()
             remaining = max(0.0, (exam_dt - _norm(s.end)).total_seconds())
-            urgency_scores.append(min(1.0, remaining / total_span))
+            closeness = 1.0 - min(1.0, remaining / total_span)
+            urgency_scores.append(0.5 + direction * (closeness - 0.5))
         else:
             urgency_scores.append(0.5)
     u_score = sum(urgency_scores) / len(urgency_scores)

@@ -2,13 +2,14 @@ import logging
 import re
 from collections import defaultdict
 from datetime import timedelta
-from pathlib import Path
 from uuid import uuid4
 from zoneinfo import ZoneInfo
 
 import streamlit as st
 from langgraph.types import Command
-from src.schemas import AcademicData, StudentPreferences, StudentProfile
+from src.schemas import StudentPreferences, StudentProfile
+from src.rag.academic_loader import load_academic_data
+from src.ui.schedule_view import busy_blocks_by_day
 from src.personas.matching import match_persona, derive_style
 from src.tools.preference_tools import validate_preferences, extract_preferences
 from src.graphs.planning_graph import build_graph
@@ -46,10 +47,14 @@ def clear_result():
 
 st.title('📚 Course Planning Tutor')
 st.caption('Votre assistant intelligent de planification des révisions — GRP04')
+@st.cache_resource(show_spinner='Chargement des matières depuis ChromaDB…')
+def load_base():
+    return load_academic_data()
+
 try:
-    base = AcademicData.model_validate_json(Path('output/academic_data.json').read_text(encoding='utf-8'))
+    base = load_base()
 except Exception as exc:
-    st.error('Impossible de charger les données académiques.')
+    st.error('Impossible de charger les données académiques depuis ChromaDB (output/chroma_db).')
     st.exception(exc)
     st.stop()
 if 'graph' not in st.session_state:
@@ -65,6 +70,7 @@ st.subheader('Génération du planning')
 st.caption('L’agent récupère les informations académiques, décompose les matières et optimise les créneaux. La génération peut prendre plusieurs minutes.')
 if st.button('Générer un planning', type='primary'):
     clear_result()
+    progress = None
     try:
         if not re.fullmatch(r'[A-Za-z0-9_-]{1,64}', student):
             raise ValueError('Identifiant invalide : utilisez des lettres, chiffres, tirets ou underscores.')
@@ -88,9 +94,11 @@ if st.button('Générer un planning', type='primary'):
             organization_style=style, unavailability=unavailability, habits=form['habits'],
             calendar_path=calendar_path, calendar_kind=form['calendar_kind'])
         academic = base.model_copy(update={'exams': exams or base.exams})
-        with st.spinner('Analyse des préférences…'):
-            extracted = extract_preferences(form['text'], prefs, names)
+        progress = st.progress(0.0, text='Analyse de ton texte libre…')
+        extracted = extract_preferences(form['text'], prefs, names)
+        progress.progress(0.03, text='Préférences comprises.')
         if extracted.needs_clarification:
+            progress.empty()
             st.warning('Veuillez préciser vos préférences : ' + ' ; '.join(extracted.clarification_questions))
             st.stop()
         prefs = extracted.preferences
@@ -101,13 +109,25 @@ if st.button('Générer un planning', type='primary'):
         profile = StudentProfile(student_id=student, preferences=prefs, persona=match_persona(prefs))
         config = {'configurable': {'thread_id': str(uuid4())}}
         st.session_state.config = config
-        with st.spinner('Récupération RAG, décomposition pédagogique et optimisation du planning…'):
-            st.session_state.result = graph.invoke({'profile':profile, 'academic':academic}, config)
+        # Génération en flux : les étapes remontent via report_progress (src/progress.py)
+        final_state = None
+        for mode, chunk in graph.stream({'profile': profile, 'academic': academic}, config,
+                                        stream_mode=['custom', 'values']):
+            if mode == 'custom' and 'progress' in chunk:
+                progress.progress(chunk['progress'], text=chunk['label'])
+            elif mode == 'values':
+                final_state = chunk
+        progress.empty()
+        st.session_state.result = final_state
         st.session_state.input_snapshot = {'start': start, 'end': end}
     except ValidationError as exc:
+        if progress is not None:
+            progress.empty()
         logger.warning('Preferences invalides : %s', exc)
         st.error('Certaines réponses du formulaire sont à corriger :\n\n' + '\n'.join(f'- {m}' for m in format_validation_error(exc)))
     except Exception as exc:
+        if progress is not None:
+            progress.empty()
         logger.exception('Planning generation failed')
         st.error(str(exc))
         with st.expander('Détails techniques'):
@@ -156,13 +176,14 @@ elif result:
         agenda, table, stats = st.tabs(['Calendrier', 'Liste des séances', 'Répartition'])
         with agenda:
             import html
-            snapshot = st.session_state.get('input_snapshot', {})
             first = profile.preferences.start_date
             last = profile.preferences.end_date
-            blocked_days = set(snapshot.get('blocked', []))
+            busy = busy_blocks_by_day(profile.preferences, result['academic'])
             exam_days = defaultdict(list)
             for exam in result['academic'].exams:
                 exam_days[local(exam.start).date()].append(exam)
+            st.caption('Légende : séances de révision en couleur · ▒ cours et perso (importés) · '
+                       '┊ plages estimées dans le tableau · examens en jaune.')
             week_start = first - timedelta(days=first.weekday())
             while week_start <= last:
                 st.markdown(f'**Semaine du {week_start:%d/%m}**')
@@ -174,17 +195,23 @@ elif result:
                         if not first <= day <= last:
                             st.caption('Hors période')
                             continue
-                        if day in blocked_days:
-                            st.caption('Indisponible')
                         for exam in exam_days[day]:
                             label = ', '.join(names.get(sid,sid) for sid in exam.subject_ids)
                             st.warning(f'Examen {local(exam.start):%H:%M} — {label}')
+                        items = []
+                        for b in busy.get(day, []):
+                            border = 'dashed' if b.estimated else 'solid'
+                            hours = 'Toute la journée' if b.all_day else f'{b.start:%H:%M} – {b.end:%H:%M}'
+                            detail = f'<br><small>{html.escape(b.detail)}</small>' if b.detail else ''
+                            items.append((b.start, f'<div style="border:1px {border} rgba(128,128,128,.5);padding:6px 8px;margin-bottom:8px;border-radius:4px;background:repeating-linear-gradient(45deg,rgba(128,128,128,.10),rgba(128,128,128,.10) 6px,rgba(128,128,128,.04) 6px,rgba(128,128,128,.04) 12px);opacity:.85;overflow-wrap:anywhere"><small>{hours}</small><br><i>{html.escape(b.label)}</i>{detail}</div>'))
                         for s in grouped[day]:
                             color = palette[s.subject_id]
                             label = html.escape(names.get(s.subject_id,s.subject_id))
                             objective = html.escape(s.objective)
-                            st.markdown(f'<div style="border-left:4px solid {color};padding:8px;margin-bottom:8px;border-radius:4px;background:rgba(128,128,128,.09);overflow-wrap:anywhere"><small>{local(s.start):%H:%M} – {local(s.end):%H:%M}</small><br><b>{label}</b><br><small>{objective}</small></div>', unsafe_allow_html=True)
-                        if not grouped[day] and not exam_days[day] and day not in blocked_days:
+                            items.append((local(s.start), f'<div style="border-left:4px solid {color};padding:8px;margin-bottom:8px;border-radius:4px;background:rgba(128,128,128,.09);overflow-wrap:anywhere"><small>{local(s.start):%H:%M} – {local(s.end):%H:%M}</small><br><b>{label}</b><br><small>{objective}</small></div>'))
+                        for _, block_html in sorted(items, key=lambda item: item[0]):
+                            st.markdown(block_html, unsafe_allow_html=True)
+                        if not items and not exam_days[day]:
                             st.caption('Libre')
                 week_start += timedelta(days=7)
         with table:

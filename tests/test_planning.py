@@ -384,3 +384,68 @@ def test_preferred_periods_is_soft_when_unavailable():
     assert schedule.validation.is_valid
     assert len(schedule.sessions) == 2
     assert schedule.unscheduled_tasks == []
+
+# --- Pause de 15 min et urgence « au plus proche de l'examen » -------------------
+
+def _make_academic() -> AcademicData:
+    return AcademicData(modules=[Module(id="MOD", module_name="Module", subjects=[
+        Subject(id="BAYES", module_id="MOD", name="Bayesian Statistics"),
+        Subject(id="IA", module_id="MOD", name="Intelligence artificielle"),
+    ])])
+
+
+def _session(sid, start, end, subject="BAYES"):
+    from src.schemas import StudySession
+    return StudySession(id=sid, task_id=sid, subject_id=subject, objective="o", start=start, end=end)
+
+
+def test_break_required_between_sessions_and_busy_intervals():
+    from src.planning.constraints import can_place_session
+    prefs = _make_prefs()
+    day = date(2026, 12, 2)
+    at = lambda h, m=0: datetime.combine(day, time(h, m), tzinfo=TZ)
+    existing = [_session("s1", at(9), at(10))]
+    busy = [(at(14), at(16))]                       # un cours
+    # Collée à la séance précédente : refusée ; 15 min après : acceptée
+    assert not can_place_session(_session("c", at(10), at(11)), existing, busy, prefs, {})[0]
+    assert can_place_session(_session("c", at(10, 15), at(11, 15)), existing, busy, prefs, {})[0]
+    # Finit juste au début du cours : refusée ; 15 min avant : acceptée
+    assert not can_place_session(_session("c", at(13), at(14)), existing, busy, prefs, {})[0]
+    assert can_place_session(_session("c", at(12, 45), at(13, 45)), existing, busy, prefs, {})[0]
+    # Commence à la fin du cours : refusée ; 15 min après : acceptée
+    assert not can_place_session(_session("c", at(16), at(17)), existing, busy, prefs, {})[0]
+    assert can_place_session(_session("c", at(16, 15), at(17, 15)), existing, busy, prefs, {})[0]
+
+
+def test_generated_schedule_always_has_15_min_breaks():
+    from src.schemas import Unavailability
+    prefs = _make_prefs(
+        max_daily_hours=6.0,
+        unavailability=[Unavailability(weekday="wednesday", all_day=False, start_time=time(12), end_time=time(13))],
+    )
+    tasks = [RevisionTask(id=f"t{i}", subject_id="BAYES" if i % 2 else "IA", title="t", objective="o",
+                          estimated_duration=60, priority=0.5) for i in range(10)]
+    profile = StudentProfile(student_id="s", preferences=prefs, persona=_make_persona())
+    result = run_planning_pipeline(profile, _make_academic(), {}, existing_tasks=tasks, use_llm=False)
+    sessions = sorted(result["schedule"].sessions, key=lambda s: s.start)
+    assert result["schedule"].validation.is_valid and sessions
+    for a, b in zip(sessions, sessions[1:]):
+        if a.start.date() == b.start.date():
+            assert (b.start - a.end).total_seconds() >= 15 * 60
+    noon = [s for s in sessions if s.start.weekday() == 2]
+    for s in noon:   # mercredi : rien entre 11h45 et 13h15
+        assert s.end.astimezone(TZ).time() <= time(11, 45) or s.start.astimezone(TZ).time() >= time(13, 15)
+
+
+def test_urgency_5_places_sessions_close_to_exam():
+    prefs = _make_prefs(start_date=date(2026, 12, 1), end_date=date(2026, 12, 14),
+                        selected_subjects=["BAYES"], difficult_subjects=[], habits={"urgency": 5})
+    exam = datetime(2026, 12, 12, 9, 0, tzinfo=TZ)
+    tasks = [RevisionTask(id=f"t{i}", subject_id="BAYES", title="t", objective="o",
+                          estimated_duration=60, priority=0.5, deadline=exam) for i in range(3)]
+    academic = _make_academic().model_copy(update={"exams": [Exam(subject_ids=["BAYES"], start=exam)]})
+    profile = StudentProfile(student_id="s", preferences=prefs, persona=_make_persona("Deadline-Driven"))
+    sessions = run_planning_pipeline(profile, academic, {}, existing_tasks=tasks, use_llm=False)["schedule"].sessions
+    assert len(sessions) == 3
+    assert all((exam - s.end).days < 3 for s in sessions)     # dans les 3 derniers jours
+    assert all(s.end <= exam for s in sessions)               # jamais après l'examen

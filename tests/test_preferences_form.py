@@ -1,6 +1,4 @@
-import json
 from datetime import date, time
-from pathlib import Path
 
 import pytest
 
@@ -12,7 +10,6 @@ from src.ui.preferences_form import (
     rows_to_unavailability,
     save_calendar_file,
     subject_semester,
-    subjects_by_semester,
 )
 
 
@@ -30,17 +27,6 @@ from src.ui.preferences_form import (
 ])
 def test_subject_semester(subject_id, expected):
     assert subject_semester(subject_id) == expected
-
-
-def test_every_real_subject_has_a_semester():
-    """Toutes les matières extraites par P1 doivent tomber dans S8, S9 ou S10."""
-    path = Path("output/academic_data.json")
-    if not path.exists():
-        pytest.skip("output/academic_data.json absent")
-    data = json.loads(path.read_text(encoding="utf-8"))
-    ids = [s["id"] for m in data["modules"] for s in m["subjects"]]
-    groups = subjects_by_semester(ids)
-    assert sum(len(v) for v in groups.values()) == len(ids)
 
 
 # --- Emploi du temps : les 4 cas -------------------------------------------

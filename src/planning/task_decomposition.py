@@ -8,6 +8,7 @@ from langchain_ollama import ChatOllama
 from pydantic import BaseModel, Field, field_validator
 
 from src.planning.constraints import build_exams_by_subject
+from src.progress import report_progress, scaled
 from src.schemas import Exam, RevisionTask, StudentPreferences, Subject
 
 
@@ -210,8 +211,10 @@ def decompose_tasks(
 
     all_tasks: list[RevisionTask] = []
 
-    for subject in target_subjects:
+    for index, subject in enumerate(target_subjects):
 
+        report_progress(scaled(0.30, 0.80, index, len(target_subjects)),
+                        f"Découpage en tâches : {subject.name} ({index + 1}/{len(target_subjects)})")
         subject_start = perf_counter()
 
         exam_start = exams_by_subject.get(subject.id)

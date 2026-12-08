@@ -5,6 +5,7 @@ from langgraph.types import interrupt
 from src.graphs.state import PlanningState
 from src.agents.planning_agent import plan
 from src.tools.export_tools import save_approved
+from src.progress import report_progress
 
 logger = logging.getLogger(__name__)
 
@@ -12,6 +13,7 @@ logger = logging.getLogger(__name__)
 def generate(state):
     try:
         schedule, trace = plan(state['profile'], state['academic'])
+        report_progress(1.0, 'Planning prêt.')
         logger.info('Tool calls: %s; valid=%s', trace, schedule.validation.is_valid)
         return {'schedule': schedule, 'trace': trace, 'error': ''}
     except Exception as exc:

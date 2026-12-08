@@ -13,6 +13,7 @@ from src.schemas import (
     StudyPersona,
     StudySchedule,
 )
+from src.progress import report_progress
 from src.tools.calendar_tools import (
     calculate_available_slots,
     merge_busy_intervals,
@@ -55,6 +56,7 @@ def run_planning_pipeline(
         completed_task_ids = {s.task_id for s in completed_sessions}
 
     # 2. Calendrier importé + fusion des indisponibilités + créneaux libres
+    report_progress(0.28, "Calcul des créneaux libres…")
     calendar_events = (
         parse_calendar(
             prefs.calendar_path,
@@ -88,6 +90,7 @@ def run_planning_pipeline(
         tasks = split_long_tasks(raw_tasks, prefs.session_duration)
 
     # 4. Exploration Tree of Thoughts + validation Python + scoring
+    report_progress(0.82, "Exploration des plannings possibles (Tree of Thoughts)…")
     planner = TreeOfThoughtsPlanner()
     best_schedule, tot_nodes = planner.search(
         student_id=profile.student_id,
@@ -100,6 +103,7 @@ def run_planning_pipeline(
         fixed_sessions=completed_sessions,
     )
 
+    report_progress(0.95, "Validation du planning…")
     return {
         "schedule": best_schedule,
         "tasks": tasks,

@@ -279,14 +279,10 @@ def save_calendar_file(content: bytes, student_id: str, base_dir=DEFAULT_BASE_DI
 # ---------------------------------------------------------------------------
 
 def _toggle_semester(semester: str, ids: list[str]) -> None:
+    """Case « Tout sélectionner » d'un semestre : remplit ou vide sa liste."""
     import streamlit as st
 
-    current = list(st.session_state.get("selected_subjects", []))
-    if st.session_state[f"sem_{semester}"]:
-        current += [sid for sid in ids if sid not in current]
-    else:
-        current = [sid for sid in current if sid not in ids]
-    st.session_state["selected_subjects"] = current
+    st.session_state[f"subjects_{semester}"] = list(ids) if st.session_state[f"sem_{semester}"] else []
 
 
 def render_preferences_form(names: dict[str, str]) -> dict:
@@ -302,14 +298,19 @@ def render_preferences_form(names: dict[str, str]) -> dict:
     with st.container(border=True):
         st.subheader("1. Profil et matières")
         answers["student"] = st.text_input("Identifiant étudiant", "demo")
-        st.caption("Cocher un semestre sélectionne toutes ses matières ; tu peux ensuite en retirer.")
-        cols = st.columns(len(SEMESTERS))
-        for col, semester in zip(cols, SEMESTERS):
-            col.checkbox(f"{semester} ({len(by_semester[semester])} matières)", key=f"sem_{semester}",
-                         on_change=_toggle_semester, args=(semester, by_semester[semester]))
-        answers["selected"] = st.multiselect(
-            "Matières à réviser", ordered, key="selected_subjects",
-            format_func=lambda x: f"[{subject_semester(x) or '?'}] {names[x]}")
+        st.write("**Matières à réviser**")
+        st.caption("Ouvre la liste d'un semestre pour choisir tes matières, "
+                   "ou coche « Tout » pour les prendre toutes (tu peux ensuite en retirer).")
+        selected: list[str] = []
+        for semester in SEMESTERS:
+            ids = by_semester[semester]
+            check_col, list_col = st.columns([1, 5])
+            check_col.checkbox(f"Tout le {semester}", key=f"sem_{semester}",
+                               on_change=_toggle_semester, args=(semester, ids))
+            selected += list_col.multiselect(
+                f"{semester} — {len(ids)} matières", ids, key=f"subjects_{semester}",
+                format_func=lambda x: names[x], placeholder=f"Choisir des matières du {semester}…")
+        answers["selected"] = selected
         answers["difficult"] = st.multiselect(
             "Matières difficiles pour toi", answers["selected"], format_func=lambda x: names[x])
 
