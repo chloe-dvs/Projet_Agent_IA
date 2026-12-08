@@ -16,7 +16,7 @@ from src.schemas import (
 from src.tools.calendar_tools import (
     calculate_available_slots,
     merge_busy_intervals,
-    parse_personal_calendar,
+    parse_calendar,
 )
 
 DEFAULT_PERSONA = StudyPersona(
@@ -54,18 +54,21 @@ def run_planning_pipeline(
         ]
         completed_task_ids = {s.task_id for s in completed_sessions}
 
-    # 2. Calendrier personnel + fusion des indisponibilités + créneaux libres
-    personal_events = (
-        parse_personal_calendar(
-            prefs.personal_calendar_path, prefs.start_date, prefs.end_date
+    # 2. Calendrier importé + fusion des indisponibilités + créneaux libres
+    calendar_events = (
+        parse_calendar(
+            prefs.calendar_path,
+            prefs.start_date,
+            prefs.end_date,
+            source=prefs.calendar_kind or "personal",
         )
-        if prefs.personal_calendar_path
+        if prefs.calendar_path
         else []
     )
     busy_intervals = merge_busy_intervals(
         academic_events=academic_data.timetable,
         exams=academic_data.exams,
-        personal_events=personal_events,
+        personal_events=calendar_events,
         preferences=prefs,
     )
     slots = calculate_available_slots(busy_intervals, prefs)
@@ -114,14 +117,17 @@ def calculate_available_slots_tool(
     (JSON StudentPreferences) et des données académiques (JSON AcademicData)."""
     prefs = StudentPreferences.model_validate_json(preferences_json)
     academic = AcademicData.model_validate_json(academic_data_json)
-    personal_events = (
-        parse_personal_calendar(
-            prefs.personal_calendar_path, prefs.start_date, prefs.end_date
+    calendar_events = (
+        parse_calendar(
+            prefs.calendar_path,
+            prefs.start_date,
+            prefs.end_date,
+            source=prefs.calendar_kind or "personal",
         )
-        if prefs.personal_calendar_path
+        if prefs.calendar_path
         else []
     )
-    busy = merge_busy_intervals(academic.timetable, academic.exams, personal_events, prefs)
+    busy = merge_busy_intervals(academic.timetable, academic.exams, calendar_events, prefs)
     slots = calculate_available_slots(busy, prefs)
     return json.dumps(
         {

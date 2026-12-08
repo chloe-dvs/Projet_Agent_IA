@@ -11,7 +11,7 @@ from src.schemas import (
 from src.tools.calendar_tools import (
     calculate_available_slots,
     merge_busy_intervals,
-    parse_personal_calendar,
+    parse_calendar,
 )
 
 TZ = ZoneInfo("Europe/Paris")
@@ -31,7 +31,7 @@ def _make_preferences(**overrides) -> StudentPreferences:
     return StudentPreferences(**defaults)
 
 
-def test_parse_personal_calendar_with_recurrence(tmp_path: Path):
+def test_parse_calendar_with_recurrence(tmp_path: Path):
     ics_content = "\r\n".join([
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
@@ -47,7 +47,7 @@ def test_parse_personal_calendar_with_recurrence(tmp_path: Path):
     ics_file = tmp_path / "perso.ics"
     ics_file.write_text(ics_content, encoding="utf-8")
 
-    events = parse_personal_calendar(
+    events = parse_calendar(
         str(ics_file),
         start_date=date(2026, 12, 1),
         end_date=date(2026, 12, 10),
@@ -153,3 +153,28 @@ def test_weekend_excluded():
     slots = calculate_available_slots([], prefs)
 
     assert slots == []
+
+def test_parse_calendar_with_complete_source(tmp_path: Path):
+    ics_content = "\n".join([
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//GRP04//CoursePlanningTutor//FR",
+        "BEGIN:VEVENT",
+        "DTSTART:20261202T100000",
+        "DTEND:20261202T120000",
+        "END:VEVENT",
+        "END:VCALENDAR",
+    ])
+    ics_file = tmp_path / "complet.ics"
+    ics_file.write_text(ics_content, encoding="utf-8", newline="")
+
+    events = parse_calendar(
+        str(ics_file),
+        start_date=date(2026, 12, 1),
+        end_date=date(2026, 12, 5),
+        source="complete",
+    )
+
+    assert len(events) == 1
+    assert events[0].source == "complete"
+    assert events[0].title == "Événement"

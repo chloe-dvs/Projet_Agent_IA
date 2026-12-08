@@ -131,6 +131,14 @@ def score_schedule(
     )
     final_score = round(coverage * (0.35 + 0.65 * weighted_quality), 4)
 
+    if not preferences.mix_subjects:
+        subjects_by_day: dict = defaultdict(set)
+        for s in sessions:
+            subjects_by_day[_norm(s.start).date()].add(s.subject_id)
+        mixed_days = sum(1 for subs in subjects_by_day.values() if len(subs) > 1)
+        if mixed_days > 0:
+            final_score = round(max(0.0, final_score - 0.05 * mixed_days), 4)
+
     details = {
         "coverage": round(coverage, 4),
         "urgency": round(u_score, 4),

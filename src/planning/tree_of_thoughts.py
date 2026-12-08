@@ -179,6 +179,18 @@ class TreeOfThoughtsPlanner:
         if not valid_candidates:
             return []
 
+        # Préférence mix_subjects=False : privilégier les jours vides ou dédiés à la même matière
+        if not preferences.mix_subjects:
+            unmixed_candidates = [
+                c
+                for c in valid_candidates
+                if not subjects_per_day[c.start.date()]
+                or subjects_per_day[c.start.date()] == {task.subject_id}
+            ]
+            candidate_pool = unmixed_candidates if unmixed_candidates else valid_candidates
+        else:
+            candidate_pool = valid_candidates
+
         chosen: list[StudySession] = []
         seen_starts: set[datetime] = set()
 
@@ -188,20 +200,26 @@ class TreeOfThoughtsPlanner:
                 chosen.append(session)
 
         # 1. Au plus tôt (urgence)
-        _add_if_new(valid_candidates[0])
+        _add_if_new(candidate_pool[0])
 
         # 2. Jour le moins chargé (régularité / flexibilité)
-        least_loaded = min(valid_candidates, key=lambda c: (daily_load[c.start.date()], c.start))
+        least_loaded = min(candidate_pool, key=lambda c: (daily_load[c.start.date()], c.start))
         _add_if_new(least_loaded)
 
-        # 3. Jour sans cette matière (équilibre inter-matières)
-        different_subject_days = [
-            c for c in valid_candidates if task.subject_id not in subjects_per_day[c.start.date()]
-        ]
-        if different_subject_days:
-            _add_if_new(different_subject_days[0])
-        elif len(valid_candidates) > 1:
-            _add_if_new(valid_candidates[-1])
+        # 3. Heuristique adaptée à mix_subjects
+        if preferences.mix_subjects:
+            preferred_days = [
+                c for c in candidate_pool if task.subject_id not in subjects_per_day[c.start.date()]
+            ]
+        else:
+            preferred_days = [
+                c for c in candidate_pool if subjects_per_day[c.start.date()] == {task.subject_id}
+            ]
+
+        if preferred_days:
+            _add_if_new(preferred_days[0])
+        elif len(candidate_pool) > 1:
+            _add_if_new(candidate_pool[-1])
 
         return chosen
 
