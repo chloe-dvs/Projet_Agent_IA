@@ -36,5 +36,5 @@
       "weights": {"urgency": 0.20, "difficulty": 0.15, "regularity": 0.10, "balance": 0.15, "flexibility": 0.40}
     }
   ],
-  "_notes": "Pondérations proposées dans l'architecture v2, non validées scientifiquement. L'ordre de la liste sert de départage en cas d'égalité (balanced d'abord)."
+  "_notes": "Pondérations proposées dans l'architecture v2, non validées scientifiquement. Le départage en cas d'égalité est défini par TIE_BREAK_ORDER dans matching.py (pas par l'ordre de cette liste)."
 }
