@@ -34,7 +34,7 @@ Le diagramme suivant résume le flux effectivement implémenté :
 ```mermaid
 flowchart TD
     A[Guides et syllabi PDF] --> B[P1 Extraction et validation]
-    B --> C[Base académique JSON]
+    B --> C[Base académique]
     C --> D[Index vectoriel ChromaDB]
     E[Étudiant — Streamlit] --> F[P2 Préférences et persona]
     F --> G[Agent ReAct — LangGraph]
