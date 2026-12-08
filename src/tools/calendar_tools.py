@@ -1,5 +1,6 @@
 from datetime import date, datetime, time, timedelta
 from pathlib import Path
+from typing import Literal
 from zoneinfo import ZoneInfo
 
 import recurring_ical_events
@@ -71,13 +72,15 @@ def _expand_unavailability(
 
     return intervals
 
+CalendarSource = Literal["academic", "personal", "manual", "complete"]
 
-def parse_personal_calendar(
+def parse_calendar(
     file_path: str,
     start_date: date,
     end_date: date,
+    source: CalendarSource = "personal",
 ) -> list[CalendarEvent]:
-    """Parse un fichier .ics personnel et retourne les événements sur [start_date, end_date]."""
+    """Parse un fichier .ics et retourne les événements sur [start_date, end_date]."""
     path = Path(file_path)
     if not file_path or not path.exists():
         return []
@@ -114,13 +117,14 @@ def parse_personal_calendar(
         if end_dt <= start_dt:
             end_dt = start_dt + timedelta(days=1)
 
-        title = str(component.get("SUMMARY", "Événement personnel"))
+        summary = component.get("SUMMARY")
+        title = str(summary) if summary else "Événement"
         parsed_events.append(
             CalendarEvent(
                 title=title,
                 start=start_dt,
                 end=end_dt,
-                source="personal",
+                source=source,
             )
         )
 

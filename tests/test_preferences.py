@@ -144,3 +144,60 @@ def test_update_progress_replaces_same_session(tmp_path):
     history = update_progress("student_001", fb2, base_dir=tmp_path)
     assert len(history) == 1 and history[0].completion_status == "completed"
     assert load_progress("student_001", base_dir=tmp_path) == history
+
+
+# --- Moments de la journée dans le texte libre -------------------------------
+
+def test_prefer_afternoon_is_understood_without_question():
+    """Bug signalé : « je préfère travailler l'après-midi » déclenchait une demande de précision.
+    On reproduit la pire sortie du LLM : rien de rangé, juste une « ambiguïté »."""
+    llm = FakeLLM(ExtractedPreferences(ambiguities=["Peux-tu préciser ce que tu entends par l'après-midi ?"]))
+    result = extract_preferences("je préfère travailler l'après-midi", _prefs(), SUBJECT_NAMES, llm=llm)
+    assert not result.needs_clarification
+    assert result.preferences.preferred_periods == ["afternoon"]
+    assert result.preferences.unavailability == []          # une préférence n'interdit rien
+    assert any("l'après-midi" in u for u in result.understood)
+
+
+def test_prefer_period_from_llm_output():
+    llm = FakeLLM(ExtractedPreferences(preferred_periods=["morning"]))
+    result = extract_preferences("je bosse mieux tôt", _prefs(), SUBJECT_NAMES, llm=llm)
+    assert result.preferences.preferred_periods == ["morning"] and not result.needs_clarification
+
+
+def test_never_in_the_evening_blocks_every_day():
+    llm = FakeLLM(ExtractedPreferences())
+    result = extract_preferences("jamais le soir", _prefs(), SUBJECT_NAMES, llm=llm)
+    evenings = [u for u in result.preferences.unavailability if u.start_time == time(18)]
+    assert len(evenings) == 7 and {u.end_time for u in evenings} == {time(22)}
+    assert result.preferences.preferred_periods == []
+
+
+def test_period_given_as_unavailability_day():
+    """Le LLM met « afternoon » comme jour d'indisponibilité : c'est un moment refusé, pas une question."""
+    llm = FakeLLM(ExtractedPreferences(unavailability=[ExtractedUnavailability(day="afternoon")]))
+    result = extract_preferences("pas l'aprem", _prefs(), SUBJECT_NAMES, llm=llm)
+    assert not result.needs_clarification
+    assert len([u for u in result.preferences.unavailability if u.start_time == time(13)]) == 7
+
+
+def test_specific_day_with_period_is_not_a_daily_rule():
+    """« pas dispo samedi après-midi » ne doit PAS interdire tous les après-midi."""
+    llm = FakeLLM(ExtractedPreferences(unavailability=[
+        ExtractedUnavailability(day="saturday", start_time="13:00", end_time="18:00")]))
+    result = extract_preferences("pas dispo samedi après-midi", _prefs(), SUBJECT_NAMES, llm=llm)
+    assert len(result.preferences.unavailability) == 1
+    assert result.preferences.unavailability[0].start_date == date(2026, 12, 12)
+
+
+def test_other_preferences_do_not_trigger_questions():
+    llm = FakeLLM(ExtractedPreferences(other_preferences=["faire des pauses"]))
+    result = extract_preferences("j'aime faire des pauses", _prefs(), SUBJECT_NAMES, llm=llm)
+    assert not result.needs_clarification
+    assert any("pauses" in u for u in result.understood)
+
+
+def test_real_unplaceable_constraint_still_asks():
+    llm = FakeLLM(ExtractedPreferences(ambiguities=["Quel jour n'es-tu pas disponible ?"]))
+    result = extract_preferences("je ne suis pas dispo un jour", _prefs(), SUBJECT_NAMES, llm=llm)
+    assert result.clarification_questions == ["Quel jour n'es-tu pas disponible ?"]

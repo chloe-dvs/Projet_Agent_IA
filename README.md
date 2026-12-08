@@ -3,7 +3,15 @@
 > **IMT Mines Alès · Département 2IA · GRP04 · Sujet 9**  
 > Projet Agentic AI — Démonstration du 9 décembre 2026
 
-**Équipe :** Kenza Mouktabil, Rihab Semmar, Chloé Desvignes et Bastien Moriconi.  
+**Équipe et répartition des responsabilités :**
+
+| Partie | Responsable | Contribution |
+|---|---|---|
+| P1 | Rihab SEMMAR | Base de connaissances, extraction, validation et RAG |
+| P2 | Bastien MORICONI | Préférences, personas et mémoire étudiante |
+| P3 | Chloé DESLAVIGNES | Décomposition pédagogique, créneaux, ToT, contraintes et scoring |
+| P4 | Kenza MOUKTABIL | Agent IA, Tool Calling, orchestration LangGraph, intégration, interface, HITL, export et tests end-to-end |
+
 **Dépôt :** [Projet_Agent_IA](https://github.com/chloe-dvs/Projet_Agent_IA.git)
 
 ## 1. Introduction et problématique
@@ -37,7 +45,7 @@ flowchart TD
     B --> C[Base académique]
     C --> D[Index vectoriel ChromaDB]
     E[Étudiant — Streamlit] --> F[P2 Préférences et persona]
-    F --> G[Agent ReAct — LangGraph]
+    F --> G[P4 Agent ReAct — LangGraph]
     C --> G
     D --> G
     G --> H[P3 Tâches et créneaux libres]
@@ -46,7 +54,8 @@ flowchart TD
     J --> K{Planning valide et non vide ?}
     K -->|Non| L[Arrêt et modification]
     K -->|Oui| M{Approbation étudiante ?}
-    M -->|Non| L
+    M -->|Modifier| L
+    M -->|Refuser| O[Fin sans sauvegarde]
     M -->|Oui| N[Enregistrement et export ICS]
 ```
 
@@ -62,14 +71,14 @@ Le document [Course_Planning_Tutor_v2.pdf](Course_Planning_Tutor_v2.pdf) présen
 | ReportLab | Production de synthèses PDF |
 | Sentence Transformers — multilingual-e5-small | Embeddings sémantiques multilingues |
 | ChromaDB | Stockage et recherche vectorielle persistante |
-| Ollama — Qwen2.5:3b par défaut | Modèle de langage local, extraction de préférences et décomposition pédagogique |
+| Ollama — Qwen2.5:3b par défaut | Modèle de langage local, Tool Calling, extraction de préférences et décomposition pédagogique |
 | LangChain | Prompts, messages, communication avec le LLM et outils |
 | LangGraph | Orchestration et interruption pour approbation humaine |
 | icalendar / recurring-ical-events | Traitement de calendriers et d'événements récurrents |
 | Streamlit | Interface utilisateur |
 | pytest | Tests automatisés |
 
-## 4. P1 — Construction de la base de connaissances
+## 4. P1 — Construction de la base de connaissances (Rihab SEMMAR)
 
 ### 4.1 Sources et périmètre
 
@@ -131,7 +140,7 @@ L'agent récupère jusqu'à cinq passages par matière sélectionnée. Si l'inde
 
 Les informations exactes, notamment les dates, restent issues de données structurées et non de la similarité sémantique.
 
-## 5. P2 — Profil étudiant et personnalisation
+## 5. P2 — Profil étudiant et personnalisation (Bastien MORICONI)
 
 ### 5.1 Préférences
 
@@ -155,26 +164,15 @@ Le matching est déterministe : les réponses au questionnaire (de 1 à 5), la p
 
 Ces poids sont des choix heuristiques de conception, non des paramètres appris ni des valeurs validées scientifiquement.
 
-## 6. P3 — Agent et moteur de planification
+## 6. P3 — Moteur intelligent de planification (Chloé DESLAVIGNES)
 
-### 6.1 Agent ReAct et utilisation d'outils
-
-L'agent (`src/agents/planning_agent.py`) utilise ChatOllama avec des outils LangChain. Sa boucle est bornée à six itérations et impose la récupération du contexte avant la génération du planning.
-
-| Outil | Entrée | Sortie |
-|---|---|---|
-| retrieve_academic_context | Profil et base accessibles dans le contexte de l'agent | Contextes académiques par matière (JSON) |
-| generate_study_schedule | Contextes récupérés | Résumé du planning : validité, séances, score et tâches restantes |
-
-Les deux outils sont exposés au LLM. D'autres fonctions Python réalisent les sous-étapes de calcul : calendrier, décomposition, génération de candidats, validation et export. Le LLM ne peut ni enregistrer ni approuver directement le résultat.
-
-### 6.2 Calcul des créneaux
+### 6.1 Calcul des créneaux
 
 Le moteur fusionne les périodes occupées provenant des examens, de l'emploi du temps disponible, du calendrier personnel lorsqu'un chemin ICS est fourni et des indisponibilités déclarées. Il calcule ensuite les intervalles libres compatibles avec les préférences. Les dates sont normalisées dans le fuseau Europe/Paris.
 
 Le support ICS personnel existe dans la logique métier, mais aucun champ de téléversement ICS personnel n'est exposé dans l'interface principale actuelle.
 
-### 6.3 Décomposition pédagogique
+### 6.2 Décomposition pédagogique
 
 À partir des matières sélectionnées et des contextes RAG, le modèle propose des tâches de révision décrites par des objectifs pédagogiques, une durée estimée et une importance. Les tâches trop longues sont subdivisées selon la durée de séance souhaitée.
 
@@ -186,7 +184,7 @@ Priorité = 0,4 × importance + 0,3 × difficulté + 0,3 × urgence
 
 La difficulté dépend de la sélection de l'étudiant et l'urgence du délai avant l'examen connu. Une décomposition de repli basée sur les informations structurées est disponible en cas d'échec de la génération LLM.
 
-### 6.4 Tree of Thoughts (ToT)
+### 6.3 Tree of Thoughts (ToT)
 
 Le module `src/planning/tree_of_thoughts.py` implémente une exploration heuristique de type beam search, inspirée de Tree of Thoughts. Au lieu de générer un planning unique, il explore plusieurs façons d'ordonner et de placer les tâches :
 
@@ -198,7 +196,7 @@ Un nœud représente une solution partielle. Les placements incompatibles avec l
 
 Le résultat est le meilleur planning parmi les candidats explorés, sans garantie d'optimalité globale.
 
-### 6.5 Contraintes strictes
+### 6.4 Contraintes strictes
 
 Le moteur Python vérifie :
 
@@ -210,7 +208,7 @@ Le moteur Python vérifie :
 
 Les tâches qui ne peuvent pas être intégrées sont explicitement signalées. Un planning peut donc être réalisable mais incomplet.
 
-### 6.6 Fonction de scoring multicritère
+### 6.5 Fonction de scoring multicritère
 
 Les cinq critères souples sont normalisés entre 0 et 1 :
 
@@ -231,7 +229,28 @@ S = C × (0,35 + 0,65 × Q)
 
 Les poids proviennent du persona et leur somme vaut 1. La couverture pénalise les solutions qui laissent trop de tâches non planifiées. Le score mesure la qualité relative du planning selon les préférences, et non le niveau de maîtrise de l'étudiant.
 
-## 7. P4 — Orchestration, validation humaine et export
+## 7. P4 — Agent, orchestration et intégration (Kenza MOUKTABIL)
+
+P4 assure l'intégration end-to-end des composants P1, P2 et P3 dans une application agentique unique. Cette contribution couvre la création de l'agent, ses outils, le workflow LangGraph, la validation humaine, l'interface et l'export.
+
+### 7.1 Agent ReAct et utilisation d'outils
+
+L'agent (`src/agents/planning_agent.py`) utilise ChatOllama avec des outils LangChain. Sa boucle est bornée à six itérations et impose la récupération du contexte avant la génération du planning.
+
+| Outil | Entrée | Sortie |
+|---|---|---|
+| retrieve_academic_context | Profil et base accessibles dans le contexte de l'agent | Contextes académiques par matière (JSON) |
+| generate_study_schedule | Contextes récupérés | Résumé du planning : validité, séances, score et tâches restantes |
+
+Les deux outils sont exposés au LLM. D'autres fonctions Python réalisent les sous-étapes de calcul : calendrier, décomposition, génération de candidats, validation et export. Le LLM ne peut ni enregistrer ni approuver directement le résultat.
+
+### 7.2 Intégration des composants
+
+L'interface construit un profil étudiant à partir des fonctions de P2. L'agent exploite la base JSON et le retriever de P1, puis transmet les contextes académiques par matière au pipeline de P3. Le moteur de planification conserve la responsabilité des contraintes et du scoring ; l'agent ne remplace pas ces algorithmes par une génération libre de texte.
+
+### 7.3 Orchestration LangGraph et état
+
+Les fichiers `src/graphs/state.py` et `src/graphs/planning_graph.py` définissent l'état partagé (profil, données académiques, planning, traces et erreurs) et les transitions du workflow.
 
 LangGraph pilote les étapes suivantes :
 
@@ -250,11 +269,27 @@ flowchart TD
     F --> E
 ```
 
-Le checkpoint en mémoire conserve l'état du graphe durant l'interaction. Un refus permet de modifier les préférences et de relancer la génération. Un planning approuvé est sauvegardé avec le profil étudiant, au format JSON et ICS, dans `data/students/<student_id>/`.
+### 7.4 Human-in-the-loop et checkpointing
 
-L'interface Streamlit présente les séances sous forme de calendrier hebdomadaire, liste et répartition par matière. Elle affiche le score, les tâches non planifiées et les détails de validation. L'utilisateur peut télécharger le calendrier ICS après approbation.
+Le mécanisme `interrupt()` suspend le graphe avant la sauvegarde. `InMemorySaver` conserve son état et un `thread_id` identifie l'exécution. L'interface reprend le même workflow avec `Command(resume=decision)`.
 
-### Mémoire et adaptation
+- **Approuver** : autorise la sauvegarde et l'export.
+- **Refuser** : termine l'exécution sans enregistrer le nouveau planning.
+- **Modifier** : termine l'exécution courante et permet de modifier le formulaire avant une nouvelle génération. Il ne s'agit pas encore d'une replanification incrémentale automatique.
+
+### 7.5 Interface Streamlit
+
+Le fichier `app.py` collecte les préférences, les matières, les difficultés, les examens et les indisponibilités. Il déclenche le workflow et présente les séances sous forme de calendrier hebdomadaire, liste et répartition par matière. Il affiche également le persona, le score, les tâches non planifiées et les détails de validation.
+
+### 7.6 Sauvegarde et export ICS
+
+Après approbation, le profil et le planning sont sauvegardés dans `data/students/<student_id>/` (`profile.json`, `schedule.json`, `schedule.ics`). Le module `src/tools/export_tools.py` convertit les séances en événements ICS téléchargeables depuis l'interface. L'import effectif dans un agenda externe reste à vérifier.
+
+### 7.7 Observabilité et intégration
+
+Les logs permettent de suivre les appels aux outils, le nombre de passages RAG récupérés, les tentatives de décomposition LLM, les erreurs, les fallbacks, les durées de décomposition et la validation finale. L'interface expose les traces techniques dans une section dédiée. Les tests manuels end-to-end et les mesures disponibles sont présentés en section 11.
+
+### 7.8 Mémoire et adaptation (intégration P2/P3)
 
 Le module `student_memory.py` fournit une mémoire locale séparée pour chaque identifiant étudiant, avec des fonctions de sauvegarde du profil et de mise à jour des retours sur les séances. Le moteur sait conserver les séances terminées lors d'une replanification si un planning précédent lui est transmis. Toutefois, le suivi de progression et la replanification fondée sur cette mémoire ne sont pas encore raccordés au parcours Streamlit principal.
 
@@ -302,32 +337,19 @@ Projet_Agent_IA/
 
 Python 3.10 ou supérieur (3.11 recommandé), Ollama installé, accès aux modèles lors de leur premier téléchargement.
 
-Depuis la racine du dépôt :
+### Démarrage rapide (5 commandes)
 
-```bash
-python -m venv .venv
-```
-
-Activation sous Windows PowerShell :
+Depuis la racine du dépôt, sous Windows PowerShell, avec Ollama installé et son service actif :
 
 ```powershell
+python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-Copy-Item .env.example .env
-```
-
-Sous Linux/macOS :
-
-```bash
-source .venv/bin/activate
-cp .env.example .env
-```
-
-Installer les dépendances et préparer le modèle :
-
-```bash
 python -m pip install -r requirements.txt
 ollama pull qwen2.5:3b
+streamlit run app.py
 ```
+
+Sous Linux/macOS, remplacer la deuxième commande par `source .venv/bin/activate`. Les valeurs par défaut permettent une exécution locale ; pour personnaliser la configuration, copier `.env.example` vers `.env` si nécessaire.
 
 Démarrer Ollama si le service n'est pas déjà actif (`ollama serve`, dans un terminal séparé).
 
@@ -349,11 +371,7 @@ python -m src.rag.ingestion
 
 Attention : cette reconstruction remplace le JSON existant par les données extraites des PDF ; conserver une copie des éventuels examens et horaires ajoutés séparément. Pour les PDF nécessitant l'OCR, installer également OCRmyPDF et ses dépendances système.
 
-Lancer ensuite l'application :
-
-```bash
-streamlit run app.py
-```
+Après une reconstruction, relancer l’application avec `streamlit run app.py`.
 
 Le JSON et l'index sont déjà présents dans l'archive livrée ; la reconstruction est donc facultative pour une première démonstration. Le modèle E5 doit néanmoins être accessible localement ou téléchargeable.
 
@@ -376,7 +394,35 @@ Commande :
 python -m pytest -q
 ```
 
-Les fichiers de tests dédiés à l'ingestion, au RAG, au workflow complet et à l'export sont encore des squelettes. Les scénarios d'évaluation sont également à compléter. Aucun taux de réussite de tests ni résultat utilisateur n'est revendiqué ici : l'environnement d'inspection ne disposait pas de pytest et l'application n'a pas été exécutée de bout en bout.
+### Résultats mesurés
+
+Le 8 décembre 2026, l'exécution locale sous Windows a donné **43 tests réussis sur 43 en 1,90 seconde**, avec 17 avertissements de dépréciation non bloquants. Ces tests couvrent principalement P2 et P3 ; ils ne constituent pas une couverture complète du workflow P4.
+
+| Scénario fonctionnel manuel | Résultat observé |
+|---|---|
+| Génération avec une matière | Réussie |
+| Génération avec plusieurs matières | Réussie |
+| Recherche RAG | 5 passages par matière dans les essais observés |
+| Appel des deux outils | Traces des deux outils présentes |
+| Attribution du persona | Balanced et Deadline-Driven observés |
+| Respect des indisponibilités | Vérifié sur un scénario avec journée bloquée |
+| Respect de la charge quotidienne | Vérifié sur les plannings examinés |
+| Approbation | Téléchargement ICS proposé |
+| Refus | Fin du workflow observée ; absence d'écriture à confirmer par comparaison des fichiers |
+| Modification | Retour au formulaire et possibilité de régénérer |
+| Export ICS | Fichier généré et contenu inspecté : cinq événements sans chevauchement sur un essai |
+
+Les tests automatisés dédiés à l'ingestion, au RAG, au workflow complet et à l'export restent à compléter. Les scénarios manuels ci-dessus ne remplacent pas ces tests de régression.
+
+### Performances observées
+
+| Mesure | Résultat |
+|---|---:|
+| Décomposition pédagogique, une matière | 28,81 à 53,88 s |
+| Décomposition pédagogique, deux matières | 52,29 à 96,75 s |
+| Dernier essai à deux matières | 10 tâches, 11 après découpage, validation positive |
+
+Ces durées proviennent des logs de décomposition sur Qwen2.5:3b exécuté sur CPU. Elles ne représentent pas la latence totale de génération. Les essais utilisent des matières et contextes différents ; il ne s'agit pas d'un benchmark contrôlé. Les temps détaillés de l'agent, du RAG et de l'optimisation restent à mesurer.
 
 ### Indicateurs de réussite proposés dans le Project Canvas
 
@@ -407,6 +453,7 @@ Un deuxième scénario peut imposer un temps insuffisant afin de vérifier que l
 | Personas heuristiques | Calibrer les pondérations à partir de retours étudiants |
 | Suivi de progression non intégré à l'interface | Connecter la mémoire et proposer une replanification incrémentale |
 | Import ICS personnel non exposé dans l'UI | Ajouter un téléversement et sa validation |
+| Latence des appels LLM séquentiels sur CPU | Instrumenter les étapes, mettre en cache les ressources et réutiliser les tâches lorsque pertinent |
 | Évaluation expérimentale incomplète | Compléter les tests et mener une étude utilisateur |
 
 ### Protection des données

@@ -91,3 +91,28 @@ def test_invalid_habits_rejected():
         _prefs(habits={"urgency": 7})
     with pytest.raises(ValueError):
         _prefs(habits={"motivation": 3})
+
+
+def test_tie_break_order_covers_all_personas():
+    from src.personas.matching import TIE_BREAK_ORDER
+    assert set(TIE_BREAK_ORDER) == {p.id for p in load_personas()}
+    assert TIE_BREAK_ORDER[0] == "balanced"
+
+
+@pytest.mark.parametrize("habits, expected", [
+    # Cas réel trouvé en remplissant le formulaire (avec alternance des matières) :
+    # Balanced et Flexible à 0,65 chacun -> balanced
+    ({"urgency": 4, "difficulty": 2, "regularity": 2, "balance": 4, "flexibility": 4}, "balanced"),
+    # Aucune information (tout à 3, sans alternance) -> égalité totale -> balanced
+    ({k: 3 for k in PERSONA_CRITERIA}, "balanced"),
+    # Urgence et difficulté à égalité -> deadline_driven (rater un examen coûte le plus)
+    ({"urgency": 5, "difficulty": 5}, "deadline_driven"),
+    # Régularité et flexibilité à égalité -> structured
+    ({"regularity": 5, "flexibility": 5}, "structured"),
+])
+def test_ties_follow_tie_break_order(habits, expected):
+    mix = habits.get("urgency") == 4     # le cas réel alternait les matières
+    explained = explain_persona(_prefs(habits=habits, mix_subjects=mix))
+    top = max(explained["scores"].values())
+    assert sum(score == top for score in explained["scores"].values()) >= 2   # c'est bien une égalité
+    assert explained["persona_id"] == expected

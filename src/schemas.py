@@ -141,7 +141,7 @@ class CalendarEvent(_TimedModel):
     title: str
     start: datetime
     end: datetime
-    source: Literal["academic", "personal", "manual"]
+    source: Literal["academic", "personal", "complete", "manual"]  # complete = cours + perso mélangés
     subject_id: Optional[str] = None      # renseigné pour un cours/TD/TP académique
 
 
@@ -175,6 +175,17 @@ class AcademicData(BaseModel):
 
 Weekday = Literal["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
 
+# Ce que contient un emploi du temps (fichier importé ou plages estimées)
+CalendarKind = Literal["academic", "personal", "complete"]
+
+# Moments de la journée (texte libre : « je préfère l'après-midi », « jamais le soir »)
+DayPeriod = Literal["morning", "afternoon", "evening"]
+PERIOD_HOURS: dict[str, tuple[time, time]] = {
+    "morning": (time(8, 0), time(12, 0)),
+    "afternoon": (time(13, 0), time(18, 0)),
+    "evening": (time(18, 0), time(22, 0)),
+}
+
 
 class Unavailability(BaseModel):
     """Indisponibilité ponctuelle, sur plusieurs jours ou récurrente.
@@ -184,6 +195,11 @@ class Unavailability(BaseModel):
     - Créneau horaire : all_day=False + start_time/end_time.
     - Récurrente (ex. sport le mardi 18h-20h) : weekday + all_day=False + horaires ;
       s'applique chaque semaine entre start_date et end_date (par défaut : toute la période).
+
+    `kind` dit ce que l'indisponibilité représente : un cours (academic), une
+    contrainte personnelle (personal) ou les deux confondus (complete). Les plages
+    saisies dans le tableau du formulaire sont des ESTIMATIONS de la partie de
+    l'emploi du temps qui n'a pas été importée.
     """
 
     start_date: Optional[date] = None
@@ -193,6 +209,7 @@ class Unavailability(BaseModel):
     start_time: Optional[time] = None
     end_time: Optional[time] = None
     reason: str = ""
+    kind: CalendarKind = "personal"
 
     @model_validator(mode="after")
     def _check(self):
@@ -207,7 +224,7 @@ class Unavailability(BaseModel):
             if self.start_time is None or self.end_time is None:
                 raise ValueError("all_day=False : start_time et end_time obligatoires")
             if self.end_time <= self.start_time:
-                raise ValueError("end_time doit être après start_time")
+                raise ValueError("Une plage indisponible doit finir après son heure de début.")
         return self
 
 
@@ -227,16 +244,27 @@ class StudentPreferences(BaseModel):
     earliest_time: time = time(8, 0)
     latest_time: time = time(21, 0)
     session_duration: int = 60  # minutes, parmi SESSION_DURATIONS
-    mix_subjects: bool = True    # False = une seule matière par séance
-    allow_weekend: bool = True
+    mix_subjects: bool = True    # Par JOURNÉE : True = alterner les matières, False = une seule matière par jour (regrouper)
+    allow_weekend: bool = True  # plus demandé dans le formulaire (toujours True)
     organization_style: Literal["structured", "flexible"] = "flexible"
     priority: Literal["deadline", "weakness", "balanced"] = "balanced"
+    # organization_style et priority ne sont plus demandés : ils sont déduits
+    # des réponses `habits` (voir personas/matching.derive_style).
     unavailability: list[Unavailability] = Field(default_factory=list)
-    personal_calendar_path: Optional[str] = None
+    # Emploi du temps importé : UN seul fichier .ics, étiqueté par calendar_kind
+    # (cours seuls, perso seul, ou complet). La partie manquante est estimée par
+    # des Unavailability récurrentes portant le `kind` correspondant.
+    calendar_path: Optional[str] = None
+    calendar_kind: Optional[CalendarKind] = None
     additional_preferences: str = ""
     # Réponses aux questions d'habitudes (1 = pas du tout, 5 = tout à fait),
     # une par critère de PERSONA_CRITERIA. Sert uniquement au matching de persona.
     habits: dict[str, int] = Field(default_factory=dict)
+    # Moments PRÉFÉRÉS pour réviser (préférence douce, pas une contrainte) :
+    # le planning doit les favoriser sans interdire le reste. Plages horaires
+    # correspondantes : PERIOD_HOURS. Les moments REFUSÉS (« jamais le soir »)
+    # deviennent, eux, des Unavailability récurrentes.
+    preferred_periods: list[DayPeriod] = Field(default_factory=list)
 
     @field_validator("habits")
     @classmethod
@@ -246,7 +274,7 @@ class StudentPreferences(BaseModel):
             raise ValueError(f"Critères d'habitudes inconnus : {sorted(unknown)}")
         bad = {k: x for k, x in v.items() if not 1 <= x <= 5}
         if bad:
-            raise ValueError(f"Réponses hors de l'échelle 1–5 : {bad}")
+            raise ValueError(f"Les réponses aux affirmations vont de 1 à 5 : {bad}")
         return v
 
     @field_validator("selected_subjects", "difficult_subjects")
@@ -258,23 +286,27 @@ class StudentPreferences(BaseModel):
     @classmethod
     def _duration(cls, v: int) -> int:
         if v not in SESSION_DURATIONS:
-            raise ValueError(f"session_duration doit valoir {SESSION_DURATIONS} (minutes)")
+            raise ValueError(f"La durée d'une séance doit être de {', '.join(map(str, SESSION_DURATIONS))} minutes.")
         return v
 
     @model_validator(mode="after")
     def _cross(self):
+        if (self.calendar_path is None) != (self.calendar_kind is None):
+            raise ValueError("Emploi du temps : importe le fichier .ics ET indique ce qu'il contient (cours, personnel ou les deux).")
         if self.end_date < self.start_date:
-            raise ValueError("end_date doit être >= start_date")
+            raise ValueError("La date de fin des révisions doit être après la date de début.")
         if self.latest_time <= self.earliest_time:
-            raise ValueError("latest_time doit être après earliest_time")
+            raise ValueError("L'heure de fin au plus tard doit être après l'heure de début au plus tôt.")
         if self.max_daily_hours * 60 < self.session_duration:
-            raise ValueError("max_daily_hours trop faible pour une seule séance")
+            raise ValueError(
+                f"Avec {format(self.max_daily_hours, 'g').replace('.', ',')} h maximum par jour, une séance de {self.session_duration} min "
+                "ne rentre pas : augmente les heures par jour ou choisis des séances plus courtes.")
         unknown = set(self.difficult_subjects) - set(self.selected_subjects)
         if unknown:
-            raise ValueError(f"Matières difficiles non sélectionnées : {sorted(unknown)}")
+            raise ValueError(f"Une matière difficile doit aussi faire partie des matières à réviser : {sorted(unknown)}")
         for u in self.unavailability:
             if u.start_date and not (self.start_date <= u.start_date <= self.end_date):
-                raise ValueError(f"Indisponibilité hors période : {u.start_date}")
+                raise ValueError(f"L'indisponibilité du {u.start_date:%d/%m/%Y} est en dehors de la période de révision.")
         return self
 
 

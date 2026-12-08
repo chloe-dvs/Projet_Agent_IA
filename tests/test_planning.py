@@ -235,3 +235,152 @@ def test_t13_replanning_keeps_completed_sessions():
     assert schedule_v2.validation.is_valid
     assert any(s.id == completed_id and s.status == "completed" for s in schedule_v2.sessions)
     assert len(schedule_v2.sessions) == 3
+
+def test_mix_subjects_false_groups_one_subject_per_day():
+    """Avec mix_subjects=False et assez de jours libres, aucune journée ne mélange deux matières."""
+    prefs = _make_prefs(
+        selected_subjects=["BAYES", "IA"],
+        start_date=date(2026, 12, 2),
+        end_date=date(2026, 12, 5),  # 4 jours libres
+        max_daily_hours=3.0,
+        mix_subjects=False,
+    )
+    slots = calculate_available_slots([], prefs)
+    tasks = [
+        RevisionTask(id="b1", subject_id="BAYES", title="Bayes 1", objective="Obj", estimated_duration=60, priority=0.8),
+        RevisionTask(id="b2", subject_id="BAYES", title="Bayes 2", objective="Obj", estimated_duration=60, priority=0.8),
+        RevisionTask(id="i1", subject_id="IA", title="IA 1", objective="Obj", estimated_duration=60, priority=0.8),
+        RevisionTask(id="i2", subject_id="IA", title="IA 2", objective="Obj", estimated_duration=60, priority=0.8),
+    ]
+
+    planner = TreeOfThoughtsPlanner(beam_width=3)
+    schedule, _ = planner.search(
+        student_id="student_001",
+        tasks=tasks,
+        slots=slots,
+        persona=_make_persona("Balanced"),
+        preferences=prefs,
+        exams=[],
+        busy_intervals=[],
+    )
+
+    assert schedule.validation.is_valid
+    assert len(schedule.sessions) == 4
+    assert schedule.unscheduled_tasks == []
+
+    subjects_by_day: dict = {}
+    for s in schedule.sessions:
+        subjects_by_day.setdefault(s.start.date(), set()).add(s.subject_id)
+    assert all(len(subs) == 1 for subs in subjects_by_day.values())
+
+
+def test_mix_subjects_true_still_schedules_all_tasks():
+    """Le même cas avec mix_subjects=True reste valide et planifie toutes les tâches."""
+    prefs = _make_prefs(
+        selected_subjects=["BAYES", "IA"],
+        start_date=date(2026, 12, 2),
+        end_date=date(2026, 12, 5),
+        max_daily_hours=3.0,
+        mix_subjects=True,
+    )
+    slots = calculate_available_slots([], prefs)
+    tasks = [
+        RevisionTask(id="b1", subject_id="BAYES", title="Bayes 1", objective="Obj", estimated_duration=60, priority=0.8),
+        RevisionTask(id="b2", subject_id="BAYES", title="Bayes 2", objective="Obj", estimated_duration=60, priority=0.8),
+        RevisionTask(id="i1", subject_id="IA", title="IA 1", objective="Obj", estimated_duration=60, priority=0.8),
+        RevisionTask(id="i2", subject_id="IA", title="IA 2", objective="Obj", estimated_duration=60, priority=0.8),
+    ]
+
+    planner = TreeOfThoughtsPlanner(beam_width=3)
+    schedule, _ = planner.search(
+        student_id="student_001",
+        tasks=tasks,
+        slots=slots,
+        persona=_make_persona("Balanced"),
+        preferences=prefs,
+        exams=[],
+        busy_intervals=[],
+    )
+
+    assert schedule.validation.is_valid
+    assert len(schedule.sessions) == 4
+    assert schedule.unscheduled_tasks == []
+
+def test_preferred_periods_places_sessions_in_afternoon():
+    """Avec preferred_periods=['afternoon'], les séances sont placées l'après-midi."""
+    prefs_afternoon = _make_prefs(
+        selected_subjects=["BAYES"],
+        difficult_subjects=[],
+        start_date=date(2026, 12, 2),
+        end_date=date(2026, 12, 3),
+        earliest_time=time(8, 0),
+        latest_time=time(18, 0),
+        max_daily_hours=2.0,
+        preferred_periods=["afternoon"],
+    )
+    tasks = [
+        RevisionTask(id="b1", subject_id="BAYES", title="Bayes 1", objective="Obj 1", estimated_duration=60, priority=0.8),
+        RevisionTask(id="b2", subject_id="BAYES", title="Bayes 2", objective="Obj 2", estimated_duration=60, priority=0.8),
+    ]
+
+    slots = calculate_available_slots([], prefs_afternoon)
+    schedule, _ = TreeOfThoughtsPlanner(beam_width=3).search(
+        student_id="student_001",
+        tasks=tasks,
+        slots=slots,
+        persona=_make_persona("Balanced"),
+        preferences=prefs_afternoon,
+        exams=[],
+        busy_intervals=[],
+    )
+
+    assert schedule.validation.is_valid
+    assert len(schedule.sessions) == 2
+    assert all(time(13, 0) <= s.start.time() < time(18, 0) for s in schedule.sessions)
+
+    # Sans preferred_periods, le comportement par défaut (au plus tôt le matin) est conservé
+    prefs_default = prefs_afternoon.model_copy(update={"preferred_periods": []})
+    schedule_default, _ = TreeOfThoughtsPlanner(beam_width=3).search(
+        student_id="student_001",
+        tasks=tasks,
+        slots=slots,
+        persona=_make_persona("Balanced"),
+        preferences=prefs_default,
+        exams=[],
+        busy_intervals=[],
+    )
+    assert schedule_default.validation.is_valid
+    assert schedule_default.sessions[0].start.time() == time(8, 0)
+
+
+def test_preferred_periods_is_soft_when_unavailable():
+    """preferred_periods=['evening'] sans créneau le soir : les tâches sont quand même planifiées."""
+    prefs = _make_prefs(
+        selected_subjects=["BAYES"],
+        difficult_subjects=[],
+        start_date=date(2026, 12, 2),
+        end_date=date(2026, 12, 2),
+        earliest_time=time(8, 0),
+        latest_time=time(17, 0),  # aucun créneau >= 18h
+        max_daily_hours=2.0,
+        preferred_periods=["evening"],
+    )
+    tasks = [
+        RevisionTask(id="b1", subject_id="BAYES", title="Bayes 1", objective="Obj 1", estimated_duration=60, priority=0.8),
+        RevisionTask(id="b2", subject_id="BAYES", title="Bayes 2", objective="Obj 2", estimated_duration=60, priority=0.8),
+    ]
+
+    slots = calculate_available_slots([], prefs)
+    schedule, _ = TreeOfThoughtsPlanner(beam_width=3).search(
+        student_id="student_001",
+        tasks=tasks,
+        slots=slots,
+        persona=_make_persona("Balanced"),
+        preferences=prefs,
+        exams=[],
+        busy_intervals=[],
+    )
+
+    assert schedule.validation.is_valid
+    assert len(schedule.sessions) == 2
+    assert schedule.unscheduled_tasks == []

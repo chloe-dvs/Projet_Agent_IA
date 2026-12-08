@@ -1,18 +1,20 @@
 import logging
 import re
 from collections import defaultdict
-from datetime import date, time, timedelta, datetime
+from datetime import timedelta
 from pathlib import Path
 from uuid import uuid4
 from zoneinfo import ZoneInfo
 
 import streamlit as st
 from langgraph.types import Command
-from src.schemas import AcademicData, StudentPreferences, StudentProfile, Exam, Unavailability
-from src.personas.matching import match_persona
+from src.schemas import AcademicData, StudentPreferences, StudentProfile
+from src.personas.matching import match_persona, derive_style
 from src.tools.preference_tools import validate_preferences, extract_preferences
 from src.graphs.planning_graph import build_graph
 from src.tools.export_tools import export_ics
+from pydantic import ValidationError
+from src.ui.preferences_form import render_preferences_form, rows_to_unavailability, save_calendar_file, format_validation_error
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -39,7 +41,7 @@ def duration_label(minutes):
     return f'{h} h {m:02d}' if h and m else (f'{h} h' if h else f'{m} min')
 
 def clear_result():
-    for key in ('result', 'config', 'decision', 'input_snapshot'):
+    for key in ('result', 'config', 'decision', 'input_snapshot', 'understood'):
         st.session_state.pop(key, None)
 
 st.title('📚 Course Planning Tutor')
@@ -55,47 +57,11 @@ if 'graph' not in st.session_state:
 graph = st.session_state.graph
 names = {sid: s.name for sid, s in base.subjects.items()}
 
-with st.container(border=True):
-    st.subheader('1. Profil et matières')
-    student = st.text_input('Identifiant étudiant', 'demo')
-    selected = st.multiselect('Matières à réviser', list(names), format_func=lambda x: f'{names[x]} ({x})')
-    difficult = st.multiselect('Matières difficiles', selected, format_func=lambda x: names[x])
-    a, b = st.columns(2)
-    priority = a.selectbox('Priorité', ['balanced', 'deadline', 'weakness'], format_func=lambda x: {'balanced':'Équilibre', 'deadline':'Échéances proches', 'weakness':'Matières difficiles'}[x])
-    style = b.selectbox('Organisation', ['flexible', 'structured'], format_func=lambda x: {'flexible':'Flexible', 'structured':'Structurée'}[x])
-    with st.expander('Habitudes de révision (1–5)'):
-        habits = {k: st.slider(label, 1, 5, 3, key=k) for k, label in {
-            'urgency':'Je privilégie les échéances proches', 'difficulty':'Je privilégie les matières difficiles',
-            'regularity':'Je préfère des horaires réguliers', 'balance':'Je souhaite équilibrer les matières',
-            'flexibility':'Je préfère des horaires adaptables'}.items()}
+form = render_preferences_form(names)
+student, selected, start, end = form['student'], form['selected'], form['start'], form['end']
+exams = form['exams']
 
-with st.container(border=True):
-    st.subheader('2. Disponibilités et examens')
-    a, b = st.columns(2)
-    start = a.date_input('Début', date.today(), format='DD/MM/YYYY')
-    end = b.date_input('Fin', date.today()+timedelta(days=7), format='DD/MM/YYYY')
-    a, b = st.columns(2)
-    hours = a.number_input('Heures maximum par jour', .5, 12., 3., .5)
-    duration = b.selectbox('Durée préférée des séances (minutes)', [30,60,90,120], index=1)
-    a, b = st.columns(2)
-    early = a.time_input('Première heure', time(8))
-    late = b.time_input('Dernière heure', time(21))
-    weekend = st.checkbox('Réviser le week-end', True)
-    if not base.exams or not base.timetable:
-        st.caption('Certaines dates d’examen ou données d’emploi du temps sont absentes du JSON. Complétez les informations connues.')
-    exams = []
-    for sid in selected:
-        if st.checkbox(f'Examen connu : {names[sid]}', key='exam'+sid):
-            a, b = st.columns(2)
-            day = a.date_input('Date examen', end, key='date'+sid, format='DD/MM/YYYY')
-            hour = b.time_input('Heure examen', time(9), key='hour'+sid)
-            exams.append(Exam(subject_ids=[sid], start=datetime.combine(day, hour)))
-    days = [start+timedelta(days=i) for i in range((end-start).days+1)] if start <= end else []
-    blocked = st.multiselect('Journées indisponibles', days, format_func=day_label)
-    unavailability = [Unavailability(start_date=d) for d in blocked]
-    text = st.text_area('Contraintes supplémentaires en texte libre', placeholder='Ex. : je préfère réviser le matin.')
-
-st.subheader('3. Génération intelligente')
+st.subheader('Génération du planning')
 st.caption('L’agent récupère les informations académiques, décompose les matières et optimise les créneaux. La génération peut prendre plusieurs minutes.')
 if st.button('Générer un planning', type='primary'):
     clear_result()
@@ -104,16 +70,31 @@ if st.button('Générer un planning', type='primary'):
             raise ValueError('Identifiant invalide : utilisez des lettres, chiffres, tirets ou underscores.')
         if not selected:
             raise ValueError('Sélectionnez au moins une matière.')
-        if end < start or late <= early:
+        if end < start or form['late'] <= form['early']:
             raise ValueError('Vérifiez les dates et les horaires de révision.')
-        prefs = StudentPreferences(selected_subjects=selected, difficult_subjects=difficult, start_date=start, end_date=end, max_daily_hours=hours, earliest_time=early, latest_time=late, session_duration=duration, allow_weekend=weekend, priority=priority, organization_style=style, unavailability=unavailability, habits=habits)
+        unavailability, table_errors = rows_to_unavailability(form['approx_rows'], form['approx_kind']) if form['approx_kind'] else ([], [])
+        if table_errors:
+            raise ValueError(' '.join(table_errors))
+        calendar_path = None
+        if form['calendar_kind']:
+            if not form['calendar_bytes']:
+                raise ValueError('Importez le fichier .ics, ou décochez les cases d’emploi du temps.')
+            calendar_path = save_calendar_file(form['calendar_bytes'], student)
+        priority, style = derive_style(form['habits'])
+        prefs = StudentPreferences(
+            selected_subjects=selected, difficult_subjects=form['difficult'], start_date=start, end_date=end,
+            max_daily_hours=form['hours'], earliest_time=form['early'], latest_time=form['late'],
+            session_duration=form['duration'], mix_subjects=form['mix'], priority=priority,
+            organization_style=style, unavailability=unavailability, habits=form['habits'],
+            calendar_path=calendar_path, calendar_kind=form['calendar_kind'])
         academic = base.model_copy(update={'exams': exams or base.exams})
         with st.spinner('Analyse des préférences…'):
-            extracted = extract_preferences(text, prefs, names)
+            extracted = extract_preferences(form['text'], prefs, names)
         if extracted.needs_clarification:
             st.warning('Veuillez préciser vos préférences : ' + ' ; '.join(extracted.clarification_questions))
             st.stop()
         prefs = extracted.preferences
+        st.session_state.understood = extracted.understood
         report = validate_preferences(prefs, academic)
         if not report.is_valid:
             raise ValueError(' ; '.join(report.violations))
@@ -122,7 +103,10 @@ if st.button('Générer un planning', type='primary'):
         st.session_state.config = config
         with st.spinner('Récupération RAG, décomposition pédagogique et optimisation du planning…'):
             st.session_state.result = graph.invoke({'profile':profile, 'academic':academic}, config)
-        st.session_state.input_snapshot = {'blocked': blocked, 'start': start, 'end': end}
+        st.session_state.input_snapshot = {'start': start, 'end': end}
+    except ValidationError as exc:
+        logger.warning('Preferences invalides : %s', exc)
+        st.error('Certaines réponses du formulaire sont à corriger :\n\n' + '\n'.join(f'- {m}' for m in format_validation_error(exc)))
     except Exception as exc:
         logger.exception('Planning generation failed')
         st.error(str(exc))
@@ -144,6 +128,8 @@ elif result:
         sessions = sorted(schedule.sessions, key=lambda s: local(s.start))
         total = sum((local(s.end)-local(s.start)).total_seconds()/60 for s in sessions)
         st.subheader('4. Votre planning personnalisé')
+        if st.session_state.get('understood'):
+            st.info('Ce que j’ai compris de votre texte libre :\n\n' + '\n'.join(f'- {u}' for u in st.session_state.understood))
         if schedule.approved:
             st.success('Planning approuvé.')
         elif result.get('__interrupt__'):
