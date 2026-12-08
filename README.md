@@ -346,7 +346,7 @@ Depuis la racine du dépôt, sous Windows PowerShell, avec Ollama installé et s
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
-ollama pull qwen2.5:3b
+ollama pull mistral:latest
 streamlit run app.py
 ```
 
@@ -358,7 +358,7 @@ La configuration prévoit notamment :
 
 ```dotenv
 OLLAMA_BASE_URL=http://localhost:11434
-OLLAMA_MODEL=qwen2.5:3b
+OLLAMA_MODEL=mistral:latest
 ```
 
 La variable EMBEDDING_MODEL de .env.example correspond à une configuration historique : le RAG actuel utilise directement multilingual-e5-small dans son code. Il n'est donc pas nécessaire de télécharger nomic-embed-text pour ce pipeline.

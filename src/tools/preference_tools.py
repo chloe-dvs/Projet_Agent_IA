@@ -122,6 +122,15 @@ Règles :
 - "chaque mardi", "tous les mardis", une activité régulière : recurring = true.
 - Pas d'heure précisée pour une indisponibilité : laisse start_time et end_time vides (journée entière).
 - N'invente rien.
+- « midi », « pause déjeuner » ou « déjeuner » signifie uniquement
+  la plage 12:30–14:00.
+- Ce n'est jamais synonyme de « l'après-midi ».
+- Si le message donne des heures précises, crée une indisponibilité
+  avec ces heures dans `unavailability`.
+- Utilise `excluded_periods` uniquement si la personne refuse toute
+  une période, par exemple « tout l'après-midi ».
+- Sans jour précisé, demande confirmation OU applique la règle
+  explicitement définie pour le projet.
 
 Exemples :
 - "je préfère travailler l'après-midi" -> preferred_periods = ["afternoon"]
@@ -373,8 +382,8 @@ def extract_preferences(
 
     if llm is None:
         from langchain_ollama import ChatOllama
-        from src.config import OLLAMA_BASE_URL, OLLAMA_MODEL
-        llm = ChatOllama(model=OLLAMA_MODEL, base_url=OLLAMA_BASE_URL, temperature=0)
+        from src.config import OLLAMA_BASE_URL, OLLAMA_PREFERENCES_MODEL
+        llm = ChatOllama(model=OLLAMA_PREFERENCES_MODEL, base_url=OLLAMA_BASE_URL, temperature=0)
 
     structured = llm.with_structured_output(ExtractedPreferences)
     prompt = EXTRACTION_PROMPT.format(

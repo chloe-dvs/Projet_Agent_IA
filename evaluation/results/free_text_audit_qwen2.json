@@ -1,0 +1,448 @@
+{
+  "summary": {
+    "model": "qwen2.5:7b",
+    "date": "2026-12-08T14:36:36",
+    "cases": 45,
+    "runs": 1,
+    "evaluations": 45,
+    "success_rate": 0.022,
+    "per_category": {
+      "Ambiguïté réelle": 0.0,
+      "Combinaison": 0.0,
+      "Jour ponctuel": 0.0,
+      "Langage familier": 0.0,
+      "Matière difficile": 0.0,
+      "Moment préféré": 0.0,
+      "Moment refusé": 0.0,
+      "Négation piège": 0.0,
+      "Plage quotidienne": 0.0,
+      "Préférence ou contrainte": 0.0,
+      "Rien à extraire": 0.333,
+      "Robustesse": 0.0,
+      "Récurrent hebdomadaire": 0.0
+    },
+    "errors": {
+      "Erreur d'exécution": 44
+    },
+    "invented_rate": 0.0,
+    "useless_question_rate": 0.0,
+    "unstable_cases": [],
+    "latency_s": {
+      "mean": 0.06,
+      "max": 2.05
+    }
+  },
+  "runs": [
+    [
+      {
+        "id": "Q01",
+        "passed": false,
+        "errors": [
+          "crash"
+        ],
+        "detail": "ResponseError(\"model 'qwen2.5:7b' not found\")",
+        "seconds": 2.05
+      },
+      {
+        "id": "Q02",
+        "passed": false,
+        "errors": [
+          "crash"
+        ],
+        "detail": "ResponseError(\"model 'qwen2.5:7b' not found\")",
+        "seconds": 0.02
+      },
+      {
+        "id": "Q03",
+        "passed": false,
+        "errors": [
+          "crash"
+        ],
+        "detail": "ResponseError(\"model 'qwen2.5:7b' not found\")",
+        "seconds": 0.01
+      },
+      {
+        "id": "Q04",
+        "passed": false,
+        "errors": [
+          "crash"
+        ],
+        "detail": "ResponseError(\"model 'qwen2.5:7b' not found\")",
+        "seconds": 0.02
+      },
+      {
+        "id": "Q05",
+        "passed": false,
+        "errors": [
+          "crash"
+        ],
+        "detail": "ResponseError(\"model 'qwen2.5:7b' not found\")",
+        "seconds": 0.01
+      },
+      {
+        "id": "Q06",
+        "passed": false,
+        "errors": [
+          "crash"
+        ],
+        "detail": "ResponseError(\"model 'qwen2.5:7b' not found\")",
+        "seconds": 0.01
+      },
+      {
+        "id": "Q07",
+        "passed": false,
+        "errors": [
+          "crash"
+        ],
+        "detail": "ResponseError(\"model 'qwen2.5:7b' not found\")",
+        "seconds": 0.01
+      },
+      {
+        "id": "Q08",
+        "passed": false,
+        "errors": [
+          "crash"
+        ],
+        "detail": "ResponseError(\"model 'qwen2.5:7b' not found\")",
+        "seconds": 0.01
+      },
+      {
+        "id": "Q09",
+        "passed": false,
+        "errors": [
+          "crash"
+        ],
+        "detail": "ResponseError(\"model 'qwen2.5:7b' not found\")",
+        "seconds": 0.01
+      },
+      {
+        "id": "Q10",
+        "passed": false,
+        "errors": [
+          "crash"
+        ],
+        "detail": "ResponseError(\"model 'qwen2.5:7b' not found\")",
+        "seconds": 0.01
+      },
+      {
+        "id": "Q11",
+        "passed": false,
+        "errors": [
+          "crash"
+        ],
+        "detail": "ResponseError(\"model 'qwen2.5:7b' not found\")",
+        "seconds": 0.02
+      },
+      {
+        "id": "Q12",
+        "passed": false,
+        "errors": [
+          "crash"
+        ],
+        "detail": "ResponseError(\"model 'qwen2.5:7b' not found\")",
+        "seconds": 0.03
+      },
+      {
+        "id": "Q13",
+        "passed": false,
+        "errors": [
+          "crash"
+        ],
+        "detail": "ResponseError(\"model 'qwen2.5:7b' not found\")",
+        "seconds": 0.02
+      },
+      {
+        "id": "Q14",
+        "passed": false,
+        "errors": [
+          "crash"
+        ],
+        "detail": "ResponseError(\"model 'qwen2.5:7b' not found\")",
+        "seconds": 0.01
+      },
+      {
+        "id": "Q15",
+        "passed": false,
+        "errors": [
+          "crash"
+        ],
+        "detail": "ResponseError(\"model 'qwen2.5:7b' not found\")",
+        "seconds": 0.01
+      },
+      {
+        "id": "Q16",
+        "passed": false,
+        "errors": [
+          "crash"
+        ],
+        "detail": "ResponseError(\"model 'qwen2.5:7b' not found\")",
+        "seconds": 0.01
+      },
+      {
+        "id": "Q17",
+        "passed": false,
+        "errors": [
+          "crash"
+        ],
+        "detail": "ResponseError(\"model 'qwen2.5:7b' not found\")",
+        "seconds": 0.01
+      },
+      {
+        "id": "Q18",
+        "passed": false,
+        "errors": [
+          "crash"
+        ],
+        "detail": "ResponseError(\"model 'qwen2.5:7b' not found\")",
+        "seconds": 0.01
+      },
+      {
+        "id": "Q19",
+        "passed": false,
+        "errors": [
+          "crash"
+        ],
+        "detail": "ResponseError(\"model 'qwen2.5:7b' not found\")",
+        "seconds": 0.01
+      },
+      {
+        "id": "Q20",
+        "passed": false,
+        "errors": [
+          "crash"
+        ],
+        "detail": "ResponseError(\"model 'qwen2.5:7b' not found\")",
+        "seconds": 0.01
+      },
+      {
+        "id": "Q21",
+        "passed": false,
+        "errors": [
+          "crash"
+        ],
+        "detail": "ResponseError(\"model 'qwen2.5:7b' not found\")",
+        "seconds": 0.01
+      },
+      {
+        "id": "Q22",
+        "passed": false,
+        "errors": [
+          "crash"
+        ],
+        "detail": "ResponseError(\"model 'qwen2.5:7b' not found\")",
+        "seconds": 0.01
+      },
+      {
+        "id": "Q23",
+        "passed": false,
+        "errors": [
+          "crash"
+        ],
+        "detail": "ResponseError(\"model 'qwen2.5:7b' not found\")",
+        "seconds": 0.01
+      },
+      {
+        "id": "Q24",
+        "passed": false,
+        "errors": [
+          "crash"
+        ],
+        "detail": "ResponseError(\"model 'qwen2.5:7b' not found\")",
+        "seconds": 0.01
+      },
+      {
+        "id": "Q25",
+        "passed": false,
+        "errors": [
+          "crash"
+        ],
+        "detail": "ResponseError(\"model 'qwen2.5:7b' not found\")",
+        "seconds": 0.01
+      },
+      {
+        "id": "Q26",
+        "passed": false,
+        "errors": [
+          "crash"
+        ],
+        "detail": "ResponseError(\"model 'qwen2.5:7b' not found\")",
+        "seconds": 0.01
+      },
+      {
+        "id": "Q27",
+        "passed": false,
+        "errors": [
+          "crash"
+        ],
+        "detail": "ResponseError(\"model 'qwen2.5:7b' not found\")",
+        "seconds": 0.01
+      },
+      {
+        "id": "Q28",
+        "passed": false,
+        "errors": [
+          "crash"
+        ],
+        "detail": "ResponseError(\"model 'qwen2.5:7b' not found\")",
+        "seconds": 0.01
+      },
+      {
+        "id": "Q29",
+        "passed": false,
+        "errors": [
+          "crash"
+        ],
+        "detail": "ResponseError(\"model 'qwen2.5:7b' not found\")",
+        "seconds": 0.01
+      },
+      {
+        "id": "Q30",
+        "passed": false,
+        "errors": [
+          "crash"
+        ],
+        "detail": "ResponseError(\"model 'qwen2.5:7b' not found\")",
+        "seconds": 0.01
+      },
+      {
+        "id": "Q31",
+        "passed": false,
+        "errors": [
+          "crash"
+        ],
+        "detail": "ResponseError(\"model 'qwen2.5:7b' not found\")",
+        "seconds": 0.01
+      },
+      {
+        "id": "Q32",
+        "passed": false,
+        "errors": [
+          "crash"
+        ],
+        "detail": "ResponseError(\"model 'qwen2.5:7b' not found\")",
+        "seconds": 0.01
+      },
+      {
+        "id": "Q33",
+        "passed": false,
+        "errors": [
+          "crash"
+        ],
+        "detail": "ResponseError(\"model 'qwen2.5:7b' not found\")",
+        "seconds": 0.01
+      },
+      {
+        "id": "Q34",
+        "passed": false,
+        "errors": [
+          "crash"
+        ],
+        "detail": "ResponseError(\"model 'qwen2.5:7b' not found\")",
+        "seconds": 0.01
+      },
+      {
+        "id": "Q35",
+        "passed": false,
+        "errors": [
+          "crash"
+        ],
+        "detail": "ResponseError(\"model 'qwen2.5:7b' not found\")",
+        "seconds": 0.01
+      },
+      {
+        "id": "Q36",
+        "passed": false,
+        "errors": [
+          "crash"
+        ],
+        "detail": "ResponseError(\"model 'qwen2.5:7b' not found\")",
+        "seconds": 0.01
+      },
+      {
+        "id": "Q37",
+        "passed": false,
+        "errors": [
+          "crash"
+        ],
+        "detail": "ResponseError(\"model 'qwen2.5:7b' not found\")",
+        "seconds": 0.01
+      },
+      {
+        "id": "Q38",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 0.0,
+        "understood": [],
+        "questions": [],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": []
+      },
+      {
+        "id": "Q39",
+        "passed": false,
+        "errors": [
+          "crash"
+        ],
+        "detail": "ResponseError(\"model 'qwen2.5:7b' not found\")",
+        "seconds": 0.01
+      },
+      {
+        "id": "Q40",
+        "passed": false,
+        "errors": [
+          "crash"
+        ],
+        "detail": "ResponseError(\"model 'qwen2.5:7b' not found\")",
+        "seconds": 0.02
+      },
+      {
+        "id": "Q41",
+        "passed": false,
+        "errors": [
+          "crash"
+        ],
+        "detail": "ResponseError(\"model 'qwen2.5:7b' not found\")",
+        "seconds": 0.01
+      },
+      {
+        "id": "Q42",
+        "passed": false,
+        "errors": [
+          "crash"
+        ],
+        "detail": "ResponseError(\"model 'qwen2.5:7b' not found\")",
+        "seconds": 0.01
+      },
+      {
+        "id": "Q43",
+        "passed": false,
+        "errors": [
+          "crash"
+        ],
+        "detail": "ResponseError(\"model 'qwen2.5:7b' not found\")",
+        "seconds": 0.01
+      },
+      {
+        "id": "Q44",
+        "passed": false,
+        "errors": [
+          "crash"
+        ],
+        "detail": "ResponseError(\"model 'qwen2.5:7b' not found\")",
+        "seconds": 0.01
+      },
+      {
+        "id": "Q45",
+        "passed": false,
+        "errors": [
+          "crash"
+        ],
+        "detail": "ResponseError(\"model 'qwen2.5:7b' not found\")",
+        "seconds": 0.01
+      }
+    ]
+  ]
+}

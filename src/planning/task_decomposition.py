@@ -8,11 +8,12 @@ from langchain_ollama import ChatOllama
 from pydantic import BaseModel, Field, field_validator
 
 from src.planning.constraints import build_exams_by_subject
+from src.config import OLLAMA_MODEL
 from src.progress import report_progress, scaled
 from src.schemas import Exam, RevisionTask, StudentPreferences, Subject
 
 
-DEFAULT_MODEL = "qwen2.5:3b"
+DEFAULT_MODEL = OLLAMA_MODEL
 
 logger = logging.getLogger(__name__)
 

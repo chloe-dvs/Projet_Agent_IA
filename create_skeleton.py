@@ -8,8 +8,8 @@ if not (ROOT / '.git').exists():
 files = {
     'app.py': 'import streamlit as st\n\nst.title("Course Planning Tutor")\nst.info("Project skeleton — integration pending")\n',
     'requirements.txt': '\n'.join(['langchain', 'langchain-core', 'langchain-ollama', 'langchain-chroma', 'langchain-text-splitters', 'langgraph', 'chromadb', 'pydantic', 'pypdf', 'pandas', 'openpyxl', 'icalendar', 'recurring-ical-events', 'streamlit', 'python-dotenv', 'pytest']) + '\n',
-    '.env.example': 'OLLAMA_BASE_URL=http://localhost:11434\nOLLAMA_MODEL=qwen2.5:3b\nEMBEDDING_MODEL=nomic-embed-text\n',
-    'src/config.py': 'import os\nfrom dotenv import load_dotenv\n\nload_dotenv()\nOLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5:3b")\nOLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")\nEMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "nomic-embed-text")\n',
+    '.env.example': 'OLLAMA_BASE_URL=http://localhost:11434\nOLLAMA_MODEL=mistral:latest\nEMBEDDING_MODEL=nomic-embed-text\n',
+    'src/config.py': 'import os\nfrom dotenv import load_dotenv\n\nload_dotenv()\nOLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "mistral:latest")\nOLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")\nEMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "nomic-embed-text")\n',
     'src/schemas.py': '"""Shared Pydantic contracts — to agree on as a team."""\n',
     'src/__init__.py': '',
     'src/personas/profiles.json': '[]\n',

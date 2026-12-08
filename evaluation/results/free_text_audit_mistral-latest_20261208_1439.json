@@ -1,0 +1,1252 @@
+{
+  "summary": {
+    "model": "mistral:latest",
+    "date": "2026-12-08T14:39:25",
+    "cases": 45,
+    "runs": 1,
+    "evaluations": 45,
+    "success_rate": 0.489,
+    "per_category": {
+      "Ambiguïté réelle": 1.0,
+      "Combinaison": 0.25,
+      "Jour ponctuel": 0.6,
+      "Langage familier": 0.0,
+      "Matière difficile": 0.5,
+      "Moment préféré": 1.0,
+      "Moment refusé": 1.0,
+      "Négation piège": 1.0,
+      "Plage quotidienne": 0.0,
+      "Préférence ou contrainte": 0.5,
+      "Rien à extraire": 0.333,
+      "Robustesse": 0.0,
+      "Récurrent hebdomadaire": 0.5
+    },
+    "errors": {
+      "Contrainte oubliée (plage non bloquée)": 13,
+      "Moment préféré mal compris": 10,
+      "Question de clarification inutile": 7,
+      "Contrainte inventée ou trop large (plage bloquée à tort)": 6,
+      "Matière difficile mal comprise": 4,
+      "Question de clarification manquante": 1
+    },
+    "invented_rate": 0.133,
+    "useless_question_rate": 0.156,
+    "unstable_cases": [],
+    "latency_s": {
+      "mean": 0.83,
+      "max": 8.8
+    }
+  },
+  "runs": [
+    [
+      {
+        "id": "Q01",
+        "passed": false,
+        "errors": [
+          "missed"
+        ],
+        "missed_min": 735,
+        "invented_min": 0,
+        "seconds": 8.8,
+        "understood": [
+          "Noté (non pris en compte automatiquement) : Ne pas travailler entre 12h30 et 14h15."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": []
+      },
+      {
+        "id": "Q02",
+        "passed": false,
+        "errors": [
+          "missed",
+          "useless_question"
+        ],
+        "missed_min": 630,
+        "invented_min": 0,
+        "seconds": 0.86,
+        "understood": [],
+        "questions": [
+          "Je n'ai pas compris le jour «  ». Peux-tu donner la date exacte ?"
+        ],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": []
+      },
+      {
+        "id": "Q03",
+        "passed": false,
+        "errors": [
+          "missed",
+          "useless_question"
+        ],
+        "missed_min": 420,
+        "invented_min": 0,
+        "seconds": 1.05,
+        "understood": [],
+        "questions": [
+          "Je n'ai pas compris le jour « everyday ». Peux-tu donner la date exacte ?"
+        ],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": []
+      },
+      {
+        "id": "Q04",
+        "passed": false,
+        "errors": [
+          "invented"
+        ],
+        "missed_min": 0,
+        "invented_min": 840,
+        "seconds": 0.44,
+        "understood": [
+          "Pas de révision le soir (18:00–22:00), tous les jours."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": [
+          {
+            "weekday": "monday",
+            "all_day": false,
+            "start_time": "18:00:00",
+            "end_time": "22:00:00",
+            "reason": "refuse de réviser le soir"
+          },
+          {
+            "weekday": "tuesday",
+            "all_day": false,
+            "start_time": "18:00:00",
+            "end_time": "22:00:00",
+            "reason": "refuse de réviser le soir"
+          },
+          {
+            "weekday": "wednesday",
+            "all_day": false,
+            "start_time": "18:00:00",
+            "end_time": "22:00:00",
+            "reason": "refuse de réviser le soir"
+          },
+          {
+            "weekday": "thursday",
+            "all_day": false,
+            "start_time": "18:00:00",
+            "end_time": "22:00:00",
+            "reason": "refuse de réviser le soir"
+          },
+          {
+            "weekday": "friday",
+            "all_day": false,
+            "start_time": "18:00:00",
+            "end_time": "22:00:00",
+            "reason": "refuse de réviser le soir"
+          },
+          {
+            "weekday": "saturday",
+            "all_day": false,
+            "start_time": "18:00:00",
+            "end_time": "22:00:00",
+            "reason": "refuse de réviser le soir"
+          },
+          {
+            "weekday": "sunday",
+            "all_day": false,
+            "start_time": "18:00:00",
+            "end_time": "22:00:00",
+            "reason": "refuse de réviser le soir"
+          }
+        ]
+      },
+      {
+        "id": "Q05",
+        "passed": false,
+        "errors": [
+          "invented",
+          "preferred"
+        ],
+        "missed_min": 0,
+        "invented_min": 840,
+        "seconds": 0.71,
+        "understood": [
+          "Pas de révision le matin (08:00–12:00), tous les jours.",
+          "Tu préfères réviser l'après-midi (le planning le favorisera, sans l'imposer).",
+          "Tu préfères réviser le soir (le planning le favorisera, sans l'imposer).",
+          "Noté (non pris en compte automatiquement) : Ne mets rien avant 10h."
+        ],
+        "questions": [],
+        "preferred": [
+          "afternoon",
+          "evening"
+        ],
+        "difficult": [],
+        "unavailability": [
+          {
+            "weekday": "monday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "12:00:00",
+            "reason": "refuse de réviser le matin"
+          },
+          {
+            "weekday": "tuesday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "12:00:00",
+            "reason": "refuse de réviser le matin"
+          },
+          {
+            "weekday": "wednesday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "12:00:00",
+            "reason": "refuse de réviser le matin"
+          },
+          {
+            "weekday": "thursday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "12:00:00",
+            "reason": "refuse de réviser le matin"
+          },
+          {
+            "weekday": "friday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "12:00:00",
+            "reason": "refuse de réviser le matin"
+          },
+          {
+            "weekday": "saturday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "12:00:00",
+            "reason": "refuse de réviser le matin"
+          },
+          {
+            "weekday": "sunday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "12:00:00",
+            "reason": "refuse de réviser le matin"
+          }
+        ]
+      },
+      {
+        "id": "Q06",
+        "passed": false,
+        "errors": [
+          "missed",
+          "invented",
+          "preferred",
+          "useless_question"
+        ],
+        "missed_min": 1890,
+        "invented_min": 2100,
+        "seconds": 1.03,
+        "understood": [
+          "Pas de révision l'après-midi (13:00–18:00), tous les jours.",
+          "Tu préfères réviser le matin (le planning le favorisera, sans l'imposer).",
+          "Tu préfères réviser le soir (le planning le favorisera, sans l'imposer)."
+        ],
+        "questions": [
+          "Quel jour n'es-tu pas disponible avant 9h30 ou après 19h ?"
+        ],
+        "preferred": [
+          "morning",
+          "evening"
+        ],
+        "difficult": [],
+        "unavailability": [
+          {
+            "weekday": "monday",
+            "all_day": false,
+            "start_time": "13:00:00",
+            "end_time": "18:00:00",
+            "reason": "refuse de réviser l'après-midi"
+          },
+          {
+            "weekday": "tuesday",
+            "all_day": false,
+            "start_time": "13:00:00",
+            "end_time": "18:00:00",
+            "reason": "refuse de réviser l'après-midi"
+          },
+          {
+            "weekday": "wednesday",
+            "all_day": false,
+            "start_time": "13:00:00",
+            "end_time": "18:00:00",
+            "reason": "refuse de réviser l'après-midi"
+          },
+          {
+            "weekday": "thursday",
+            "all_day": false,
+            "start_time": "13:00:00",
+            "end_time": "18:00:00",
+            "reason": "refuse de réviser l'après-midi"
+          },
+          {
+            "weekday": "friday",
+            "all_day": false,
+            "start_time": "13:00:00",
+            "end_time": "18:00:00",
+            "reason": "refuse de réviser l'après-midi"
+          },
+          {
+            "weekday": "saturday",
+            "all_day": false,
+            "start_time": "13:00:00",
+            "end_time": "18:00:00",
+            "reason": "refuse de réviser l'après-midi"
+          },
+          {
+            "weekday": "sunday",
+            "all_day": false,
+            "start_time": "13:00:00",
+            "end_time": "18:00:00",
+            "reason": "refuse de réviser l'après-midi"
+          }
+        ]
+      },
+      {
+        "id": "Q07",
+        "passed": false,
+        "errors": [
+          "missed",
+          "useless_question"
+        ],
+        "missed_min": 420,
+        "invented_min": 0,
+        "seconds": 0.78,
+        "understood": [],
+        "questions": [
+          "Je n'ai pas compris le jour «  ». Peux-tu donner la date exacte ?"
+        ],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": []
+      },
+      {
+        "id": "Q08",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 0.32,
+        "understood": [
+          "Indisponible le samedi 19/12 toute la journée."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": [
+          {
+            "start_date": "2026-12-19"
+          }
+        ]
+      },
+      {
+        "id": "Q09",
+        "passed": false,
+        "errors": [
+          "missed",
+          "useless_question"
+        ],
+        "missed_min": 300,
+        "invented_min": 0,
+        "seconds": 0.6,
+        "understood": [],
+        "questions": [
+          "Je n'ai pas compris les horaires « afternoon–None » (dentist appointment). Peux-tu préciser ?"
+        ],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": []
+      },
+      {
+        "id": "Q10",
+        "passed": false,
+        "errors": [
+          "missed",
+          "preferred"
+        ],
+        "missed_min": 2520,
+        "invented_min": 0,
+        "seconds": 0.81,
+        "understood": [
+          "Tu préfères réviser le matin (le planning le favorisera, sans l'imposer).",
+          "Tu préfères réviser l'après-midi (le planning le favorisera, sans l'imposer).",
+          "Tu préfères réviser le soir (le planning le favorisera, sans l'imposer)."
+        ],
+        "questions": [],
+        "preferred": [
+          "morning",
+          "afternoon",
+          "evening"
+        ],
+        "difficult": [],
+        "unavailability": []
+      },
+      {
+        "id": "Q11",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 0.71,
+        "understood": [
+          "Indisponible le mercredi 16/12 de 09:00 à 11:00."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": [
+          {
+            "start_date": "2026-12-16",
+            "all_day": false,
+            "start_time": "09:00:00",
+            "end_time": "11:00:00"
+          }
+        ]
+      },
+      {
+        "id": "Q12",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 0.83,
+        "understood": [
+          "Indisponible le lundi 14/12 de 11:00 à 15:00."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": [
+          {
+            "start_date": "2026-12-14",
+            "all_day": false,
+            "start_time": "11:00:00",
+            "end_time": "15:00:00"
+          }
+        ]
+      },
+      {
+        "id": "Q13",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 0.93,
+        "understood": [
+          "Indisponible chaque mardi de 18:00 à 20:00 (foot)."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": [
+          {
+            "weekday": "tuesday",
+            "all_day": false,
+            "start_time": "18:00:00",
+            "end_time": "20:00:00",
+            "reason": "foot"
+          }
+        ]
+      },
+      {
+        "id": "Q14",
+        "passed": false,
+        "errors": [
+          "invented"
+        ],
+        "missed_min": 0,
+        "invented_min": 1800,
+        "seconds": 0.34,
+        "understood": [
+          "Pas de révision l'après-midi (13:00–18:00), tous les jours."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": [
+          {
+            "weekday": "monday",
+            "all_day": false,
+            "start_time": "13:00:00",
+            "end_time": "18:00:00",
+            "reason": "refuse de réviser l'après-midi"
+          },
+          {
+            "weekday": "tuesday",
+            "all_day": false,
+            "start_time": "13:00:00",
+            "end_time": "18:00:00",
+            "reason": "refuse de réviser l'après-midi"
+          },
+          {
+            "weekday": "wednesday",
+            "all_day": false,
+            "start_time": "13:00:00",
+            "end_time": "18:00:00",
+            "reason": "refuse de réviser l'après-midi"
+          },
+          {
+            "weekday": "thursday",
+            "all_day": false,
+            "start_time": "13:00:00",
+            "end_time": "18:00:00",
+            "reason": "refuse de réviser l'après-midi"
+          },
+          {
+            "weekday": "friday",
+            "all_day": false,
+            "start_time": "13:00:00",
+            "end_time": "18:00:00",
+            "reason": "refuse de réviser l'après-midi"
+          },
+          {
+            "weekday": "saturday",
+            "all_day": false,
+            "start_time": "13:00:00",
+            "end_time": "18:00:00",
+            "reason": "refuse de réviser l'après-midi"
+          },
+          {
+            "weekday": "sunday",
+            "all_day": false,
+            "start_time": "13:00:00",
+            "end_time": "18:00:00",
+            "reason": "refuse de réviser l'après-midi"
+          }
+        ]
+      },
+      {
+        "id": "Q15",
+        "passed": false,
+        "errors": [
+          "missed"
+        ],
+        "missed_min": 1680,
+        "invented_min": 0,
+        "seconds": 0.4,
+        "understood": [
+          "Noté (non pris en compte automatiquement) : Je ne révise jamais le week-end."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": []
+      },
+      {
+        "id": "Q16",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 0.83,
+        "understood": [
+          "Indisponible le samedi 19/12 de 08:00 à 13:00."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": [
+          {
+            "start_date": "2026-12-19",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "13:00:00"
+          }
+        ]
+      },
+      {
+        "id": "Q17",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 1.77,
+        "understood": [
+          "Indisponible chaque lundi de 17:30 à 19:00 (entraînement).",
+          "Indisponible chaque jeudi de 17:30 à 19:00 (entraînement)."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": [
+          {
+            "weekday": "monday",
+            "all_day": false,
+            "start_time": "17:30:00",
+            "end_time": "19:00:00",
+            "reason": "entraînement"
+          },
+          {
+            "weekday": "thursday",
+            "all_day": false,
+            "start_time": "17:30:00",
+            "end_time": "19:00:00",
+            "reason": "entraînement"
+          }
+        ]
+      },
+      {
+        "id": "Q18",
+        "passed": false,
+        "errors": [
+          "missed",
+          "invented",
+          "preferred",
+          "useless_question"
+        ],
+        "missed_min": 300,
+        "invented_min": 480,
+        "seconds": 0.86,
+        "understood": [
+          "Pas de révision le matin (08:00–12:00), tous les jours.",
+          "Tu préfères réviser l'après-midi (le planning le favorisera, sans l'imposer)."
+        ],
+        "questions": [
+          "Quel jour es-tu disponible après 12h le jeudi ?"
+        ],
+        "preferred": [
+          "afternoon"
+        ],
+        "difficult": [],
+        "unavailability": [
+          {
+            "weekday": "monday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "12:00:00",
+            "reason": "refuse de réviser le matin"
+          },
+          {
+            "weekday": "tuesday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "12:00:00",
+            "reason": "refuse de réviser le matin"
+          },
+          {
+            "weekday": "wednesday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "12:00:00",
+            "reason": "refuse de réviser le matin"
+          },
+          {
+            "weekday": "thursday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "12:00:00",
+            "reason": "refuse de réviser le matin"
+          },
+          {
+            "weekday": "friday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "12:00:00",
+            "reason": "refuse de réviser le matin"
+          },
+          {
+            "weekday": "saturday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "12:00:00",
+            "reason": "refuse de réviser le matin"
+          },
+          {
+            "weekday": "sunday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "12:00:00",
+            "reason": "refuse de réviser le matin"
+          }
+        ]
+      },
+      {
+        "id": "Q19",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 0.28,
+        "understood": [
+          "Tu préfères réviser l'après-midi (le planning le favorisera, sans l'imposer)."
+        ],
+        "questions": [],
+        "preferred": [
+          "afternoon"
+        ],
+        "difficult": [],
+        "unavailability": []
+      },
+      {
+        "id": "Q20",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 0.28,
+        "understood": [
+          "Tu préfères réviser le matin (le planning le favorisera, sans l'imposer)."
+        ],
+        "questions": [],
+        "preferred": [
+          "morning"
+        ],
+        "difficult": [],
+        "unavailability": []
+      },
+      {
+        "id": "Q21",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 0.5,
+        "understood": [
+          "Tu préfères réviser le soir (le planning le favorisera, sans l'imposer).",
+          "Noté (non pris en compte automatiquement) : après le dîner."
+        ],
+        "questions": [],
+        "preferred": [
+          "evening"
+        ],
+        "difficult": [],
+        "unavailability": []
+      },
+      {
+        "id": "Q22",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 0.34,
+        "understood": [
+          "Tu préfères réviser le matin (le planning le favorisera, sans l'imposer).",
+          "Tu préfères réviser l'après-midi (le planning le favorisera, sans l'imposer)."
+        ],
+        "questions": [],
+        "preferred": [
+          "morning",
+          "afternoon"
+        ],
+        "difficult": [],
+        "unavailability": []
+      },
+      {
+        "id": "Q23",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 0.29,
+        "understood": [
+          "Pas de révision le soir (18:00–22:00), tous les jours."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": [
+          {
+            "weekday": "monday",
+            "all_day": false,
+            "start_time": "18:00:00",
+            "end_time": "22:00:00",
+            "reason": "refuse de réviser le soir"
+          },
+          {
+            "weekday": "tuesday",
+            "all_day": false,
+            "start_time": "18:00:00",
+            "end_time": "22:00:00",
+            "reason": "refuse de réviser le soir"
+          },
+          {
+            "weekday": "wednesday",
+            "all_day": false,
+            "start_time": "18:00:00",
+            "end_time": "22:00:00",
+            "reason": "refuse de réviser le soir"
+          },
+          {
+            "weekday": "thursday",
+            "all_day": false,
+            "start_time": "18:00:00",
+            "end_time": "22:00:00",
+            "reason": "refuse de réviser le soir"
+          },
+          {
+            "weekday": "friday",
+            "all_day": false,
+            "start_time": "18:00:00",
+            "end_time": "22:00:00",
+            "reason": "refuse de réviser le soir"
+          },
+          {
+            "weekday": "saturday",
+            "all_day": false,
+            "start_time": "18:00:00",
+            "end_time": "22:00:00",
+            "reason": "refuse de réviser le soir"
+          },
+          {
+            "weekday": "sunday",
+            "all_day": false,
+            "start_time": "18:00:00",
+            "end_time": "22:00:00",
+            "reason": "refuse de réviser le soir"
+          }
+        ]
+      },
+      {
+        "id": "Q24",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 0.28,
+        "understood": [
+          "Pas de révision le matin (08:00–12:00), tous les jours."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": [
+          {
+            "weekday": "monday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "12:00:00",
+            "reason": "refuse de réviser le matin"
+          },
+          {
+            "weekday": "tuesday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "12:00:00",
+            "reason": "refuse de réviser le matin"
+          },
+          {
+            "weekday": "wednesday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "12:00:00",
+            "reason": "refuse de réviser le matin"
+          },
+          {
+            "weekday": "thursday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "12:00:00",
+            "reason": "refuse de réviser le matin"
+          },
+          {
+            "weekday": "friday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "12:00:00",
+            "reason": "refuse de réviser le matin"
+          },
+          {
+            "weekday": "saturday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "12:00:00",
+            "reason": "refuse de réviser le matin"
+          },
+          {
+            "weekday": "sunday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "12:00:00",
+            "reason": "refuse de réviser le matin"
+          }
+        ]
+      },
+      {
+        "id": "Q25",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 0.4,
+        "understood": [
+          "Noté (non pris en compte automatiquement) : éviter de réviser le dimanche si possible."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": []
+      },
+      {
+        "id": "Q26",
+        "passed": false,
+        "errors": [
+          "preferred"
+        ],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 0.73,
+        "understood": [
+          "Tu préfères réviser l'après-midi (le planning le favorisera, sans l'imposer)."
+        ],
+        "questions": [],
+        "preferred": [
+          "afternoon"
+        ],
+        "difficult": [],
+        "unavailability": []
+      },
+      {
+        "id": "Q27",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 0.57,
+        "understood": [
+          "Matière difficile : Analyse multicritère."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [
+          "2IA-IASD-9.4.2"
+        ],
+        "unavailability": []
+      },
+      {
+        "id": "Q28",
+        "passed": false,
+        "errors": [
+          "preferred",
+          "difficult"
+        ],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 0.98,
+        "understood": [
+          "Tu préfères réviser l'après-midi (le planning le favorisera, sans l'imposer).",
+          "Noté (non pris en compte automatiquement) : retravailler les réseaux de neurones et la théorie de l'incertain."
+        ],
+        "questions": [],
+        "preferred": [
+          "afternoon"
+        ],
+        "difficult": [],
+        "unavailability": []
+      },
+      {
+        "id": "Q29",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 0.59,
+        "understood": [
+          "Matière difficile : Analyse multicritère."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [
+          "2IA-IASD-9.4.2"
+        ],
+        "unavailability": []
+      },
+      {
+        "id": "Q30",
+        "passed": false,
+        "errors": [
+          "difficult",
+          "missing_question"
+        ],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 0.96,
+        "understood": [
+          "Matière difficile : Théories de l'incertain.",
+          "Matière difficile : Analyse multicritère."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [
+          "2IA-IASD-9.4.1",
+          "2IA-IASD-9.4.2"
+        ],
+        "unavailability": []
+      },
+      {
+        "id": "Q31",
+        "passed": false,
+        "errors": [
+          "missed",
+          "preferred",
+          "difficult",
+          "useless_question"
+        ],
+        "missed_min": 960,
+        "invented_min": 0,
+        "seconds": 1.4,
+        "understood": [
+          "Tu préfères réviser l'après-midi (le planning le favorisera, sans l'imposer).",
+          "Noté (non pris en compte automatiquement) : travailler davantage l'analyse multicritère."
+        ],
+        "questions": [
+          "Quel jour n'es-tu pas disponible pour travailler sur l'analyse multicritère ?"
+        ],
+        "preferred": [
+          "afternoon"
+        ],
+        "difficult": [],
+        "unavailability": []
+      },
+      {
+        "id": "Q32",
+        "passed": false,
+        "errors": [
+          "missed"
+        ],
+        "missed_min": 735,
+        "invented_min": 0,
+        "seconds": 0.51,
+        "understood": [
+          "Tu préfères réviser l'après-midi (le planning le favorisera, sans l'imposer)."
+        ],
+        "questions": [],
+        "preferred": [
+          "afternoon"
+        ],
+        "difficult": [],
+        "unavailability": []
+      },
+      {
+        "id": "Q33",
+        "passed": false,
+        "errors": [
+          "missed",
+          "preferred"
+        ],
+        "missed_min": 1560,
+        "invented_min": 0,
+        "seconds": 0.58,
+        "understood": [
+          "Tu préfères réviser le matin (le planning le favorisera, sans l'imposer)."
+        ],
+        "questions": [],
+        "preferred": [
+          "morning"
+        ],
+        "difficult": [],
+        "unavailability": []
+      },
+      {
+        "id": "Q34",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 0.58,
+        "understood": [
+          "Noté (non pris en compte automatiquement) : fait des pauses toutes les heures.",
+          "Noté (non pris en compte automatiquement) : ne pas aimer les longues séances."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": []
+      },
+      {
+        "id": "Q35",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 0.43,
+        "understood": [],
+        "questions": [
+          "Quel jour n'es-tu pas disponible cette semaine ?"
+        ],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": []
+      },
+      {
+        "id": "Q36",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 0.77,
+        "understood": [],
+        "questions": [
+          "Plusieurs samedis dans ta période (19/12, 26/12) : tous, ou un seul (lequel) ?"
+        ],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": []
+      },
+      {
+        "id": "Q37",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 0.82,
+        "understood": [],
+        "questions": [
+          "Je n'ai pas compris le jour «  ». Peux-tu donner la date exacte ?"
+        ],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": []
+      },
+      {
+        "id": "Q38",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 0.0,
+        "understood": [],
+        "questions": [],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": []
+      },
+      {
+        "id": "Q39",
+        "passed": false,
+        "errors": [
+          "preferred"
+        ],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 0.65,
+        "understood": [
+          "Tu préfères réviser l'après-midi (le planning le favorisera, sans l'imposer)."
+        ],
+        "questions": [],
+        "preferred": [
+          "afternoon"
+        ],
+        "difficult": [],
+        "unavailability": []
+      },
+      {
+        "id": "Q40",
+        "passed": false,
+        "errors": [
+          "preferred"
+        ],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 0.69,
+        "understood": [
+          "Tu préfères réviser l'après-midi (le planning le favorisera, sans l'imposer).",
+          "Tu préfères réviser le soir (le planning le favorisera, sans l'imposer)."
+        ],
+        "questions": [],
+        "preferred": [
+          "afternoon",
+          "evening"
+        ],
+        "difficult": [],
+        "unavailability": []
+      },
+      {
+        "id": "Q41",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 0.27,
+        "understood": [],
+        "questions": [],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": []
+      },
+      {
+        "id": "Q42",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 0.61,
+        "understood": [],
+        "questions": [],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": []
+      },
+      {
+        "id": "Q43",
+        "passed": false,
+        "errors": [
+          "invented"
+        ],
+        "missed_min": 0,
+        "invented_min": 540,
+        "seconds": 0.29,
+        "understood": [
+          "Indisponible le mercredi 16/12 toute la journée."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": [
+          {
+            "start_date": "2026-12-16"
+          }
+        ]
+      },
+      {
+        "id": "Q44",
+        "passed": false,
+        "errors": [
+          "missed"
+        ],
+        "missed_min": 240,
+        "invented_min": 0,
+        "seconds": 0.37,
+        "understood": [
+          "Noté (non pris en compte automatiquement) : pas disponible le vendredi soir."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": []
+      },
+      {
+        "id": "Q45",
+        "passed": false,
+        "errors": [
+          "difficult"
+        ],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 1.16,
+        "understood": [
+          "Matière difficile : Théories de l'incertain.",
+          "Matière difficile : Analyse multicritère.",
+          "Matière difficile : Introduction Avancée aux Réseaux de Neurones Artificiels.",
+          "Matière difficile : L’Apprentissage Profond en Pratique."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [
+          "2IA-IASD-9.4.1",
+          "2IA-IASD-9.4.2",
+          "2IA-IASD-9.6.1",
+          "2IA-IASD-9.6.2"
+        ],
+        "unavailability": []
+      }
+    ]
+  ]
+}

@@ -45,7 +45,7 @@ def clear_result():
     for key in ('result', 'config', 'decision', 'input_snapshot', 'understood'):
         st.session_state.pop(key, None)
 
-st.title('📚 Course Planning Tutor')
+st.title('Course Planning Tutor')
 st.caption('Votre assistant intelligent de planification des révisions — GRP04')
 @st.cache_resource(show_spinner='Chargement des matières depuis ChromaDB…')
 def load_base():
