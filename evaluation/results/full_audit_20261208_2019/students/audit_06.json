@@ -1,0 +1,157 @@
+{
+  "id": "audit_06",
+  "archetype": "deadline",
+  "calendar_mode": "academic_ics",
+  "free_text": "Chaque mardi j'ai théâtre de 18h à 20h.",
+  "subjects": [
+    "2IA-8.2.1",
+    "2IA-8.3.3"
+  ],
+  "extraction": {
+    "understood": [
+      "Indisponible chaque mardi de 18:00 à 20:00."
+    ],
+    "questions": [],
+    "translation": [
+      "Introduction à l'informatique théorique autre: Chaque mardi de 18h à 20h"
+    ],
+    "rejected": [
+      "Introduction à l'informatique théorique indisponible tous les jours de 14h à 18h — rejetée : nombre 14 absent du message",
+      "Introduction à l'Apprentissage Automatique (Machine Learning) indisponible tous les jours de 18h à 20h — rejetée : le message parle de jours précis, pas de tous les jours"
+    ],
+    "llm_constraints": 1,
+    "rule_constraints": 0
+  },
+  "understood_profile": {
+    "difficult": [],
+    "preferred": []
+  },
+  "persona": "deadline_driven",
+  "error": "",
+  "trace": [
+    "RAG:2IA-8.2.1:5 passages",
+    "RAG:2IA-8.3.3:5 passages",
+    "retrieve_academic_context",
+    "generate_study_schedule"
+  ],
+  "interrupt": true,
+  "written_before_approval": false,
+  "schedule": {
+    "sessions": [
+      {
+        "subject_id": "2IA-8.2.1",
+        "start": "2026-12-16T19:15:00+01:00",
+        "end": "2026-12-16T19:45:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.2.1",
+        "start": "2026-12-16T20:00:00+01:00",
+        "end": "2026-12-16T21:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.3.3",
+        "start": "2026-12-17T19:30:00+01:00",
+        "end": "2026-12-17T21:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.3.3",
+        "start": "2026-12-18T19:30:00+01:00",
+        "end": "2026-12-18T21:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.3.3",
+        "start": "2026-12-19T18:45:00+01:00",
+        "end": "2026-12-19T19:15:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.3.3",
+        "start": "2026-12-19T19:30:00+01:00",
+        "end": "2026-12-19T21:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.3.3",
+        "start": "2026-12-20T18:00:00+01:00",
+        "end": "2026-12-20T18:30:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.3.3",
+        "start": "2026-12-20T18:45:00+01:00",
+        "end": "2026-12-20T19:45:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.3.3",
+        "start": "2026-12-20T20:00:00+01:00",
+        "end": "2026-12-20T21:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.2.1",
+        "start": "2026-12-21T18:00:00+01:00",
+        "end": "2026-12-21T19:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.2.1",
+        "start": "2026-12-21T19:15:00+01:00",
+        "end": "2026-12-21T20:15:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.2.1",
+        "start": "2026-12-21T20:30:00+01:00",
+        "end": "2026-12-21T21:00:00+01:00"
+      }
+    ],
+    "unscheduled": [],
+    "valid": true,
+    "violations": [],
+    "score": 0.8183
+  },
+  "timings_s": {
+    "texte_libre": 4.4,
+    "agent_et_rag": 3.2,
+    "decoupage": 17.7,
+    "tree_of_thoughts": 0.0,
+    "graphe_total": 21.0,
+    "total": 25.4
+  },
+  "checks": {
+    "violations": {},
+    "generated": true,
+    "tools_ok": true,
+    "rag_used": true,
+    "persona_ok": true,
+    "hitl_ok": true,
+    "free_text_ok": true,
+    "hard_ok": true,
+    "validator_agrees": true,
+    "coverage": 1.0,
+    "minutes_by_subject": {
+      "2IA-8.2.1": 240,
+      "2IA-8.3.3": 450
+    },
+    "days_before_exam": [
+      5.55,
+      5.5,
+      3.5,
+      2.5,
+      1.57,
+      1.5,
+      0.6,
+      0.55,
+      0.5,
+      0.58,
+      0.53,
+      0.5
+    ],
+    "period_share": {
+      "morning": 0.0,
+      "afternoon": 0.0,
+      "evening": 1.0
+    },
+    "multi_subject_day_rate": 0.0,
+    "free_text_detail": {
+      "sessions_on_text_constraints": 0,
+      "preferences_ok": true,
+      "difficult_ok": true
+    },
+    "success": true
+  }
+}

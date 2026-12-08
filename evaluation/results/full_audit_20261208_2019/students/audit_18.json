@@ -1,0 +1,154 @@
+{
+  "id": "audit_18",
+  "archetype": "structured",
+  "calendar_mode": "academic_ics",
+  "free_text": "Rien avant 10h s'il te plaît.",
+  "subjects": [
+    "2IA-IL-9.7.2",
+    "2IA-IASD-9.6.1"
+  ],
+  "extraction": {
+    "understood": [
+      "Indisponible tous les jours de 09:00 à 10:00."
+    ],
+    "questions": [],
+    "translation": [
+      "indisponible avant 10h"
+    ],
+    "rejected": [
+      "matière difficile : Architectures n-tiers — rejetée : matière absente du message",
+      "matière difficile : Introduction Avancée aux Réseaux de Neurones Artificiels — rejetée : matière absente du message"
+    ],
+    "llm_constraints": 7,
+    "rule_constraints": 0
+  },
+  "understood_profile": {
+    "difficult": [
+      "2IA-IL-9.7.2"
+    ],
+    "preferred": []
+  },
+  "persona": "structured",
+  "error": "",
+  "trace": [
+    "RAG:2IA-IL-9.7.2:5 passages",
+    "RAG:2IA-IASD-9.6.1:5 passages",
+    "retrieve_academic_context",
+    "generate_study_schedule"
+  ],
+  "interrupt": true,
+  "written_before_approval": false,
+  "schedule": {
+    "sessions": [
+      {
+        "subject_id": "2IA-IL-9.7.2",
+        "start": "2027-01-04T10:15:00+01:00",
+        "end": "2027-01-04T12:15:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IL-9.7.2",
+        "start": "2027-01-05T10:15:00+01:00",
+        "end": "2027-01-05T11:15:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IL-9.7.2",
+        "start": "2027-01-05T11:30:00+01:00",
+        "end": "2027-01-05T12:30:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IL-9.7.2",
+        "start": "2027-01-06T12:15:00+01:00",
+        "end": "2027-01-06T13:15:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IL-9.7.2",
+        "start": "2027-01-06T13:30:00+01:00",
+        "end": "2027-01-06T14:30:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IL-9.7.2",
+        "start": "2027-01-07T10:15:00+01:00",
+        "end": "2027-01-07T11:15:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IASD-9.6.1",
+        "start": "2027-01-08T10:15:00+01:00",
+        "end": "2027-01-08T11:15:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IASD-9.6.1",
+        "start": "2027-01-08T11:30:00+01:00",
+        "end": "2027-01-08T12:30:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IASD-9.6.1",
+        "start": "2027-01-08T12:45:00+01:00",
+        "end": "2027-01-08T13:15:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IASD-9.6.1",
+        "start": "2027-01-09T10:15:00+01:00",
+        "end": "2027-01-09T11:15:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IASD-9.6.1",
+        "start": "2027-01-09T11:30:00+01:00",
+        "end": "2027-01-09T12:30:00+01:00"
+      }
+    ],
+    "unscheduled": [],
+    "valid": true,
+    "violations": [],
+    "score": 0.8019
+  },
+  "timings_s": {
+    "texte_libre": 3.6,
+    "agent_et_rag": 3.2,
+    "decoupage": 19.5,
+    "tree_of_thoughts": 0.0,
+    "graphe_total": 22.8,
+    "total": 26.4
+  },
+  "checks": {
+    "violations": {},
+    "generated": true,
+    "tools_ok": true,
+    "rag_used": true,
+    "persona_ok": true,
+    "hitl_ok": true,
+    "free_text_ok": true,
+    "hard_ok": true,
+    "validator_agrees": true,
+    "coverage": 1.0,
+    "minutes_by_subject": {
+      "2IA-IL-9.7.2": 420,
+      "2IA-IASD-9.6.1": 270
+    },
+    "difficult_ratio": 1.56,
+    "days_before_exam": [
+      6.86,
+      5.91,
+      5.85,
+      4.82,
+      4.77,
+      3.91,
+      3.11,
+      3.06,
+      3.03,
+      2.11,
+      2.06
+    ],
+    "period_share": {
+      "morning": 0.783,
+      "afternoon": 0.087,
+      "evening": 0.0
+    },
+    "multi_subject_day_rate": 0.0,
+    "free_text_detail": {
+      "sessions_on_text_constraints": 0,
+      "preferences_ok": true,
+      "difficult_ok": true
+    },
+    "success": true
+  }
+}

@@ -1,0 +1,2732 @@
+[
+  {
+    "id": "audit_01",
+    "archetype": "deadline",
+    "expected_persona": "deadline_driven",
+    "semester": "S10",
+    "subjects": [
+      "2IACOGNIT_10_1-1",
+      "2IAIAIL_10_2-2"
+    ],
+    "difficult_form": [
+      "2IACOGNIT_10_1-1"
+    ],
+    "start_date": "2026-12-14",
+    "end_date": "2026-12-23",
+    "earliest": "08:00",
+    "latest": "21:00",
+    "max_daily_hours": 2,
+    "session_duration": 60,
+    "mix_subjects": true,
+    "habits": {
+      "urgency": 5,
+      "difficulty": 3,
+      "regularity": 2,
+      "balance": 2,
+      "flexibility": 3
+    },
+    "calendar_mode": "complete_ics",
+    "exams": [
+      {
+        "subject_id": "2IACOGNIT_10_1-1",
+        "start": "2026-12-21T09:00:00+01:00"
+      }
+    ],
+    "academic_blocks": [
+      {
+        "weekday": 4,
+        "day": null,
+        "start": "14:00",
+        "end": "17:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 0,
+        "day": null,
+        "start": "09:00",
+        "end": "12:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 2,
+        "day": null,
+        "start": "14:00",
+        "end": "17:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 3,
+        "day": null,
+        "start": "08:00",
+        "end": "10:00",
+        "source": "academic"
+      }
+    ],
+    "personal_blocks": [
+      {
+        "weekday": 2,
+        "day": null,
+        "start": "18:00",
+        "end": "19:30",
+        "source": "personal"
+      },
+      {
+        "weekday": 1,
+        "day": null,
+        "start": "18:00",
+        "end": "19:30",
+        "source": "personal"
+      }
+    ],
+    "free_text": "Je ne travaille pas entre 12h30 et 14h. Rien avant 10h s'il te plaît.",
+    "text_blocks": [
+      {
+        "weekday": null,
+        "day": null,
+        "start": "12:30",
+        "end": "14:00",
+        "source": "text"
+      },
+      {
+        "weekday": null,
+        "day": null,
+        "start": "08:00",
+        "end": "10:00",
+        "source": "text"
+      }
+    ],
+    "text_preferred": [],
+    "text_difficult": [],
+    "reference_translation": [
+      "indisponible tous les jours de 12h30 à 14h",
+      "indisponible tous les jours avant 10h"
+    ]
+  },
+  {
+    "id": "audit_02",
+    "archetype": "improvement",
+    "expected_persona": "improvement_focused",
+    "semester": "S9",
+    "subjects": [
+      "2IA-IASD-9.4.1",
+      "2IA-IL-9.7.1",
+      "2IA-9.5.1",
+      "2IA-IASD-9.6.2"
+    ],
+    "difficult_form": [
+      "2IA-IASD-9.4.1"
+    ],
+    "start_date": "2026-12-14",
+    "end_date": "2026-12-26",
+    "earliest": "08:00",
+    "latest": "21:00",
+    "max_daily_hours": 3,
+    "session_duration": 90,
+    "mix_subjects": true,
+    "habits": {
+      "urgency": 2,
+      "difficulty": 5,
+      "regularity": 3,
+      "balance": 2,
+      "flexibility": 3
+    },
+    "calendar_mode": "academic_ics",
+    "exams": [
+      {
+        "subject_id": "2IA-IL-9.7.1",
+        "start": "2026-12-23T09:00:00+01:00"
+      }
+    ],
+    "academic_blocks": [
+      {
+        "weekday": 0,
+        "day": null,
+        "start": "10:00",
+        "end": "13:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 3,
+        "day": null,
+        "start": "10:00",
+        "end": "12:00",
+        "source": "academic"
+      }
+    ],
+    "personal_blocks": [
+      {
+        "weekday": 2,
+        "day": null,
+        "start": "17:00",
+        "end": "20:00",
+        "source": "personal"
+      },
+      {
+        "weekday": 2,
+        "day": null,
+        "start": "19:00",
+        "end": "22:00",
+        "source": "personal"
+      }
+    ],
+    "free_text": "J'ai du mal en client-serveur. Je ne suis pas disponible le 21. Je préfère réviser l'après-midi.",
+    "text_blocks": [
+      {
+        "weekday": null,
+        "day": "2026-12-21",
+        "start": null,
+        "end": null,
+        "source": "text"
+      }
+    ],
+    "text_preferred": [
+      "afternoon"
+    ],
+    "text_difficult": [
+      "2IA-IL-9.7.1"
+    ],
+    "reference_translation": [
+      "matière difficile : Client-serveur",
+      "indisponible le 21/12 toute la journée",
+      "je préfère réviser l'après-midi"
+    ]
+  },
+  {
+    "id": "audit_03",
+    "archetype": "structured",
+    "expected_persona": "structured",
+    "semester": "S9",
+    "subjects": [
+      "2IA-IL-9.4.3",
+      "2IA-IASD-9.6.3",
+      "2IA-IASD-9.3.2",
+      "2IA-IL-9.4.2"
+    ],
+    "difficult_form": [
+      "2IA-IL-9.4.3"
+    ],
+    "start_date": "2027-01-04",
+    "end_date": "2027-01-10",
+    "earliest": "08:00",
+    "latest": "19:00",
+    "max_daily_hours": 4,
+    "session_duration": 120,
+    "mix_subjects": false,
+    "habits": {
+      "urgency": 3,
+      "difficulty": 3,
+      "regularity": 5,
+      "balance": 3,
+      "flexibility": 1
+    },
+    "calendar_mode": "personal_ics",
+    "exams": [
+      {
+        "subject_id": "2IA-IASD-9.3.2",
+        "start": "2027-01-07T14:00:00+01:00"
+      }
+    ],
+    "academic_blocks": [
+      {
+        "weekday": 3,
+        "day": null,
+        "start": "09:00",
+        "end": "11:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 1,
+        "day": null,
+        "start": "14:00",
+        "end": "18:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 4,
+        "day": null,
+        "start": "10:00",
+        "end": "14:00",
+        "source": "academic"
+      }
+    ],
+    "personal_blocks": [
+      {
+        "weekday": 4,
+        "day": null,
+        "start": "18:00",
+        "end": "20:00",
+        "source": "personal"
+      },
+      {
+        "weekday": 1,
+        "day": null,
+        "start": "17:00",
+        "end": "20:00",
+        "source": "personal"
+      }
+    ],
+    "free_text": "",
+    "text_blocks": [],
+    "text_preferred": [],
+    "text_difficult": [],
+    "reference_translation": []
+  },
+  {
+    "id": "audit_04",
+    "archetype": "flexible",
+    "expected_persona": "flexible",
+    "semester": "S8",
+    "subjects": [
+      "2IA-8.2.3",
+      "2IA-IL-8.5.2"
+    ],
+    "difficult_form": [],
+    "start_date": "2027-01-04",
+    "end_date": "2027-01-11",
+    "earliest": "09:00",
+    "latest": "20:00",
+    "max_daily_hours": 3,
+    "session_duration": 60,
+    "mix_subjects": false,
+    "habits": {
+      "urgency": 3,
+      "difficulty": 3,
+      "regularity": 1,
+      "balance": 3,
+      "flexibility": 5
+    },
+    "calendar_mode": "table_only",
+    "exams": [
+      {
+        "subject_id": "2IA-IL-8.5.2",
+        "start": "2027-01-11T09:00:00+01:00"
+      }
+    ],
+    "academic_blocks": [
+      {
+        "weekday": 3,
+        "day": null,
+        "start": "08:00",
+        "end": "12:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 1,
+        "day": null,
+        "start": "10:00",
+        "end": "14:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 4,
+        "day": null,
+        "start": "09:00",
+        "end": "13:00",
+        "source": "academic"
+      }
+    ],
+    "personal_blocks": [
+      {
+        "weekday": 6,
+        "day": null,
+        "start": "14:00",
+        "end": "16:00",
+        "source": "personal"
+      }
+    ],
+    "free_text": "Rien avant 10h s'il te plaît.",
+    "text_blocks": [
+      {
+        "weekday": null,
+        "day": null,
+        "start": "09:00",
+        "end": "10:00",
+        "source": "text"
+      }
+    ],
+    "text_preferred": [],
+    "text_difficult": [],
+    "reference_translation": [
+      "indisponible tous les jours avant 10h"
+    ]
+  },
+  {
+    "id": "audit_05",
+    "archetype": "balanced",
+    "expected_persona": "balanced",
+    "semester": "S8",
+    "subjects": [
+      "2IA-8.4.3",
+      "2IA-8.2.1",
+      "2IA-8.3.3",
+      "2IA-8.4.2"
+    ],
+    "difficult_form": [],
+    "start_date": "2026-12-14",
+    "end_date": "2026-12-21",
+    "earliest": "09:00",
+    "latest": "20:00",
+    "max_daily_hours": 2,
+    "session_duration": 60,
+    "mix_subjects": true,
+    "habits": {
+      "urgency": 3,
+      "difficulty": 3,
+      "regularity": 3,
+      "balance": 5,
+      "flexibility": 3
+    },
+    "calendar_mode": "complete_ics",
+    "exams": [
+      {
+        "subject_id": "2IA-8.4.3",
+        "start": "2026-12-18T09:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.4.2",
+        "start": "2026-12-18T14:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.2.1",
+        "start": "2026-12-18T14:00:00+01:00"
+      }
+    ],
+    "academic_blocks": [
+      {
+        "weekday": 4,
+        "day": null,
+        "start": "10:00",
+        "end": "13:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 3,
+        "day": null,
+        "start": "10:00",
+        "end": "13:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 0,
+        "day": null,
+        "start": "14:00",
+        "end": "17:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 2,
+        "day": null,
+        "start": "08:00",
+        "end": "10:00",
+        "source": "academic"
+      }
+    ],
+    "personal_blocks": [
+      {
+        "weekday": 0,
+        "day": null,
+        "start": "18:00",
+        "end": "19:30",
+        "source": "personal"
+      }
+    ],
+    "free_text": "Je ne suis pas disponible le 20. Je ne travaille pas entre 12h30 et 14h. Je préfère réviser le matin.",
+    "text_blocks": [
+      {
+        "weekday": null,
+        "day": "2026-12-20",
+        "start": null,
+        "end": null,
+        "source": "text"
+      },
+      {
+        "weekday": null,
+        "day": null,
+        "start": "12:30",
+        "end": "14:00",
+        "source": "text"
+      }
+    ],
+    "text_preferred": [
+      "morning"
+    ],
+    "text_difficult": [],
+    "reference_translation": [
+      "indisponible le 20/12 toute la journée",
+      "indisponible tous les jours de 12h30 à 14h",
+      "je préfère réviser le matin"
+    ]
+  },
+  {
+    "id": "audit_06",
+    "archetype": "deadline",
+    "expected_persona": "deadline_driven",
+    "semester": "S8",
+    "subjects": [
+      "2IA-8.2.1",
+      "2IA-8.3.3"
+    ],
+    "difficult_form": [],
+    "start_date": "2026-12-14",
+    "end_date": "2026-12-23",
+    "earliest": "09:00",
+    "latest": "21:00",
+    "max_daily_hours": 2.5,
+    "session_duration": 90,
+    "mix_subjects": false,
+    "habits": {
+      "urgency": 5,
+      "difficulty": 3,
+      "regularity": 2,
+      "balance": 2,
+      "flexibility": 3
+    },
+    "calendar_mode": "academic_ics",
+    "exams": [
+      {
+        "subject_id": "2IA-8.2.1",
+        "start": "2026-12-22T09:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.3.3",
+        "start": "2026-12-21T09:00:00+01:00"
+      }
+    ],
+    "academic_blocks": [
+      {
+        "weekday": 3,
+        "day": null,
+        "start": "13:00",
+        "end": "17:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 2,
+        "day": null,
+        "start": "08:00",
+        "end": "12:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 1,
+        "day": null,
+        "start": "08:00",
+        "end": "10:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 4,
+        "day": null,
+        "start": "13:00",
+        "end": "17:00",
+        "source": "academic"
+      }
+    ],
+    "personal_blocks": [
+      {
+        "weekday": 6,
+        "day": null,
+        "start": "09:00",
+        "end": "10:30",
+        "source": "personal"
+      },
+      {
+        "weekday": 1,
+        "day": null,
+        "start": "17:00",
+        "end": "20:00",
+        "source": "personal"
+      }
+    ],
+    "free_text": "Chaque mardi j'ai théâtre de 18h à 20h.",
+    "text_blocks": [
+      {
+        "weekday": 1,
+        "day": null,
+        "start": "18:00",
+        "end": "20:00",
+        "source": "text"
+      }
+    ],
+    "text_preferred": [],
+    "text_difficult": [],
+    "reference_translation": [
+      "indisponible chaque mardi de 18h à 20h"
+    ]
+  },
+  {
+    "id": "audit_07",
+    "archetype": "improvement",
+    "expected_persona": "improvement_focused",
+    "semester": "S8",
+    "subjects": [
+      "2IA-8.4.2",
+      "2IA-8.4.3"
+    ],
+    "difficult_form": [
+      "2IA-8.4.3",
+      "2IA-8.4.2"
+    ],
+    "start_date": "2026-12-14",
+    "end_date": "2026-12-20",
+    "earliest": "08:00",
+    "latest": "19:00",
+    "max_daily_hours": 2.5,
+    "session_duration": 60,
+    "mix_subjects": true,
+    "habits": {
+      "urgency": 2,
+      "difficulty": 5,
+      "regularity": 3,
+      "balance": 2,
+      "flexibility": 3
+    },
+    "calendar_mode": "personal_ics",
+    "exams": [
+      {
+        "subject_id": "2IA-8.4.3",
+        "start": "2026-12-17T09:00:00+01:00"
+      }
+    ],
+    "academic_blocks": [
+      {
+        "weekday": 0,
+        "day": null,
+        "start": "13:00",
+        "end": "16:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 3,
+        "day": null,
+        "start": "13:00",
+        "end": "17:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 1,
+        "day": null,
+        "start": "14:00",
+        "end": "18:00",
+        "source": "academic"
+      }
+    ],
+    "personal_blocks": [
+      {
+        "weekday": 1,
+        "day": null,
+        "start": "17:00",
+        "end": "19:00",
+        "source": "personal"
+      },
+      {
+        "weekday": 1,
+        "day": null,
+        "start": "17:00",
+        "end": "20:00",
+        "source": "personal"
+      }
+    ],
+    "free_text": "Je ne travaille pas entre 12h30 et 14h.",
+    "text_blocks": [
+      {
+        "weekday": null,
+        "day": null,
+        "start": "12:30",
+        "end": "14:00",
+        "source": "text"
+      }
+    ],
+    "text_preferred": [],
+    "text_difficult": [],
+    "reference_translation": [
+      "indisponible tous les jours de 12h30 à 14h"
+    ]
+  },
+  {
+    "id": "audit_08",
+    "archetype": "structured",
+    "expected_persona": "structured",
+    "semester": "S10",
+    "subjects": [
+      "2IAIASD_10_2CON-2",
+      "2IAIASD_10_2DEEP-1",
+      "2IACOGNIT_10_2-2"
+    ],
+    "difficult_form": [
+      "2IAIASD_10_2CON-2"
+    ],
+    "start_date": "2026-12-14",
+    "end_date": "2026-12-21",
+    "earliest": "08:00",
+    "latest": "19:00",
+    "max_daily_hours": 2.5,
+    "session_duration": 90,
+    "mix_subjects": false,
+    "habits": {
+      "urgency": 3,
+      "difficulty": 3,
+      "regularity": 5,
+      "balance": 3,
+      "flexibility": 1
+    },
+    "calendar_mode": "table_only",
+    "exams": [
+      {
+        "subject_id": "2IAIASD_10_2CON-2",
+        "start": "2026-12-21T14:00:00+01:00"
+      },
+      {
+        "subject_id": "2IACOGNIT_10_2-2",
+        "start": "2026-12-21T09:00:00+01:00"
+      },
+      {
+        "subject_id": "2IAIASD_10_2DEEP-1",
+        "start": "2026-12-21T09:00:00+01:00"
+      }
+    ],
+    "academic_blocks": [
+      {
+        "weekday": 3,
+        "day": null,
+        "start": "10:00",
+        "end": "13:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 1,
+        "day": null,
+        "start": "10:00",
+        "end": "12:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 2,
+        "day": null,
+        "start": "08:00",
+        "end": "11:00",
+        "source": "academic"
+      }
+    ],
+    "personal_blocks": [
+      {
+        "weekday": 0,
+        "day": null,
+        "start": "19:00",
+        "end": "20:30",
+        "source": "personal"
+      }
+    ],
+    "free_text": "Rien avant 10h s'il te plaît.",
+    "text_blocks": [
+      {
+        "weekday": null,
+        "day": null,
+        "start": "08:00",
+        "end": "10:00",
+        "source": "text"
+      }
+    ],
+    "text_preferred": [],
+    "text_difficult": [],
+    "reference_translation": [
+      "indisponible tous les jours avant 10h"
+    ]
+  },
+  {
+    "id": "audit_09",
+    "archetype": "flexible",
+    "expected_persona": "flexible",
+    "semester": "S8",
+    "subjects": [
+      "2IA-8.3.3",
+      "2IA-8.3.2"
+    ],
+    "difficult_form": [],
+    "start_date": "2026-12-14",
+    "end_date": "2026-12-27",
+    "earliest": "09:00",
+    "latest": "21:00",
+    "max_daily_hours": 3,
+    "session_duration": 30,
+    "mix_subjects": false,
+    "habits": {
+      "urgency": 3,
+      "difficulty": 3,
+      "regularity": 1,
+      "balance": 3,
+      "flexibility": 5
+    },
+    "calendar_mode": "complete_ics",
+    "exams": [
+      {
+        "subject_id": "2IA-8.3.2",
+        "start": "2026-12-21T09:00:00+01:00"
+      }
+    ],
+    "academic_blocks": [
+      {
+        "weekday": 4,
+        "day": null,
+        "start": "14:00",
+        "end": "16:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 1,
+        "day": null,
+        "start": "10:00",
+        "end": "12:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 3,
+        "day": null,
+        "start": "10:00",
+        "end": "14:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 2,
+        "day": null,
+        "start": "13:00",
+        "end": "16:00",
+        "source": "academic"
+      }
+    ],
+    "personal_blocks": [
+      {
+        "weekday": 0,
+        "day": null,
+        "start": "19:00",
+        "end": "21:00",
+        "source": "personal"
+      }
+    ],
+    "free_text": "",
+    "text_blocks": [],
+    "text_preferred": [],
+    "text_difficult": [],
+    "reference_translation": []
+  },
+  {
+    "id": "audit_10",
+    "archetype": "balanced",
+    "expected_persona": "balanced",
+    "semester": "S8",
+    "subjects": [
+      "2IA-8.2.3",
+      "2IA-8.3.2",
+      "2IA-IL-8.5.2"
+    ],
+    "difficult_form": [],
+    "start_date": "2027-01-04",
+    "end_date": "2027-01-16",
+    "earliest": "08:00",
+    "latest": "19:00",
+    "max_daily_hours": 2.5,
+    "session_duration": 60,
+    "mix_subjects": true,
+    "habits": {
+      "urgency": 3,
+      "difficulty": 3,
+      "regularity": 3,
+      "balance": 5,
+      "flexibility": 3
+    },
+    "calendar_mode": "academic_ics",
+    "exams": [
+      {
+        "subject_id": "2IA-IL-8.5.2",
+        "start": "2027-01-14T09:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.2.3",
+        "start": "2027-01-11T14:00:00+01:00"
+      }
+    ],
+    "academic_blocks": [
+      {
+        "weekday": 0,
+        "day": null,
+        "start": "09:00",
+        "end": "13:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 2,
+        "day": null,
+        "start": "08:00",
+        "end": "11:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 4,
+        "day": null,
+        "start": "14:00",
+        "end": "17:00",
+        "source": "academic"
+      }
+    ],
+    "personal_blocks": [
+      {
+        "weekday": 1,
+        "day": null,
+        "start": "17:00",
+        "end": "18:30",
+        "source": "personal"
+      }
+    ],
+    "free_text": "",
+    "text_blocks": [],
+    "text_preferred": [],
+    "text_difficult": [],
+    "reference_translation": []
+  },
+  {
+    "id": "audit_11",
+    "archetype": "deadline",
+    "expected_persona": "deadline_driven",
+    "semester": "S8",
+    "subjects": [
+      "2IA-8.3.3",
+      "2IA-8.4.1",
+      "2IA-8.3.1",
+      "2IA-8.3.2"
+    ],
+    "difficult_form": [],
+    "start_date": "2026-12-14",
+    "end_date": "2026-12-21",
+    "earliest": "09:00",
+    "latest": "19:00",
+    "max_daily_hours": 2.5,
+    "session_duration": 90,
+    "mix_subjects": false,
+    "habits": {
+      "urgency": 5,
+      "difficulty": 3,
+      "regularity": 2,
+      "balance": 2,
+      "flexibility": 3
+    },
+    "calendar_mode": "personal_ics",
+    "exams": [
+      {
+        "subject_id": "2IA-8.3.1",
+        "start": "2026-12-18T09:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.4.1",
+        "start": "2026-12-18T09:00:00+01:00"
+      }
+    ],
+    "academic_blocks": [
+      {
+        "weekday": 2,
+        "day": null,
+        "start": "10:00",
+        "end": "13:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 4,
+        "day": null,
+        "start": "14:00",
+        "end": "17:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 0,
+        "day": null,
+        "start": "14:00",
+        "end": "17:00",
+        "source": "academic"
+      }
+    ],
+    "personal_blocks": [
+      {
+        "weekday": 0,
+        "day": null,
+        "start": "18:00",
+        "end": "19:30",
+        "source": "personal"
+      }
+    ],
+    "free_text": "",
+    "text_blocks": [],
+    "text_preferred": [],
+    "text_difficult": [],
+    "reference_translation": []
+  },
+  {
+    "id": "audit_12",
+    "archetype": "improvement",
+    "expected_persona": "improvement_focused",
+    "semester": "S8",
+    "subjects": [
+      "2IA-8.4.1",
+      "2IA-8.3.3",
+      "2IA-IL-8.5.1",
+      "2IA-IL-8.5.2"
+    ],
+    "difficult_form": [
+      "2IA-8.3.3"
+    ],
+    "start_date": "2026-12-14",
+    "end_date": "2026-12-26",
+    "earliest": "08:00",
+    "latest": "20:00",
+    "max_daily_hours": 4,
+    "session_duration": 60,
+    "mix_subjects": false,
+    "habits": {
+      "urgency": 2,
+      "difficulty": 5,
+      "regularity": 3,
+      "balance": 2,
+      "flexibility": 3
+    },
+    "calendar_mode": "table_only",
+    "exams": [
+      {
+        "subject_id": "2IA-IL-8.5.2",
+        "start": "2026-12-23T14:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.4.1",
+        "start": "2026-12-21T14:00:00+01:00"
+      }
+    ],
+    "academic_blocks": [
+      {
+        "weekday": 2,
+        "day": null,
+        "start": "10:00",
+        "end": "14:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 3,
+        "day": null,
+        "start": "09:00",
+        "end": "11:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 1,
+        "day": null,
+        "start": "13:00",
+        "end": "17:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 4,
+        "day": null,
+        "start": "13:00",
+        "end": "17:00",
+        "source": "academic"
+      }
+    ],
+    "personal_blocks": [
+      {
+        "weekday": 4,
+        "day": null,
+        "start": "19:00",
+        "end": "21:00",
+        "source": "personal"
+      }
+    ],
+    "free_text": "Je ne travaille pas entre 12h30 et 14h. Rien avant 10h s'il te plaît. Je préfère réviser le matin.",
+    "text_blocks": [
+      {
+        "weekday": null,
+        "day": null,
+        "start": "12:30",
+        "end": "14:00",
+        "source": "text"
+      },
+      {
+        "weekday": null,
+        "day": null,
+        "start": "08:00",
+        "end": "10:00",
+        "source": "text"
+      }
+    ],
+    "text_preferred": [
+      "morning"
+    ],
+    "text_difficult": [],
+    "reference_translation": [
+      "indisponible tous les jours de 12h30 à 14h",
+      "indisponible tous les jours avant 10h",
+      "je préfère réviser le matin"
+    ]
+  },
+  {
+    "id": "audit_13",
+    "archetype": "structured",
+    "expected_persona": "structured",
+    "semester": "S9",
+    "subjects": [
+      "2IA-IL-9.4.1",
+      "2IA-IL-9.4.2",
+      "2IA-IASD-9.4.2",
+      "2IA-IASD-9.6.2"
+    ],
+    "difficult_form": [],
+    "start_date": "2027-01-04",
+    "end_date": "2027-01-17",
+    "earliest": "08:00",
+    "latest": "21:00",
+    "max_daily_hours": 2.5,
+    "session_duration": 120,
+    "mix_subjects": false,
+    "habits": {
+      "urgency": 3,
+      "difficulty": 3,
+      "regularity": 5,
+      "balance": 3,
+      "flexibility": 1
+    },
+    "calendar_mode": "complete_ics",
+    "exams": [
+      {
+        "subject_id": "2IA-IASD-9.4.2",
+        "start": "2027-01-12T14:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IL-9.4.1",
+        "start": "2027-01-12T09:00:00+01:00"
+      }
+    ],
+    "academic_blocks": [
+      {
+        "weekday": 0,
+        "day": null,
+        "start": "09:00",
+        "end": "12:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 4,
+        "day": null,
+        "start": "14:00",
+        "end": "16:00",
+        "source": "academic"
+      }
+    ],
+    "personal_blocks": [
+      {
+        "weekday": 3,
+        "day": null,
+        "start": "19:00",
+        "end": "22:00",
+        "source": "personal"
+      },
+      {
+        "weekday": 1,
+        "day": null,
+        "start": "19:00",
+        "end": "22:00",
+        "source": "personal"
+      }
+    ],
+    "free_text": "Chaque mardi j'ai entraînement de 19h à 21h. Je ne suis pas disponible le 4.",
+    "text_blocks": [
+      {
+        "weekday": 1,
+        "day": null,
+        "start": "19:00",
+        "end": "21:00",
+        "source": "text"
+      },
+      {
+        "weekday": null,
+        "day": "2027-01-04",
+        "start": null,
+        "end": null,
+        "source": "text"
+      }
+    ],
+    "text_preferred": [],
+    "text_difficult": [],
+    "reference_translation": [
+      "indisponible chaque mardi de 19h à 21h",
+      "indisponible le 04/01 toute la journée"
+    ]
+  },
+  {
+    "id": "audit_14",
+    "archetype": "flexible",
+    "expected_persona": "flexible",
+    "semester": "S8",
+    "subjects": [
+      "2IA-8.3.1",
+      "2IA-8.2.3",
+      "2IA-8.4.3"
+    ],
+    "difficult_form": [
+      "2IA-8.4.3"
+    ],
+    "start_date": "2027-01-04",
+    "end_date": "2027-01-10",
+    "earliest": "08:00",
+    "latest": "19:00",
+    "max_daily_hours": 2.5,
+    "session_duration": 60,
+    "mix_subjects": false,
+    "habits": {
+      "urgency": 3,
+      "difficulty": 3,
+      "regularity": 1,
+      "balance": 3,
+      "flexibility": 5
+    },
+    "calendar_mode": "academic_ics",
+    "exams": [
+      {
+        "subject_id": "2IA-8.4.3",
+        "start": "2027-01-08T14:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.2.3",
+        "start": "2027-01-07T14:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.3.1",
+        "start": "2027-01-08T14:00:00+01:00"
+      }
+    ],
+    "academic_blocks": [
+      {
+        "weekday": 2,
+        "day": null,
+        "start": "09:00",
+        "end": "12:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 3,
+        "day": null,
+        "start": "13:00",
+        "end": "15:00",
+        "source": "academic"
+      }
+    ],
+    "personal_blocks": [
+      {
+        "weekday": 1,
+        "day": null,
+        "start": "18:00",
+        "end": "20:00",
+        "source": "personal"
+      },
+      {
+        "weekday": 2,
+        "day": null,
+        "start": "19:00",
+        "end": "20:30",
+        "source": "personal"
+      }
+    ],
+    "free_text": "Je ne suis pas disponible le 9.",
+    "text_blocks": [
+      {
+        "weekday": null,
+        "day": "2027-01-09",
+        "start": null,
+        "end": null,
+        "source": "text"
+      }
+    ],
+    "text_preferred": [],
+    "text_difficult": [],
+    "reference_translation": [
+      "indisponible le 09/01 toute la journée"
+    ]
+  },
+  {
+    "id": "audit_15",
+    "archetype": "balanced",
+    "expected_persona": "balanced",
+    "semester": "S10",
+    "subjects": [
+      "2IACOGNIT_10_2-3",
+      "2IACOGNIT_10_1-3"
+    ],
+    "difficult_form": [],
+    "start_date": "2027-01-04",
+    "end_date": "2027-01-16",
+    "earliest": "09:00",
+    "latest": "21:00",
+    "max_daily_hours": 4,
+    "session_duration": 60,
+    "mix_subjects": true,
+    "habits": {
+      "urgency": 3,
+      "difficulty": 3,
+      "regularity": 3,
+      "balance": 5,
+      "flexibility": 3
+    },
+    "calendar_mode": "personal_ics",
+    "exams": [
+      {
+        "subject_id": "2IACOGNIT_10_1-3",
+        "start": "2027-01-14T09:00:00+01:00"
+      }
+    ],
+    "academic_blocks": [
+      {
+        "weekday": 3,
+        "day": null,
+        "start": "10:00",
+        "end": "13:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 4,
+        "day": null,
+        "start": "13:00",
+        "end": "17:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 0,
+        "day": null,
+        "start": "14:00",
+        "end": "18:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 1,
+        "day": null,
+        "start": "09:00",
+        "end": "12:00",
+        "source": "academic"
+      }
+    ],
+    "personal_blocks": [
+      {
+        "weekday": 2,
+        "day": null,
+        "start": "18:00",
+        "end": "20:00",
+        "source": "personal"
+      }
+    ],
+    "free_text": "Rien avant 10h s'il te plaît. Chaque mardi j'ai foot de 18h à 20h.",
+    "text_blocks": [
+      {
+        "weekday": null,
+        "day": null,
+        "start": "09:00",
+        "end": "10:00",
+        "source": "text"
+      },
+      {
+        "weekday": 1,
+        "day": null,
+        "start": "18:00",
+        "end": "20:00",
+        "source": "text"
+      }
+    ],
+    "text_preferred": [],
+    "text_difficult": [],
+    "reference_translation": [
+      "indisponible tous les jours avant 10h",
+      "indisponible chaque mardi de 18h à 20h"
+    ]
+  },
+  {
+    "id": "audit_16",
+    "archetype": "deadline",
+    "expected_persona": "deadline_driven",
+    "semester": "S10",
+    "subjects": [
+      "2IACOGNIT_10_1-1",
+      "2IAIASD_10_1DEEP-1",
+      "2IAIASD_10_2DEEP-1",
+      "2IACOGNIT_10_1-3"
+    ],
+    "difficult_form": [
+      "2IAIASD_10_2DEEP-1"
+    ],
+    "start_date": "2027-01-04",
+    "end_date": "2027-01-12",
+    "earliest": "09:00",
+    "latest": "19:00",
+    "max_daily_hours": 3,
+    "session_duration": 60,
+    "mix_subjects": true,
+    "habits": {
+      "urgency": 5,
+      "difficulty": 3,
+      "regularity": 2,
+      "balance": 2,
+      "flexibility": 3
+    },
+    "calendar_mode": "table_only",
+    "exams": [
+      {
+        "subject_id": "2IACOGNIT_10_1-3",
+        "start": "2027-01-11T14:00:00+01:00"
+      }
+    ],
+    "academic_blocks": [
+      {
+        "weekday": 2,
+        "day": null,
+        "start": "08:00",
+        "end": "11:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 3,
+        "day": null,
+        "start": "08:00",
+        "end": "12:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 1,
+        "day": null,
+        "start": "14:00",
+        "end": "16:00",
+        "source": "academic"
+      }
+    ],
+    "personal_blocks": [
+      {
+        "weekday": 1,
+        "day": null,
+        "start": "19:00",
+        "end": "20:30",
+        "source": "personal"
+      },
+      {
+        "weekday": 6,
+        "day": null,
+        "start": "14:00",
+        "end": "15:30",
+        "source": "personal"
+      }
+    ],
+    "free_text": "Je ne suis pas disponible le 4.",
+    "text_blocks": [
+      {
+        "weekday": null,
+        "day": "2027-01-04",
+        "start": null,
+        "end": null,
+        "source": "text"
+      }
+    ],
+    "text_preferred": [],
+    "text_difficult": [],
+    "reference_translation": [
+      "indisponible le 04/01 toute la journée"
+    ]
+  },
+  {
+    "id": "audit_17",
+    "archetype": "improvement",
+    "expected_persona": "improvement_focused",
+    "semester": "S10",
+    "subjects": [
+      "2IAIAIL_10_2-1",
+      "2IACOGNIT_10_2-1"
+    ],
+    "difficult_form": [
+      "2IAIAIL_10_2-1"
+    ],
+    "start_date": "2027-01-04",
+    "end_date": "2027-01-11",
+    "earliest": "08:00",
+    "latest": "20:00",
+    "max_daily_hours": 3,
+    "session_duration": 90,
+    "mix_subjects": true,
+    "habits": {
+      "urgency": 2,
+      "difficulty": 5,
+      "regularity": 3,
+      "balance": 2,
+      "flexibility": 3
+    },
+    "calendar_mode": "complete_ics",
+    "exams": [
+      {
+        "subject_id": "2IACOGNIT_10_2-1",
+        "start": "2027-01-08T09:00:00+01:00"
+      }
+    ],
+    "academic_blocks": [
+      {
+        "weekday": 4,
+        "day": null,
+        "start": "09:00",
+        "end": "11:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 3,
+        "day": null,
+        "start": "14:00",
+        "end": "18:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 1,
+        "day": null,
+        "start": "09:00",
+        "end": "11:00",
+        "source": "academic"
+      }
+    ],
+    "personal_blocks": [
+      {
+        "weekday": 6,
+        "day": null,
+        "start": "14:00",
+        "end": "17:00",
+        "source": "personal"
+      },
+      {
+        "weekday": 6,
+        "day": null,
+        "start": "09:00",
+        "end": "12:00",
+        "source": "personal"
+      }
+    ],
+    "free_text": "Je préfère réviser l'après-midi. Chaque lundi j'ai entraînement de 19h à 21h.",
+    "text_blocks": [
+      {
+        "weekday": 0,
+        "day": null,
+        "start": "19:00",
+        "end": "21:00",
+        "source": "text"
+      }
+    ],
+    "text_preferred": [
+      "afternoon"
+    ],
+    "text_difficult": [],
+    "reference_translation": [
+      "je préfère réviser l'après-midi",
+      "indisponible chaque lundi de 19h à 21h"
+    ]
+  },
+  {
+    "id": "audit_18",
+    "archetype": "structured",
+    "expected_persona": "structured",
+    "semester": "S9",
+    "subjects": [
+      "2IA-IL-9.7.2",
+      "2IA-IASD-9.6.1"
+    ],
+    "difficult_form": [
+      "2IA-IL-9.7.2"
+    ],
+    "start_date": "2027-01-04",
+    "end_date": "2027-01-11",
+    "earliest": "09:00",
+    "latest": "20:00",
+    "max_daily_hours": 2.5,
+    "session_duration": 120,
+    "mix_subjects": false,
+    "habits": {
+      "urgency": 3,
+      "difficulty": 3,
+      "regularity": 5,
+      "balance": 3,
+      "flexibility": 1
+    },
+    "calendar_mode": "academic_ics",
+    "exams": [
+      {
+        "subject_id": "2IA-IASD-9.6.1",
+        "start": "2027-01-11T14:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IL-9.7.2",
+        "start": "2027-01-11T09:00:00+01:00"
+      }
+    ],
+    "academic_blocks": [
+      {
+        "weekday": 2,
+        "day": null,
+        "start": "09:00",
+        "end": "12:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 3,
+        "day": null,
+        "start": "14:00",
+        "end": "18:00",
+        "source": "academic"
+      }
+    ],
+    "personal_blocks": [
+      {
+        "weekday": 2,
+        "day": null,
+        "start": "17:00",
+        "end": "19:00",
+        "source": "personal"
+      },
+      {
+        "weekday": 6,
+        "day": null,
+        "start": "10:00",
+        "end": "11:30",
+        "source": "personal"
+      }
+    ],
+    "free_text": "Rien avant 10h s'il te plaît.",
+    "text_blocks": [
+      {
+        "weekday": null,
+        "day": null,
+        "start": "09:00",
+        "end": "10:00",
+        "source": "text"
+      }
+    ],
+    "text_preferred": [],
+    "text_difficult": [],
+    "reference_translation": [
+      "indisponible tous les jours avant 10h"
+    ]
+  },
+  {
+    "id": "audit_19",
+    "archetype": "flexible",
+    "expected_persona": "flexible",
+    "semester": "S9",
+    "subjects": [
+      "2IA-IASD-9.4.1",
+      "2IA-IL-9.4.1",
+      "2IA-IL-9.4.3"
+    ],
+    "difficult_form": [
+      "2IA-IL-9.4.3"
+    ],
+    "start_date": "2027-01-04",
+    "end_date": "2027-01-10",
+    "earliest": "08:00",
+    "latest": "19:00",
+    "max_daily_hours": 4,
+    "session_duration": 30,
+    "mix_subjects": false,
+    "habits": {
+      "urgency": 3,
+      "difficulty": 3,
+      "regularity": 1,
+      "balance": 3,
+      "flexibility": 5
+    },
+    "calendar_mode": "personal_ics",
+    "exams": [
+      {
+        "subject_id": "2IA-IL-9.4.3",
+        "start": "2027-01-08T14:00:00+01:00"
+      }
+    ],
+    "academic_blocks": [
+      {
+        "weekday": 0,
+        "day": null,
+        "start": "09:00",
+        "end": "12:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 4,
+        "day": null,
+        "start": "09:00",
+        "end": "12:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 1,
+        "day": null,
+        "start": "14:00",
+        "end": "17:00",
+        "source": "academic"
+      }
+    ],
+    "personal_blocks": [
+      {
+        "weekday": 4,
+        "day": null,
+        "start": "19:00",
+        "end": "21:00",
+        "source": "personal"
+      },
+      {
+        "weekday": 3,
+        "day": null,
+        "start": "19:00",
+        "end": "22:00",
+        "source": "personal"
+      }
+    ],
+    "free_text": "J'ai du mal en méta-modélisation et transformation de modèles. Chaque mercredi j'ai foot de 18h à 20h.",
+    "text_blocks": [
+      {
+        "weekday": 2,
+        "day": null,
+        "start": "18:00",
+        "end": "20:00",
+        "source": "text"
+      }
+    ],
+    "text_preferred": [],
+    "text_difficult": [
+      "2IA-IL-9.4.1"
+    ],
+    "reference_translation": [
+      "matière difficile : Méta-modélisation et transformation de modèles",
+      "indisponible chaque mercredi de 18h à 20h"
+    ]
+  },
+  {
+    "id": "audit_20",
+    "archetype": "balanced",
+    "expected_persona": "balanced",
+    "semester": "S8",
+    "subjects": [
+      "2IA-8.3.1",
+      "2IA-8.3.3",
+      "2IA-8.2.2",
+      "2IA-8.2.3"
+    ],
+    "difficult_form": [],
+    "start_date": "2026-12-14",
+    "end_date": "2026-12-23",
+    "earliest": "09:00",
+    "latest": "20:00",
+    "max_daily_hours": 2,
+    "session_duration": 60,
+    "mix_subjects": true,
+    "habits": {
+      "urgency": 3,
+      "difficulty": 3,
+      "regularity": 3,
+      "balance": 5,
+      "flexibility": 3
+    },
+    "calendar_mode": "table_only",
+    "exams": [
+      {
+        "subject_id": "2IA-8.3.3",
+        "start": "2026-12-21T14:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.2.3",
+        "start": "2026-12-21T09:00:00+01:00"
+      }
+    ],
+    "academic_blocks": [
+      {
+        "weekday": 0,
+        "day": null,
+        "start": "10:00",
+        "end": "14:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 4,
+        "day": null,
+        "start": "09:00",
+        "end": "13:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 2,
+        "day": null,
+        "start": "13:00",
+        "end": "15:00",
+        "source": "academic"
+      }
+    ],
+    "personal_blocks": [
+      {
+        "weekday": 4,
+        "day": null,
+        "start": "18:00",
+        "end": "20:00",
+        "source": "personal"
+      }
+    ],
+    "free_text": "Rien avant 10h s'il te plaît. Je ne suis pas disponible le 14.",
+    "text_blocks": [
+      {
+        "weekday": null,
+        "day": null,
+        "start": "09:00",
+        "end": "10:00",
+        "source": "text"
+      },
+      {
+        "weekday": null,
+        "day": "2026-12-14",
+        "start": null,
+        "end": null,
+        "source": "text"
+      }
+    ],
+    "text_preferred": [],
+    "text_difficult": [],
+    "reference_translation": [
+      "indisponible tous les jours avant 10h",
+      "indisponible le 14/12 toute la journée"
+    ]
+  },
+  {
+    "id": "audit_21",
+    "archetype": "deadline",
+    "expected_persona": "deadline_driven",
+    "semester": "S9",
+    "subjects": [
+      "2IA-IL-9.5.2",
+      "2IA-IL-9.7.2",
+      "2IA-IASD-9.6.1"
+    ],
+    "difficult_form": [],
+    "start_date": "2027-01-04",
+    "end_date": "2027-01-11",
+    "earliest": "08:00",
+    "latest": "19:00",
+    "max_daily_hours": 3,
+    "session_duration": 60,
+    "mix_subjects": true,
+    "habits": {
+      "urgency": 5,
+      "difficulty": 3,
+      "regularity": 2,
+      "balance": 2,
+      "flexibility": 3
+    },
+    "calendar_mode": "complete_ics",
+    "exams": [
+      {
+        "subject_id": "2IA-IL-9.5.2",
+        "start": "2027-01-11T09:00:00+01:00"
+      }
+    ],
+    "academic_blocks": [
+      {
+        "weekday": 3,
+        "day": null,
+        "start": "14:00",
+        "end": "17:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 4,
+        "day": null,
+        "start": "10:00",
+        "end": "14:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 1,
+        "day": null,
+        "start": "14:00",
+        "end": "16:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 2,
+        "day": null,
+        "start": "14:00",
+        "end": "18:00",
+        "source": "academic"
+      }
+    ],
+    "personal_blocks": [
+      {
+        "weekday": 6,
+        "day": null,
+        "start": "09:00",
+        "end": "12:00",
+        "source": "personal"
+      }
+    ],
+    "free_text": "J'ai du mal en développement web avancé. Je ne travaille pas entre 12h30 et 14h.",
+    "text_blocks": [
+      {
+        "weekday": null,
+        "day": null,
+        "start": "12:30",
+        "end": "14:00",
+        "source": "text"
+      }
+    ],
+    "text_preferred": [],
+    "text_difficult": [
+      "2IA-IL-9.5.2"
+    ],
+    "reference_translation": [
+      "matière difficile : Développement Web avancé",
+      "indisponible tous les jours de 12h30 à 14h"
+    ]
+  },
+  {
+    "id": "audit_22",
+    "archetype": "improvement",
+    "expected_persona": "improvement_focused",
+    "semester": "S8",
+    "subjects": [
+      "2IA-8.4.3",
+      "2IA-8.2.2"
+    ],
+    "difficult_form": [
+      "2IA-8.4.3"
+    ],
+    "start_date": "2026-12-14",
+    "end_date": "2026-12-20",
+    "earliest": "09:00",
+    "latest": "20:00",
+    "max_daily_hours": 3,
+    "session_duration": 90,
+    "mix_subjects": false,
+    "habits": {
+      "urgency": 2,
+      "difficulty": 5,
+      "regularity": 3,
+      "balance": 2,
+      "flexibility": 3
+    },
+    "calendar_mode": "academic_ics",
+    "exams": [
+      {
+        "subject_id": "2IA-8.2.2",
+        "start": "2026-12-17T09:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.4.3",
+        "start": "2026-12-18T09:00:00+01:00"
+      }
+    ],
+    "academic_blocks": [
+      {
+        "weekday": 0,
+        "day": null,
+        "start": "09:00",
+        "end": "12:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 1,
+        "day": null,
+        "start": "09:00",
+        "end": "11:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 2,
+        "day": null,
+        "start": "08:00",
+        "end": "10:00",
+        "source": "academic"
+      }
+    ],
+    "personal_blocks": [
+      {
+        "weekday": 4,
+        "day": null,
+        "start": "19:00",
+        "end": "22:00",
+        "source": "personal"
+      },
+      {
+        "weekday": 2,
+        "day": null,
+        "start": "18:00",
+        "end": "19:30",
+        "source": "personal"
+      }
+    ],
+    "free_text": "J'ai du mal en programmation c. Chaque vendredi j'ai théâtre de 19h à 21h.",
+    "text_blocks": [
+      {
+        "weekday": 4,
+        "day": null,
+        "start": "19:00",
+        "end": "21:00",
+        "source": "text"
+      }
+    ],
+    "text_preferred": [],
+    "text_difficult": [
+      "2IA-8.2.2"
+    ],
+    "reference_translation": [
+      "matière difficile : Programmation C",
+      "indisponible chaque vendredi de 19h à 21h"
+    ]
+  },
+  {
+    "id": "audit_23",
+    "archetype": "structured",
+    "expected_persona": "structured",
+    "semester": "S9",
+    "subjects": [
+      "2IA-IL-9.4.1",
+      "2IA-9.5.1"
+    ],
+    "difficult_form": [],
+    "start_date": "2027-01-04",
+    "end_date": "2027-01-15",
+    "earliest": "09:00",
+    "latest": "19:00",
+    "max_daily_hours": 2.5,
+    "session_duration": 90,
+    "mix_subjects": false,
+    "habits": {
+      "urgency": 3,
+      "difficulty": 3,
+      "regularity": 5,
+      "balance": 3,
+      "flexibility": 1
+    },
+    "calendar_mode": "personal_ics",
+    "exams": [
+      {
+        "subject_id": "2IA-IL-9.4.1",
+        "start": "2027-01-14T14:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-9.5.1",
+        "start": "2027-01-13T09:00:00+01:00"
+      }
+    ],
+    "academic_blocks": [
+      {
+        "weekday": 3,
+        "day": null,
+        "start": "10:00",
+        "end": "13:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 4,
+        "day": null,
+        "start": "10:00",
+        "end": "13:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 0,
+        "day": null,
+        "start": "08:00",
+        "end": "10:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 1,
+        "day": null,
+        "start": "10:00",
+        "end": "13:00",
+        "source": "academic"
+      }
+    ],
+    "personal_blocks": [
+      {
+        "weekday": 2,
+        "day": null,
+        "start": "19:00",
+        "end": "21:00",
+        "source": "personal"
+      },
+      {
+        "weekday": 6,
+        "day": null,
+        "start": "14:00",
+        "end": "15:30",
+        "source": "personal"
+      }
+    ],
+    "free_text": "",
+    "text_blocks": [],
+    "text_preferred": [],
+    "text_difficult": [],
+    "reference_translation": []
+  },
+  {
+    "id": "audit_24",
+    "archetype": "flexible",
+    "expected_persona": "flexible",
+    "semester": "S9",
+    "subjects": [
+      "2IA-IASD-9.4.2",
+      "2IA-IL-9.5.2",
+      "2IA-IASD-9.6.1"
+    ],
+    "difficult_form": [
+      "2IA-IASD-9.6.1"
+    ],
+    "start_date": "2026-12-14",
+    "end_date": "2026-12-27",
+    "earliest": "09:00",
+    "latest": "19:00",
+    "max_daily_hours": 3,
+    "session_duration": 30,
+    "mix_subjects": false,
+    "habits": {
+      "urgency": 3,
+      "difficulty": 3,
+      "regularity": 1,
+      "balance": 3,
+      "flexibility": 5
+    },
+    "calendar_mode": "table_only",
+    "exams": [
+      {
+        "subject_id": "2IA-IASD-9.4.2",
+        "start": "2026-12-23T09:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IASD-9.6.1",
+        "start": "2026-12-23T14:00:00+01:00"
+      }
+    ],
+    "academic_blocks": [
+      {
+        "weekday": 3,
+        "day": null,
+        "start": "09:00",
+        "end": "12:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 0,
+        "day": null,
+        "start": "14:00",
+        "end": "16:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 4,
+        "day": null,
+        "start": "14:00",
+        "end": "17:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 2,
+        "day": null,
+        "start": "08:00",
+        "end": "10:00",
+        "source": "academic"
+      }
+    ],
+    "personal_blocks": [
+      {
+        "weekday": 3,
+        "day": null,
+        "start": "17:00",
+        "end": "20:00",
+        "source": "personal"
+      }
+    ],
+    "free_text": "J'ai du mal en développement web avancé. Rien avant 10h s'il te plaît.",
+    "text_blocks": [
+      {
+        "weekday": null,
+        "day": null,
+        "start": "09:00",
+        "end": "10:00",
+        "source": "text"
+      }
+    ],
+    "text_preferred": [],
+    "text_difficult": [
+      "2IA-IL-9.5.2"
+    ],
+    "reference_translation": [
+      "matière difficile : Développement Web avancé",
+      "indisponible tous les jours avant 10h"
+    ]
+  },
+  {
+    "id": "audit_25",
+    "archetype": "balanced",
+    "expected_persona": "balanced",
+    "semester": "S9",
+    "subjects": [
+      "2IA-IASD-9.6.2",
+      "2IA-IASD-9.3.2",
+      "2IA-IL-9.7.2"
+    ],
+    "difficult_form": [
+      "2IA-IASD-9.3.2"
+    ],
+    "start_date": "2026-12-14",
+    "end_date": "2026-12-26",
+    "earliest": "08:00",
+    "latest": "21:00",
+    "max_daily_hours": 2,
+    "session_duration": 60,
+    "mix_subjects": true,
+    "habits": {
+      "urgency": 3,
+      "difficulty": 3,
+      "regularity": 3,
+      "balance": 5,
+      "flexibility": 3
+    },
+    "calendar_mode": "complete_ics",
+    "exams": [
+      {
+        "subject_id": "2IA-IL-9.7.2",
+        "start": "2026-12-21T14:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IASD-9.3.2",
+        "start": "2026-12-23T14:00:00+01:00"
+      }
+    ],
+    "academic_blocks": [
+      {
+        "weekday": 3,
+        "day": null,
+        "start": "10:00",
+        "end": "13:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 4,
+        "day": null,
+        "start": "14:00",
+        "end": "18:00",
+        "source": "academic"
+      }
+    ],
+    "personal_blocks": [
+      {
+        "weekday": 3,
+        "day": null,
+        "start": "18:00",
+        "end": "19:30",
+        "source": "personal"
+      },
+      {
+        "weekday": 5,
+        "day": null,
+        "start": "09:00",
+        "end": "12:00",
+        "source": "personal"
+      }
+    ],
+    "free_text": "Chaque lundi j'ai entraînement de 18h à 20h.",
+    "text_blocks": [
+      {
+        "weekday": 0,
+        "day": null,
+        "start": "18:00",
+        "end": "20:00",
+        "source": "text"
+      }
+    ],
+    "text_preferred": [],
+    "text_difficult": [],
+    "reference_translation": [
+      "indisponible chaque lundi de 18h à 20h"
+    ]
+  },
+  {
+    "id": "audit_26",
+    "archetype": "deadline",
+    "expected_persona": "deadline_driven",
+    "semester": "S9",
+    "subjects": [
+      "2IA-IL-9.7.1",
+      "2IA-IASD-9.6.1",
+      "2IA-IL-9.7.2",
+      "2IA-IL-9.4.2"
+    ],
+    "difficult_form": [
+      "2IA-IL-9.7.1"
+    ],
+    "start_date": "2026-12-14",
+    "end_date": "2026-12-27",
+    "earliest": "08:00",
+    "latest": "19:00",
+    "max_daily_hours": 2,
+    "session_duration": 90,
+    "mix_subjects": true,
+    "habits": {
+      "urgency": 5,
+      "difficulty": 3,
+      "regularity": 2,
+      "balance": 2,
+      "flexibility": 3
+    },
+    "calendar_mode": "academic_ics",
+    "exams": [
+      {
+        "subject_id": "2IA-IL-9.4.2",
+        "start": "2026-12-24T09:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IL-9.7.1",
+        "start": "2026-12-21T14:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IL-9.7.2",
+        "start": "2026-12-23T14:00:00+01:00"
+      }
+    ],
+    "academic_blocks": [
+      {
+        "weekday": 3,
+        "day": null,
+        "start": "10:00",
+        "end": "14:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 0,
+        "day": null,
+        "start": "13:00",
+        "end": "17:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 1,
+        "day": null,
+        "start": "08:00",
+        "end": "12:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 2,
+        "day": null,
+        "start": "08:00",
+        "end": "10:00",
+        "source": "academic"
+      }
+    ],
+    "personal_blocks": [
+      {
+        "weekday": 1,
+        "day": null,
+        "start": "19:00",
+        "end": "20:30",
+        "source": "personal"
+      },
+      {
+        "weekday": 3,
+        "day": null,
+        "start": "17:00",
+        "end": "20:00",
+        "source": "personal"
+      }
+    ],
+    "free_text": "Je ne suis pas disponible le 14. Rien avant 10h s'il te plaît.",
+    "text_blocks": [
+      {
+        "weekday": null,
+        "day": "2026-12-14",
+        "start": null,
+        "end": null,
+        "source": "text"
+      },
+      {
+        "weekday": null,
+        "day": null,
+        "start": "08:00",
+        "end": "10:00",
+        "source": "text"
+      }
+    ],
+    "text_preferred": [],
+    "text_difficult": [],
+    "reference_translation": [
+      "indisponible le 14/12 toute la journée",
+      "indisponible tous les jours avant 10h"
+    ]
+  },
+  {
+    "id": "audit_27",
+    "archetype": "improvement",
+    "expected_persona": "improvement_focused",
+    "semester": "S8",
+    "subjects": [
+      "2IA-8.2.1",
+      "2IA-8.3.2",
+      "2IA-8.3.3"
+    ],
+    "difficult_form": [
+      "2IA-8.2.1"
+    ],
+    "start_date": "2027-01-04",
+    "end_date": "2027-01-16",
+    "earliest": "08:00",
+    "latest": "19:00",
+    "max_daily_hours": 2.5,
+    "session_duration": 90,
+    "mix_subjects": true,
+    "habits": {
+      "urgency": 2,
+      "difficulty": 5,
+      "regularity": 3,
+      "balance": 2,
+      "flexibility": 3
+    },
+    "calendar_mode": "personal_ics",
+    "exams": [
+      {
+        "subject_id": "2IA-8.3.3",
+        "start": "2027-01-14T09:00:00+01:00"
+      }
+    ],
+    "academic_blocks": [
+      {
+        "weekday": 4,
+        "day": null,
+        "start": "13:00",
+        "end": "17:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 1,
+        "day": null,
+        "start": "10:00",
+        "end": "13:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 0,
+        "day": null,
+        "start": "10:00",
+        "end": "14:00",
+        "source": "academic"
+      }
+    ],
+    "personal_blocks": [
+      {
+        "weekday": 6,
+        "day": null,
+        "start": "10:00",
+        "end": "12:00",
+        "source": "personal"
+      }
+    ],
+    "free_text": "",
+    "text_blocks": [],
+    "text_preferred": [],
+    "text_difficult": [],
+    "reference_translation": []
+  },
+  {
+    "id": "audit_28",
+    "archetype": "structured",
+    "expected_persona": "structured",
+    "semester": "S9",
+    "subjects": [
+      "2IA-IL-9.4.1",
+      "2IA-IASD-9.4.1",
+      "2IA-IL-9.4.2"
+    ],
+    "difficult_form": [
+      "2IA-IL-9.4.1"
+    ],
+    "start_date": "2027-01-04",
+    "end_date": "2027-01-14",
+    "earliest": "09:00",
+    "latest": "20:00",
+    "max_daily_hours": 4,
+    "session_duration": 90,
+    "mix_subjects": false,
+    "habits": {
+      "urgency": 3,
+      "difficulty": 3,
+      "regularity": 5,
+      "balance": 3,
+      "flexibility": 1
+    },
+    "calendar_mode": "table_only",
+    "exams": [
+      {
+        "subject_id": "2IA-IASD-9.4.1",
+        "start": "2027-01-13T14:00:00+01:00"
+      }
+    ],
+    "academic_blocks": [
+      {
+        "weekday": 2,
+        "day": null,
+        "start": "10:00",
+        "end": "12:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 0,
+        "day": null,
+        "start": "14:00",
+        "end": "18:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 4,
+        "day": null,
+        "start": "08:00",
+        "end": "12:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 1,
+        "day": null,
+        "start": "13:00",
+        "end": "16:00",
+        "source": "academic"
+      }
+    ],
+    "personal_blocks": [
+      {
+        "weekday": 4,
+        "day": null,
+        "start": "18:00",
+        "end": "19:30",
+        "source": "personal"
+      }
+    ],
+    "free_text": "Rien avant 10h s'il te plaît. Je ne suis pas disponible le 4. Je ne travaille pas entre 12h30 et 14h.",
+    "text_blocks": [
+      {
+        "weekday": null,
+        "day": null,
+        "start": "09:00",
+        "end": "10:00",
+        "source": "text"
+      },
+      {
+        "weekday": null,
+        "day": "2027-01-04",
+        "start": null,
+        "end": null,
+        "source": "text"
+      },
+      {
+        "weekday": null,
+        "day": null,
+        "start": "12:30",
+        "end": "14:00",
+        "source": "text"
+      }
+    ],
+    "text_preferred": [],
+    "text_difficult": [],
+    "reference_translation": [
+      "indisponible tous les jours avant 10h",
+      "indisponible le 04/01 toute la journée",
+      "indisponible tous les jours de 12h30 à 14h"
+    ]
+  },
+  {
+    "id": "audit_29",
+    "archetype": "flexible",
+    "expected_persona": "flexible",
+    "semester": "S9",
+    "subjects": [
+      "2IA-9.5.1",
+      "2IA-IL-9.4.1",
+      "2IA-IASD-9.4.2"
+    ],
+    "difficult_form": [],
+    "start_date": "2026-12-14",
+    "end_date": "2026-12-21",
+    "earliest": "09:00",
+    "latest": "20:00",
+    "max_daily_hours": 2.5,
+    "session_duration": 60,
+    "mix_subjects": false,
+    "habits": {
+      "urgency": 3,
+      "difficulty": 3,
+      "regularity": 1,
+      "balance": 3,
+      "flexibility": 5
+    },
+    "calendar_mode": "complete_ics",
+    "exams": [
+      {
+        "subject_id": "2IA-IASD-9.4.2",
+        "start": "2026-12-21T14:00:00+01:00"
+      }
+    ],
+    "academic_blocks": [
+      {
+        "weekday": 2,
+        "day": null,
+        "start": "10:00",
+        "end": "14:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 3,
+        "day": null,
+        "start": "10:00",
+        "end": "12:00",
+        "source": "academic"
+      }
+    ],
+    "personal_blocks": [
+      {
+        "weekday": 0,
+        "day": null,
+        "start": "17:00",
+        "end": "18:30",
+        "source": "personal"
+      },
+      {
+        "weekday": 6,
+        "day": null,
+        "start": "14:00",
+        "end": "17:00",
+        "source": "personal"
+      }
+    ],
+    "free_text": "Rien avant 10h s'il te plaît. Je ne travaille pas entre 12h30 et 14h. Chaque lundi j'ai baby-sitting de 18h à 20h.",
+    "text_blocks": [
+      {
+        "weekday": null,
+        "day": null,
+        "start": "09:00",
+        "end": "10:00",
+        "source": "text"
+      },
+      {
+        "weekday": null,
+        "day": null,
+        "start": "12:30",
+        "end": "14:00",
+        "source": "text"
+      },
+      {
+        "weekday": 0,
+        "day": null,
+        "start": "18:00",
+        "end": "20:00",
+        "source": "text"
+      }
+    ],
+    "text_preferred": [],
+    "text_difficult": [],
+    "reference_translation": [
+      "indisponible tous les jours avant 10h",
+      "indisponible tous les jours de 12h30 à 14h",
+      "indisponible chaque lundi de 18h à 20h"
+    ]
+  },
+  {
+    "id": "audit_30",
+    "archetype": "balanced",
+    "expected_persona": "balanced",
+    "semester": "S8",
+    "subjects": [
+      "2IA-8.3.3",
+      "2IA-8.3.2",
+      "2IA-8.4.1"
+    ],
+    "difficult_form": [],
+    "start_date": "2027-01-04",
+    "end_date": "2027-01-11",
+    "earliest": "08:00",
+    "latest": "20:00",
+    "max_daily_hours": 3,
+    "session_duration": 60,
+    "mix_subjects": true,
+    "habits": {
+      "urgency": 3,
+      "difficulty": 3,
+      "regularity": 3,
+      "balance": 5,
+      "flexibility": 3
+    },
+    "calendar_mode": "academic_ics",
+    "exams": [
+      {
+        "subject_id": "2IA-8.3.3",
+        "start": "2027-01-11T09:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.3.2",
+        "start": "2027-01-08T09:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.4.1",
+        "start": "2027-01-08T14:00:00+01:00"
+      }
+    ],
+    "academic_blocks": [
+      {
+        "weekday": 0,
+        "day": null,
+        "start": "14:00",
+        "end": "16:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 4,
+        "day": null,
+        "start": "13:00",
+        "end": "16:00",
+        "source": "academic"
+      },
+      {
+        "weekday": 3,
+        "day": null,
+        "start": "10:00",
+        "end": "14:00",
+        "source": "academic"
+      }
+    ],
+    "personal_blocks": [
+      {
+        "weekday": 4,
+        "day": null,
+        "start": "19:00",
+        "end": "22:00",
+        "source": "personal"
+      },
+      {
+        "weekday": 1,
+        "day": null,
+        "start": "18:00",
+        "end": "21:00",
+        "source": "personal"
+      }
+    ],
+    "free_text": "Je préfère réviser l'après-midi. Chaque lundi j'ai musique de 19h à 21h.",
+    "text_blocks": [
+      {
+        "weekday": 0,
+        "day": null,
+        "start": "19:00",
+        "end": "21:00",
+        "source": "text"
+      }
+    ],
+    "text_preferred": [
+      "afternoon"
+    ],
+    "text_difficult": [],
+    "reference_translation": [
+      "je préfère réviser l'après-midi",
+      "indisponible chaque lundi de 19h à 21h"
+    ]
+  }
+]

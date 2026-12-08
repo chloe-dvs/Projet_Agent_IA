@@ -1,0 +1,178 @@
+{
+  "id": "audit_04",
+  "archetype": "flexible",
+  "calendar_mode": "table_only",
+  "free_text": "Rien avant 10h s'il te plaît.",
+  "subjects": [
+    "2IA-8.2.3",
+    "2IA-IL-8.5.2"
+  ],
+  "extraction": {
+    "understood": [
+      "Indisponible tous les jours de 09:00 à 10:00."
+    ],
+    "questions": [],
+    "translation": [
+      "indisponible avant 10h"
+    ],
+    "rejected": [
+      "matière difficile : Complexité des algorithmes et récursivité — rejetée : matière absente du message",
+      "matière difficile : Développements Web — rejetée : matière absente du message"
+    ],
+    "llm_constraints": 7,
+    "rule_constraints": 0
+  },
+  "understood_profile": {
+    "difficult": [],
+    "preferred": []
+  },
+  "persona": "flexible",
+  "error": "",
+  "trace": [
+    "RAG:2IA-8.2.3:5 passages",
+    "RAG:2IA-IL-8.5.2:5 passages",
+    "retrieve_academic_context",
+    "generate_study_schedule"
+  ],
+  "interrupt": true,
+  "written_before_approval": false,
+  "schedule": {
+    "sessions": [
+      {
+        "subject_id": "2IA-IL-8.5.2",
+        "start": "2027-01-04T10:15:00+01:00",
+        "end": "2027-01-04T11:15:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.2.3",
+        "start": "2027-01-04T11:30:00+01:00",
+        "end": "2027-01-04T12:30:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.2.3",
+        "start": "2027-01-04T12:45:00+01:00",
+        "end": "2027-01-04T13:45:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IL-8.5.2",
+        "start": "2027-01-05T14:15:00+01:00",
+        "end": "2027-01-05T15:15:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.2.3",
+        "start": "2027-01-05T15:30:00+01:00",
+        "end": "2027-01-05T16:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.2.3",
+        "start": "2027-01-05T16:15:00+01:00",
+        "end": "2027-01-05T17:15:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.2.3",
+        "start": "2027-01-05T17:30:00+01:00",
+        "end": "2027-01-05T18:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IL-8.5.2",
+        "start": "2027-01-06T10:15:00+01:00",
+        "end": "2027-01-06T10:45:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IL-8.5.2",
+        "start": "2027-01-06T11:00:00+01:00",
+        "end": "2027-01-06T12:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IL-8.5.2",
+        "start": "2027-01-07T12:15:00+01:00",
+        "end": "2027-01-07T13:15:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IL-8.5.2",
+        "start": "2027-01-08T13:15:00+01:00",
+        "end": "2027-01-08T14:15:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IL-8.5.2",
+        "start": "2027-01-09T10:15:00+01:00",
+        "end": "2027-01-09T11:15:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IL-8.5.2",
+        "start": "2027-01-10T10:15:00+01:00",
+        "end": "2027-01-10T11:15:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.2.3",
+        "start": "2027-01-11T11:15:00+01:00",
+        "end": "2027-01-11T12:15:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.2.3",
+        "start": "2027-01-11T12:30:00+01:00",
+        "end": "2027-01-11T13:30:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.2.3",
+        "start": "2027-01-11T13:45:00+01:00",
+        "end": "2027-01-11T14:15:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.2.3",
+        "start": "2027-01-11T14:30:00+01:00",
+        "end": "2027-01-11T15:00:00+01:00"
+      }
+    ],
+    "unscheduled": [],
+    "valid": true,
+    "violations": [],
+    "score": 0.7364
+  },
+  "timings_s": {
+    "texte_libre": 3.5,
+    "agent_et_rag": 3.2,
+    "decoupage": 17.2,
+    "tree_of_thoughts": 0.0,
+    "graphe_total": 20.5,
+    "total": 24.0
+  },
+  "checks": {
+    "violations": {},
+    "generated": true,
+    "tools_ok": true,
+    "rag_used": true,
+    "persona_ok": true,
+    "hitl_ok": true,
+    "free_text_ok": true,
+    "hard_ok": true,
+    "validator_agrees": true,
+    "coverage": 1.0,
+    "minutes_by_subject": {
+      "2IA-IL-8.5.2": 450,
+      "2IA-8.2.3": 420
+    },
+    "days_before_exam": [
+      6.91,
+      5.74,
+      4.93,
+      4.88,
+      3.82,
+      2.78,
+      1.91,
+      0.91
+    ],
+    "period_share": {
+      "morning": 0.448,
+      "afternoon": 0.345,
+      "evening": 0.0
+    },
+    "multi_subject_day_rate": 0.25,
+    "free_text_detail": {
+      "sessions_on_text_constraints": 0,
+      "preferences_ok": true,
+      "difficult_ok": true
+    },
+    "success": true
+  }
+}

@@ -1,0 +1,2121 @@
+{
+  "summary": {
+    "model": "mistral:latest",
+    "date": "2026-12-08T16:58:52",
+    "cases": 45,
+    "runs": 1,
+    "evaluations": 45,
+    "success_rate": 0.867,
+    "per_category": {
+      "Ambiguïté réelle": 0.667,
+      "Combinaison": 1.0,
+      "Jour ponctuel": 0.8,
+      "Langage familier": 1.0,
+      "Matière difficile": 1.0,
+      "Moment préféré": 1.0,
+      "Moment refusé": 1.0,
+      "Négation piège": 1.0,
+      "Plage quotidienne": 0.857,
+      "Préférence ou contrainte": 1.0,
+      "Rien à extraire": 0.333,
+      "Robustesse": 1.0,
+      "Récurrent hebdomadaire": 0.833
+    },
+    "errors": {
+      "Matière difficile mal comprise": 5,
+      "Question de clarification inutile": 1
+    },
+    "invented_rate": 0.0,
+    "useless_question_rate": 0.022,
+    "unstable_cases": [],
+    "provenance": {
+      "llm_constraints": 128,
+      "rule_constraints": 23,
+      "llm_share": 0.848,
+      "translations_accepted": 51,
+      "translations_rejected": 150
+    },
+    "latency_s": {
+      "mean": 2.07,
+      "max": 12.06
+    }
+  },
+  "runs": [
+    [
+      {
+        "id": "Q01",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 12.06,
+        "understood": [
+          "Indisponible tous les jours de 12:30 à 14:15."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": [
+          {
+            "weekday": "monday",
+            "all_day": false,
+            "start_time": "12:30:00",
+            "end_time": "14:15:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "tuesday",
+            "all_day": false,
+            "start_time": "12:30:00",
+            "end_time": "14:15:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "wednesday",
+            "all_day": false,
+            "start_time": "12:30:00",
+            "end_time": "14:15:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "thursday",
+            "all_day": false,
+            "start_time": "12:30:00",
+            "end_time": "14:15:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "friday",
+            "all_day": false,
+            "start_time": "12:30:00",
+            "end_time": "14:15:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "saturday",
+            "all_day": false,
+            "start_time": "12:30:00",
+            "end_time": "14:15:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "sunday",
+            "all_day": false,
+            "start_time": "12:30:00",
+            "end_time": "14:15:00",
+            "reason": "texte libre"
+          }
+        ],
+        "translation": [
+          "indisponible entre 12h30 et 14h15"
+        ],
+        "rejected": [
+          "matière difficile : Théories de l'incertain — rejetée : matière absente du message",
+          "matière difficile : Analyse multicritère — rejetée : matière absente du message",
+          "matière difficile : Introduction Avancée aux Réseaux de Neurones Artificiels — rejetée : matière absente du message",
+          "matière difficile : L’Apprentissage Profond en Pratique — rejetée : matière absente du message"
+        ],
+        "llm_constraints": 7,
+        "rule_constraints": 0
+      },
+      {
+        "id": "Q02",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 2.01,
+        "understood": [
+          "Indisponible tous les jours de 12:00 à 13:30."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": [
+          {
+            "weekday": "monday",
+            "all_day": false,
+            "start_time": "12:00:00",
+            "end_time": "13:30:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "tuesday",
+            "all_day": false,
+            "start_time": "12:00:00",
+            "end_time": "13:30:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "wednesday",
+            "all_day": false,
+            "start_time": "12:00:00",
+            "end_time": "13:30:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "thursday",
+            "all_day": false,
+            "start_time": "12:00:00",
+            "end_time": "13:30:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "friday",
+            "all_day": false,
+            "start_time": "12:00:00",
+            "end_time": "13:30:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "saturday",
+            "all_day": false,
+            "start_time": "12:00:00",
+            "end_time": "13:30:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "sunday",
+            "all_day": false,
+            "start_time": "12:00:00",
+            "end_time": "13:30:00",
+            "reason": "texte libre"
+          }
+        ],
+        "translation": [
+          "indisponible le midi de 12h à 13h30"
+        ],
+        "rejected": [
+          "matière difficile : Théories de l'incertain — rejetée : matière absente du message",
+          "matière difficile : Analyse multicritère — rejetée : matière absente du message",
+          "matière difficile : Introduction Avancée aux Réseaux de Neurones Artificiels — rejetée : matière absente du message",
+          "matière difficile : L’Apprentissage Profond en Pratique — rejetée : matière absente du message"
+        ],
+        "llm_constraints": 7,
+        "rule_constraints": 0
+      },
+      {
+        "id": "Q03",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 1.99,
+        "understood": [
+          "Indisponible tous les jours de 18:00 à 19:00."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": [
+          {
+            "weekday": "monday",
+            "all_day": false,
+            "start_time": "18:00:00",
+            "end_time": "19:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "tuesday",
+            "all_day": false,
+            "start_time": "18:00:00",
+            "end_time": "19:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "wednesday",
+            "all_day": false,
+            "start_time": "18:00:00",
+            "end_time": "19:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "thursday",
+            "all_day": false,
+            "start_time": "18:00:00",
+            "end_time": "19:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "friday",
+            "all_day": false,
+            "start_time": "18:00:00",
+            "end_time": "19:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "saturday",
+            "all_day": false,
+            "start_time": "18:00:00",
+            "end_time": "19:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "sunday",
+            "all_day": false,
+            "start_time": "18:00:00",
+            "end_time": "19:00:00",
+            "reason": "texte libre"
+          }
+        ],
+        "translation": [
+          "indisponible tous les jours de 18h à 19h"
+        ],
+        "rejected": [
+          "matière difficile : Théories de l'incertain — rejetée : matière absente du message",
+          "matière difficile : Analyse multicritère — rejetée : matière absente du message",
+          "matière difficile : Introduction Avancée aux Réseaux de Neurones Artificiels — rejetée : matière absente du message",
+          "matière difficile : L’Apprentissage Profond en Pratique — rejetée : matière absente du message"
+        ],
+        "llm_constraints": 7,
+        "rule_constraints": 0
+      },
+      {
+        "id": "Q04",
+        "passed": false,
+        "errors": [
+          "difficult"
+        ],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 1.85,
+        "understood": [
+          "Indisponible tous les jours de 20:00 à 22:00.",
+          "Matière difficile : Théories de l'incertain.",
+          "Matière difficile : Analyse multicritère.",
+          "Matière difficile : Introduction Avancée aux Réseaux de Neurones Artificiels.",
+          "Matière difficile : L’Apprentissage Profond en Pratique."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [
+          "2IA-IASD-9.4.1",
+          "2IA-IASD-9.4.2",
+          "2IA-IASD-9.6.1",
+          "2IA-IASD-9.6.2"
+        ],
+        "unavailability": [
+          {
+            "weekday": "monday",
+            "all_day": false,
+            "start_time": "20:00:00",
+            "end_time": "22:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "tuesday",
+            "all_day": false,
+            "start_time": "20:00:00",
+            "end_time": "22:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "wednesday",
+            "all_day": false,
+            "start_time": "20:00:00",
+            "end_time": "22:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "thursday",
+            "all_day": false,
+            "start_time": "20:00:00",
+            "end_time": "22:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "friday",
+            "all_day": false,
+            "start_time": "20:00:00",
+            "end_time": "22:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "saturday",
+            "all_day": false,
+            "start_time": "20:00:00",
+            "end_time": "22:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "sunday",
+            "all_day": false,
+            "start_time": "20:00:00",
+            "end_time": "22:00:00",
+            "reason": "texte libre"
+          }
+        ],
+        "translation": [
+          "indisponible le soir à partir de 20h",
+          "Théories de l'incertain matière difficile",
+          "Analyse multicritère matière difficile",
+          "Introduction Avancée aux Réseaux de Neurones Artificiels matière difficile",
+          "L’Apprentissage Profond en Pratique matière difficile"
+        ],
+        "rejected": [],
+        "llm_constraints": 11,
+        "rule_constraints": 0
+      },
+      {
+        "id": "Q05",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 0.76,
+        "understood": [
+          "Indisponible tous les jours de 08:00 à 10:00."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": [
+          {
+            "weekday": "monday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "10:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "tuesday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "10:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "wednesday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "10:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "thursday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "10:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "friday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "10:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "saturday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "10:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "sunday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "10:00:00",
+            "reason": "texte libre"
+          }
+        ],
+        "translation": [
+          "indisponible avant 10h"
+        ],
+        "rejected": [
+          "je préfère réviser l'après-midi — rejetée : moment de la journée absent du message"
+        ],
+        "llm_constraints": 7,
+        "rule_constraints": 0
+      },
+      {
+        "id": "Q06",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 0.73,
+        "understood": [
+          "Indisponible tous les jours de 19:00 à 22:00.",
+          "Indisponible tous les jours de 08:00 à 09:30."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": [
+          {
+            "weekday": "monday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "09:30:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "monday",
+            "all_day": false,
+            "start_time": "19:00:00",
+            "end_time": "22:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "tuesday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "09:30:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "tuesday",
+            "all_day": false,
+            "start_time": "19:00:00",
+            "end_time": "22:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "wednesday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "09:30:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "wednesday",
+            "all_day": false,
+            "start_time": "19:00:00",
+            "end_time": "22:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "thursday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "09:30:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "thursday",
+            "all_day": false,
+            "start_time": "19:00:00",
+            "end_time": "22:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "friday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "09:30:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "friday",
+            "all_day": false,
+            "start_time": "19:00:00",
+            "end_time": "22:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "saturday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "09:30:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "saturday",
+            "all_day": false,
+            "start_time": "19:00:00",
+            "end_time": "22:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "sunday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "09:30:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "sunday",
+            "all_day": false,
+            "start_time": "19:00:00",
+            "end_time": "22:00:00",
+            "reason": "texte libre"
+          }
+        ],
+        "translation": [],
+        "rejected": [
+          "indisponible apres 9h30 — rejetée : plus large que ce que dit le message pour ces jours",
+          "indisponible avant 19h — rejetée : plus large que ce que dit le message pour ces jours"
+        ],
+        "llm_constraints": 0,
+        "rule_constraints": 14
+      },
+      {
+        "id": "Q07",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 1.98,
+        "understood": [
+          "Indisponible tous les jours de 08:00 à 09:00."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": [
+          {
+            "weekday": "monday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "09:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "tuesday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "09:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "wednesday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "09:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "thursday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "09:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "friday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "09:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "saturday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "09:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "sunday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "09:00:00",
+            "reason": "texte libre"
+          }
+        ],
+        "translation": [
+          "indisponible tous les jours de 7h à 9h"
+        ],
+        "rejected": [
+          "matière difficile : Théories de l'incertain — rejetée : matière absente du message",
+          "matière difficile : Analyse multicritère — rejetée : matière absente du message",
+          "matière difficile : Introduction Avancée aux Réseaux de Neurones Artificiels — rejetée : matière absente du message",
+          "matière difficile : L’Apprentissage Profond en Pratique — rejetée : matière absente du message"
+        ],
+        "llm_constraints": 7,
+        "rule_constraints": 0
+      },
+      {
+        "id": "Q08",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 1.82,
+        "understood": [
+          "Indisponible le samedi 19/12 toute la journée."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": [
+          {
+            "start_date": "2026-12-19",
+            "reason": "texte libre"
+          }
+        ],
+        "translation": [
+          "indisponible samedi"
+        ],
+        "rejected": [
+          "matière difficile : Théories de l'incertain — rejetée : matière absente du message",
+          "matière difficile : Analyse multicritère — rejetée : matière absente du message",
+          "matière difficile : Introduction Avancée aux Réseaux de Neurones Artificiels — rejetée : matière absente du message",
+          "matière difficile : L’Apprentissage Profond en Pratique — rejetée : matière absente du message"
+        ],
+        "llm_constraints": 1,
+        "rule_constraints": 0
+      },
+      {
+        "id": "Q09",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 0.82,
+        "understood": [
+          "Indisponible le jeudi 17/12 de 13:00 à 18:00.",
+          "Noté (non pris en compte automatiquement) : rendez-vous chez le dentiste."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": [
+          {
+            "start_date": "2026-12-17",
+            "all_day": false,
+            "start_time": "13:00:00",
+            "end_time": "18:00:00",
+            "reason": "texte libre"
+          }
+        ],
+        "translation": [
+          "indisponible jeudi après-midi"
+        ],
+        "rejected": [],
+        "llm_constraints": 1,
+        "rule_constraints": 0
+      },
+      {
+        "id": "Q10",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 0.99,
+        "understood": [
+          "Indisponible chaque samedi, dimanche toute la journée.",
+          "Indisponible le vendredi 18/12 toute la journée.",
+          "Indisponible le vendredi 18/12 toute la journée.",
+          "Indisponible le samedi 19/12 toute la journée.",
+          "Indisponible le dimanche 20/12 toute la journée."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": [
+          {
+            "weekday": "saturday",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "sunday",
+            "reason": "texte libre"
+          },
+          {
+            "start_date": "2026-12-18",
+            "reason": "texte libre"
+          },
+          {
+            "start_date": "2026-12-18",
+            "reason": "texte libre"
+          },
+          {
+            "start_date": "2026-12-19",
+            "reason": "texte libre"
+          },
+          {
+            "start_date": "2026-12-20",
+            "reason": "texte libre"
+          }
+        ],
+        "translation": [
+          "indisponible le week-end le 18/12",
+          "indisponible du 18/12 au 20/12"
+        ],
+        "rejected": [],
+        "llm_constraints": 6,
+        "rule_constraints": 0
+      },
+      {
+        "id": "Q11",
+        "passed": false,
+        "errors": [
+          "difficult"
+        ],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 0.88,
+        "understood": [
+          "Indisponible le mercredi 16/12 de 09:00 à 11:00.",
+          "Matière difficile : Analyse multicritère."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [
+          "2IA-IASD-9.4.2"
+        ],
+        "unavailability": [
+          {
+            "start_date": "2026-12-16",
+            "all_day": false,
+            "start_time": "09:00:00",
+            "end_time": "11:00:00",
+            "reason": "texte libre"
+          }
+        ],
+        "translation": [
+          "indisponible mercredi de 9h à 11h",
+          "Analyse multicritère : matière difficile"
+        ],
+        "rejected": [],
+        "llm_constraints": 2,
+        "rule_constraints": 0
+      },
+      {
+        "id": "Q12",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 2.06,
+        "understood": [
+          "Indisponible chaque lundi de 11:00 à 15:00."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": [
+          {
+            "weekday": "monday",
+            "all_day": false,
+            "start_time": "11:00:00",
+            "end_time": "15:00:00",
+            "reason": "texte libre"
+          }
+        ],
+        "translation": [
+          "indisponible le lundi de 11h à 15h"
+        ],
+        "rejected": [
+          "matière difficile : Théories de l'incertain — rejetée : matière absente du message",
+          "matière difficile : Analyse multicritère — rejetée : matière absente du message",
+          "matière difficile : Introduction Avancée aux Réseaux de Neurones Artificiels — rejetée : matière absente du message",
+          "matière difficile : L’Apprentissage Profond en Pratique — rejetée : matière absente du message"
+        ],
+        "llm_constraints": 1,
+        "rule_constraints": 0
+      },
+      {
+        "id": "Q13",
+        "passed": false,
+        "errors": [
+          "difficult"
+        ],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 1.7,
+        "understood": [
+          "Indisponible chaque mardi de 18:00 à 20:00.",
+          "Matière difficile : Théories de l'incertain."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [
+          "2IA-IASD-9.4.1"
+        ],
+        "unavailability": [
+          {
+            "weekday": "tuesday",
+            "all_day": false,
+            "start_time": "18:00:00",
+            "end_time": "20:00:00",
+            "reason": "texte libre"
+          }
+        ],
+        "translation": [
+          "indisponible le mardi de 18h à 20h",
+          "Théories de l'incertain : matière difficile"
+        ],
+        "rejected": [
+          "Analyse multicritère — rejetée : phrase non applicable",
+          "Introduction Avancée aux Réseaux de Neurones Artificiels — rejetée : phrase non applicable",
+          "L’Apprentissage Profond en Pratique — rejetée : phrase non applicable"
+        ],
+        "llm_constraints": 2,
+        "rule_constraints": 0
+      },
+      {
+        "id": "Q14",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 1.89,
+        "understood": [
+          "Indisponible le mercredi 16/12 de 13:00 à 18:00."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": [
+          {
+            "start_date": "2026-12-16",
+            "all_day": false,
+            "start_time": "13:00:00",
+            "end_time": "18:00:00",
+            "reason": "texte libre"
+          }
+        ],
+        "translation": [
+          "indisponible mercredi après-midi"
+        ],
+        "rejected": [
+          "matière difficile : Théories de l'incertain — rejetée : matière absente du message",
+          "matière difficile : Analyse multicritère — rejetée : matière absente du message",
+          "matière difficile : Introduction Avancée aux Réseaux de Neurones Artificiels — rejetée : matière absente du message",
+          "matière difficile : L’Apprentissage Profond en Pratique — rejetée : matière absente du message"
+        ],
+        "llm_constraints": 1,
+        "rule_constraints": 0
+      },
+      {
+        "id": "Q15",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 1.83,
+        "understood": [
+          "Indisponible chaque samedi, dimanche toute la journée."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": [
+          {
+            "weekday": "saturday",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "sunday",
+            "reason": "texte libre"
+          }
+        ],
+        "translation": [
+          "indisponible le week-end"
+        ],
+        "rejected": [
+          "matière difficile : Théories de l'incertain — rejetée : matière absente du message",
+          "matière difficile : Analyse multicritère — rejetée : matière absente du message",
+          "matière difficile : Introduction Avancée aux Réseaux de Neurones Artificiels — rejetée : matière absente du message",
+          "matière difficile : L’Apprentissage Profond en Pratique — rejetée : matière absente du message"
+        ],
+        "llm_constraints": 2,
+        "rule_constraints": 0
+      },
+      {
+        "id": "Q16",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 2.04,
+        "understood": [
+          "Indisponible chaque samedi de 08:00 à 13:00."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": [
+          {
+            "weekday": "saturday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "13:00:00",
+            "reason": "texte libre"
+          }
+        ],
+        "translation": [
+          "indisponible le samedi matin de 8h à 13h"
+        ],
+        "rejected": [
+          "matière difficile : Théories de l'incertain — rejetée : matière absente du message",
+          "matière difficile : Analyse multicritère — rejetée : matière absente du message",
+          "matière difficile : Introduction Avancée aux Réseaux de Neurones Artificiels — rejetée : matière absente du message",
+          "matière difficile : L’Apprentissage Profond en Pratique — rejetée : matière absente du message"
+        ],
+        "llm_constraints": 1,
+        "rule_constraints": 0
+      },
+      {
+        "id": "Q17",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 1.08,
+        "understood": [
+          "Indisponible chaque lundi, jeudi de 17:30 à 19:00."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": [
+          {
+            "weekday": "monday",
+            "all_day": false,
+            "start_time": "17:30:00",
+            "end_time": "19:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "thursday",
+            "all_day": false,
+            "start_time": "17:30:00",
+            "end_time": "19:00:00",
+            "reason": "texte libre"
+          }
+        ],
+        "translation": [
+          "indisponible le lundi de 17h30 à 19h",
+          "indisponible le jeudi de 17h30 à 19h"
+        ],
+        "rejected": [],
+        "llm_constraints": 2,
+        "rule_constraints": 0
+      },
+      {
+        "id": "Q18",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 2.71,
+        "understood": [
+          "Indisponible chaque lundi, mardi, mercredi, vendredi de 08:00 à 12:00 (cours).",
+          "Indisponible chaque jeudi de 08:00 à 17:00."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": [
+          {
+            "weekday": "thursday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "17:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "monday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "12:00:00",
+            "reason": "cours"
+          },
+          {
+            "weekday": "tuesday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "12:00:00",
+            "reason": "cours"
+          },
+          {
+            "weekday": "wednesday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "12:00:00",
+            "reason": "cours"
+          },
+          {
+            "weekday": "friday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "12:00:00",
+            "reason": "cours"
+          }
+        ],
+        "translation": [
+          "indisponible le jeudi avant 17h00"
+        ],
+        "rejected": [
+          "indisponible tous les jours de 08h00 à 12h00 — rejetée : nombre 8 absent du message",
+          "indisponible le mardi après 12h00 — rejetée : plus large que ce que dit le message pour ces jours",
+          "matière difficile : Théories de l'incertain — rejetée : matière absente du message",
+          "matière difficile : Analyse multicritère — rejetée : matière absente du message",
+          "matière difficile : Introduction Avancée aux Réseaux de Neurones Artificiels — rejetée : matière absente du message",
+          "matière difficile : L’Apprentissage Profond en Pratique — rejetée : matière absente du message"
+        ],
+        "llm_constraints": 1,
+        "rule_constraints": 4
+      },
+      {
+        "id": "Q19",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 0.57,
+        "understood": [
+          "Tu préfères réviser l'après-midi (le planning le favorisera, sans l'imposer)."
+        ],
+        "questions": [],
+        "preferred": [
+          "afternoon"
+        ],
+        "difficult": [],
+        "unavailability": [],
+        "translation": [],
+        "rejected": [
+          "après-midi : travail — rejetée : phrase non applicable"
+        ],
+        "llm_constraints": 0,
+        "rule_constraints": 1
+      },
+      {
+        "id": "Q20",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 1.81,
+        "understood": [
+          "Tu préfères réviser le matin (le planning le favorisera, sans l'imposer)."
+        ],
+        "questions": [],
+        "preferred": [
+          "morning"
+        ],
+        "difficult": [],
+        "unavailability": [],
+        "translation": [],
+        "rejected": [
+          "indisponible le matin — rejetée : le message exprime une préférence, pas une indisponibilité",
+          "matière difficile : Théories de l'incertain — rejetée : matière absente du message",
+          "matière difficile : Analyse multicritère — rejetée : matière absente du message",
+          "matière difficile : Introduction Avancée aux Réseaux de Neurones Artificiels — rejetée : matière absente du message",
+          "matière difficile : L’Apprentissage Profond en Pratique — rejetée : matière absente du message"
+        ],
+        "llm_constraints": 0,
+        "rule_constraints": 1
+      },
+      {
+        "id": "Q21",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 1.92,
+        "understood": [
+          "Tu préfères réviser le soir (le planning le favorisera, sans l'imposer)."
+        ],
+        "questions": [],
+        "preferred": [
+          "evening"
+        ],
+        "difficult": [],
+        "unavailability": [],
+        "translation": [],
+        "rejected": [
+          "indisponible le soir, après 20h00 — rejetée : nombre 20 absent du message",
+          "matière difficile : Théories de l'incertain — rejetée : matière absente du message",
+          "matière difficile : Analyse multicritère — rejetée : matière absente du message",
+          "matière difficile : Introduction Avancée aux Réseaux de Neurones Artificiels — rejetée : matière absente du message",
+          "matière difficile : L’Apprentissage Profond en Pratique — rejetée : matière absente du message"
+        ],
+        "llm_constraints": 0,
+        "rule_constraints": 1
+      },
+      {
+        "id": "Q22",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 2.1,
+        "understood": [
+          "Tu préfères réviser le matin (le planning le favorisera, sans l'imposer)."
+        ],
+        "questions": [],
+        "preferred": [
+          "morning"
+        ],
+        "difficult": [],
+        "unavailability": [],
+        "translation": [],
+        "rejected": [
+          "indisponible le matin — rejetée : le message exprime une préférence, pas une indisponibilité",
+          "indisponible l'après-midi — rejetée : le message exprime une préférence, pas une indisponibilité",
+          "matière difficile : Théories de l'incertain — rejetée : matière absente du message",
+          "matière difficile : Analyse multicritère — rejetée : matière absente du message",
+          "matière difficile : Introduction Avancée aux Réseaux de Neurones Artificiels — rejetée : matière absente du message",
+          "matière difficile : L’Apprentissage Profond en Pratique — rejetée : matière absente du message"
+        ],
+        "llm_constraints": 0,
+        "rule_constraints": 1
+      },
+      {
+        "id": "Q23",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 1.9,
+        "understood": [
+          "Indisponible tous les jours de 18:00 à 22:00."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": [
+          {
+            "weekday": "monday",
+            "all_day": false,
+            "start_time": "18:00:00",
+            "end_time": "22:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "tuesday",
+            "all_day": false,
+            "start_time": "18:00:00",
+            "end_time": "22:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "wednesday",
+            "all_day": false,
+            "start_time": "18:00:00",
+            "end_time": "22:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "thursday",
+            "all_day": false,
+            "start_time": "18:00:00",
+            "end_time": "22:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "friday",
+            "all_day": false,
+            "start_time": "18:00:00",
+            "end_time": "22:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "saturday",
+            "all_day": false,
+            "start_time": "18:00:00",
+            "end_time": "22:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "sunday",
+            "all_day": false,
+            "start_time": "18:00:00",
+            "end_time": "22:00:00",
+            "reason": "texte libre"
+          }
+        ],
+        "translation": [
+          "indisponible le soir"
+        ],
+        "rejected": [
+          "matière difficile : Théories de l'incertain — rejetée : matière absente du message",
+          "matière difficile : Analyse multicritère — rejetée : matière absente du message",
+          "matière difficile : Introduction Avancée aux Réseaux de Neurones Artificiels — rejetée : matière absente du message",
+          "matière difficile : L’Apprentissage Profond en Pratique — rejetée : matière absente du message"
+        ],
+        "llm_constraints": 7,
+        "rule_constraints": 0
+      },
+      {
+        "id": "Q24",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 1.84,
+        "understood": [
+          "Indisponible tous les jours de 08:00 à 12:00."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": [
+          {
+            "weekday": "monday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "12:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "tuesday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "12:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "wednesday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "12:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "thursday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "12:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "friday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "12:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "saturday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "12:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "sunday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "12:00:00",
+            "reason": "texte libre"
+          }
+        ],
+        "translation": [
+          "indisponible le matin"
+        ],
+        "rejected": [
+          "matière difficile : Théories de l'incertain — rejetée : matière absente du message",
+          "matière difficile : Analyse multicritère — rejetée : matière absente du message",
+          "matière difficile : Introduction Avancée aux Réseaux de Neurones Artificiels — rejetée : matière absente du message",
+          "matière difficile : L’Apprentissage Profond en Pratique — rejetée : matière absente du message"
+        ],
+        "llm_constraints": 7,
+        "rule_constraints": 0
+      },
+      {
+        "id": "Q25",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 1.88,
+        "understood": [
+          "Indisponible chaque dimanche toute la journée."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": [
+          {
+            "weekday": "sunday",
+            "reason": "texte libre"
+          }
+        ],
+        "translation": [
+          "indisponible le dimanche"
+        ],
+        "rejected": [
+          "matière difficile : Théories de l'incertain — rejetée : matière absente du message",
+          "matière difficile : Analyse multicritère — rejetée : matière absente du message",
+          "matière difficile : Introduction Avancée aux Réseaux de Neurones Artificiels — rejetée : matière absente du message",
+          "matière difficile : L’Apprentissage Profond en Pratique — rejetée : matière absente du message"
+        ],
+        "llm_constraints": 1,
+        "rule_constraints": 0
+      },
+      {
+        "id": "Q26",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 1.94,
+        "understood": [
+          "Indisponible tous les jours de 12:00 à 14:00."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": [
+          {
+            "weekday": "monday",
+            "all_day": false,
+            "start_time": "12:00:00",
+            "end_time": "14:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "tuesday",
+            "all_day": false,
+            "start_time": "12:00:00",
+            "end_time": "14:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "wednesday",
+            "all_day": false,
+            "start_time": "12:00:00",
+            "end_time": "14:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "thursday",
+            "all_day": false,
+            "start_time": "12:00:00",
+            "end_time": "14:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "friday",
+            "all_day": false,
+            "start_time": "12:00:00",
+            "end_time": "14:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "saturday",
+            "all_day": false,
+            "start_time": "12:00:00",
+            "end_time": "14:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "sunday",
+            "all_day": false,
+            "start_time": "12:00:00",
+            "end_time": "14:00:00",
+            "reason": "texte libre"
+          }
+        ],
+        "translation": [
+          "indisponible entre 12h et 14h"
+        ],
+        "rejected": [
+          "matière difficile : Théories de l'incertain — rejetée : matière absente du message",
+          "matière difficile : Analyse multicritère — rejetée : matière absente du message",
+          "matière difficile : Introduction Avancée aux Réseaux de Neurones Artificiels — rejetée : matière absente du message",
+          "matière difficile : L’Apprentissage Profond en Pratique — rejetée : matière absente du message"
+        ],
+        "llm_constraints": 7,
+        "rule_constraints": 0
+      },
+      {
+        "id": "Q27",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 3.23,
+        "understood": [
+          "Matière difficile : Analyse multicritère."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [
+          "2IA-IASD-9.4.2"
+        ],
+        "unavailability": [],
+        "translation": [
+          "matière difficile : Analyse multicritère"
+        ],
+        "rejected": [
+          "indisponible le 14/12 après 09h00 — rejetée : nombre 9 absent du message",
+          "indisponible le 15/12 après 14h00 — rejetée : nombre 14 absent du message",
+          "indisponible le 16/12 après 14h00 — rejetée : nombre 16 absent du message",
+          "indisponible le 17/12 après 14h00 — rejetée : nombre 17 absent du message",
+          "indisponible le 18/12 après 14h00 — rejetée : nombre 18 absent du message",
+          "indisponible le 19/12 après 14h00 — rejetée : nombre 19 absent du message",
+          "indisponible le 20/12 après 14h00 — rejetée : nombre 20 absent du message"
+        ],
+        "llm_constraints": 1,
+        "rule_constraints": 0
+      },
+      {
+        "id": "Q28",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 4.36,
+        "understood": [
+          "Matière difficile : Introduction Avancée aux Réseaux de Neurones Artificiels.",
+          "Matière difficile : Théories de l'incertain."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [
+          "2IA-IASD-9.6.1",
+          "2IA-IASD-9.4.1"
+        ],
+        "unavailability": [],
+        "translation": [
+          "matière difficile : Réseaux de Neurones Artificiels",
+          "matière difficile : Théorie de l'incertain"
+        ],
+        "rejected": [
+          "indisponible le 14/12 de 00h00 à 23h59 — rejetée : nombre 14 absent du message",
+          "indisponible le 15/12 de 00h00 à 23h59 — rejetée : nombre 15 absent du message",
+          "indisponible le 16/12 de 00h00 à 23h59 — rejetée : nombre 16 absent du message",
+          "indisponible le 17/12 de 00h00 à 23h59 — rejetée : nombre 17 absent du message",
+          "indisponible le 18/12 de 00h00 à 23h59 — rejetée : nombre 18 absent du message",
+          "indisponible le 19/12 de 00h00 à 23h59 — rejetée : nombre 19 absent du message",
+          "indisponible le 20/12 de 00h00 à 23h59 — rejetée : nombre 20 absent du message"
+        ],
+        "llm_constraints": 2,
+        "rule_constraints": 0
+      },
+      {
+        "id": "Q29",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 3.57,
+        "understood": [
+          "Matière difficile : Analyse multicritère.",
+          "Noté (non pris en compte automatiquement) : Je suis à l'aise en apprentissage profond."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [
+          "2IA-IASD-9.4.2"
+        ],
+        "unavailability": [],
+        "translation": [
+          "matière difficile : Analyse multicritère"
+        ],
+        "rejected": [
+          "indisponible le 14/12 après 00h00 — rejetée : nombre 14 absent du message",
+          "indisponible le 15/12 après 00h00 — rejetée : nombre 15 absent du message",
+          "indisponible le 16/12 après 00h00 — rejetée : nombre 16 absent du message",
+          "indisponible le 17/12 après 00h00 — rejetée : nombre 17 absent du message",
+          "indisponible le 18/12 après 00h00 — rejetée : nombre 18 absent du message",
+          "indisponible le 19/12 après 00h00 — rejetée : nombre 19 absent du message",
+          "indisponible le 20/12 après 00h00 — rejetée : nombre 20 absent du message"
+        ],
+        "llm_constraints": 1,
+        "rule_constraints": 0
+      },
+      {
+        "id": "Q30",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 3.08,
+        "understood": [
+          "Noté (non pris en compte automatiquement) : Je galère en optimisation convexe."
+        ],
+        "questions": [
+          "Je ne retrouve pas cette matière parmi celles que tu as choisies : laquelle est-ce ?"
+        ],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": [],
+        "translation": [],
+        "rejected": [
+          "Théories de l'incertain: indisponible le matin du 14/12 au 20/12 — rejetée : nombre 20 absent du message",
+          "Analyse multicritère: indisponible le soir du 14/12 au 20/12 — rejetée : nombre 20 absent du message",
+          "Introduction Avancée aux Réseaux de Neurones Artificiels: indisponible le matin du 14/12 au 20/12 — rejetée : nombre 20 absent du message",
+          "L’Apprentissage Profond en Pratique: indisponible le soir du 14/12 au 20/12 — rejetée : nombre 20 absent du message"
+        ],
+        "llm_constraints": 0,
+        "rule_constraints": 0
+      },
+      {
+        "id": "Q31",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 1.1,
+        "understood": [
+          "Indisponible le samedi 19/12 toute la journée.",
+          "Indisponible le mardi 15/12 de 18:00 à 20:00.",
+          "Matière difficile : Analyse multicritère."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [
+          "2IA-IASD-9.4.2"
+        ],
+        "unavailability": [
+          {
+            "start_date": "2026-12-19",
+            "reason": "texte libre"
+          },
+          {
+            "start_date": "2026-12-15",
+            "all_day": false,
+            "start_time": "18:00:00",
+            "end_time": "20:00:00",
+            "reason": "texte libre"
+          }
+        ],
+        "translation": [
+          "indisponible samedi",
+          "indisponible mardi de 18h à 20h",
+          "matière difficile : Analyse multicritère"
+        ],
+        "rejected": [],
+        "llm_constraints": 3,
+        "rule_constraints": 0
+      },
+      {
+        "id": "Q32",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 1.12,
+        "understood": [
+          "Indisponible tous les jours de 12:30 à 14:15.",
+          "Tu préfères réviser l'après-midi (le planning le favorisera, sans l'imposer)."
+        ],
+        "questions": [],
+        "preferred": [
+          "afternoon"
+        ],
+        "difficult": [],
+        "unavailability": [
+          {
+            "weekday": "monday",
+            "all_day": false,
+            "start_time": "12:30:00",
+            "end_time": "14:15:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "tuesday",
+            "all_day": false,
+            "start_time": "12:30:00",
+            "end_time": "14:15:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "wednesday",
+            "all_day": false,
+            "start_time": "12:30:00",
+            "end_time": "14:15:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "thursday",
+            "all_day": false,
+            "start_time": "12:30:00",
+            "end_time": "14:15:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "friday",
+            "all_day": false,
+            "start_time": "12:30:00",
+            "end_time": "14:15:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "saturday",
+            "all_day": false,
+            "start_time": "12:30:00",
+            "end_time": "14:15:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "sunday",
+            "all_day": false,
+            "start_time": "12:30:00",
+            "end_time": "14:15:00",
+            "reason": "texte libre"
+          }
+        ],
+        "translation": [
+          "indisponible entre 12h30 et 14h15 l'après-midi",
+          "je préfère réviser l'après-midi"
+        ],
+        "rejected": [],
+        "llm_constraints": 8,
+        "rule_constraints": 0
+      },
+      {
+        "id": "Q33",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 0.71,
+        "understood": [
+          "Indisponible tous les jours de 08:00 à 10:00.",
+          "Indisponible le vendredi 18/12 toute la journée."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": [
+          {
+            "start_date": "2026-12-18",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "monday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "10:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "tuesday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "10:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "wednesday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "10:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "thursday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "10:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "friday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "10:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "saturday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "10:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "sunday",
+            "all_day": false,
+            "start_time": "08:00:00",
+            "end_time": "10:00:00",
+            "reason": "texte libre"
+          }
+        ],
+        "translation": [
+          "indisponible vendredi",
+          "indisponible avant 10h tous les jours"
+        ],
+        "rejected": [],
+        "llm_constraints": 8,
+        "rule_constraints": 0
+      },
+      {
+        "id": "Q34",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 2.55,
+        "understood": [],
+        "questions": [],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": [],
+        "translation": [],
+        "rejected": [
+          "indisponible tous les jours de 12h30 à 14h — rejetée : nombre 12 absent du message",
+          "indisponible tous les jours après 14h — rejetée : nombre 14 absent du message",
+          "matière difficile : Théories de l'incertain — rejetée : matière absente du message",
+          "matière difficile : Analyse multicritère — rejetée : matière absente du message",
+          "matière difficile : Introduction Avancée aux Réseaux de Neurones Artificiels — rejetée : matière absente du message",
+          "matière difficile : L’Apprentissage Profond en Pratique — rejetée : matière absente du message",
+          "je préfère réviser le matin — rejetée : moment de la journée absent du message"
+        ],
+        "llm_constraints": 0,
+        "rule_constraints": 0
+      },
+      {
+        "id": "Q35",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 0.61,
+        "understood": [
+          "Noté (non pris en compte automatiquement) : absent cette semaine."
+        ],
+        "questions": [
+          "Je n'ai pas pu placer « je ne suis pas dispo un jour cette semaine » dans le temps : quel jour et à quelle heure ?"
+        ],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": [],
+        "translation": [],
+        "rejected": [
+          "indisponible le lundi — rejetée : jour « lundi » absent du message"
+        ],
+        "llm_constraints": 0,
+        "rule_constraints": 0
+      },
+      {
+        "id": "Q36",
+        "passed": false,
+        "errors": [
+          "useless_question"
+        ],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 2.1,
+        "understood": [
+          "Indisponible chaque samedi toute la journée."
+        ],
+        "questions": [
+          "Plusieurs samedis dans ta période (19/12, 26/12) : tous, ou un seul (lequel) ?"
+        ],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": [
+          {
+            "weekday": "saturday",
+            "reason": "texte libre"
+          }
+        ],
+        "translation": [
+          "indisponible le samedi"
+        ],
+        "rejected": [
+          "matière difficile : Théories de l'incertain — rejetée : matière absente du message",
+          "matière difficile : Analyse multicritère — rejetée : matière absente du message",
+          "matière difficile : Introduction Avancée aux Réseaux de Neurones Artificiels — rejetée : matière absente du message",
+          "matière difficile : L’Apprentissage Profond en Pratique — rejetée : matière absente du message"
+        ],
+        "llm_constraints": 1,
+        "rule_constraints": 0
+      },
+      {
+        "id": "Q37",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 2.05,
+        "understood": [
+          "Indisponible tous les jours de 14:00 à 16:00."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": [
+          {
+            "weekday": "monday",
+            "all_day": false,
+            "start_time": "14:00:00",
+            "end_time": "16:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "tuesday",
+            "all_day": false,
+            "start_time": "14:00:00",
+            "end_time": "16:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "wednesday",
+            "all_day": false,
+            "start_time": "14:00:00",
+            "end_time": "16:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "thursday",
+            "all_day": false,
+            "start_time": "14:00:00",
+            "end_time": "16:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "friday",
+            "all_day": false,
+            "start_time": "14:00:00",
+            "end_time": "16:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "saturday",
+            "all_day": false,
+            "start_time": "14:00:00",
+            "end_time": "16:00:00",
+            "reason": "texte libre"
+          },
+          {
+            "weekday": "sunday",
+            "all_day": false,
+            "start_time": "14:00:00",
+            "end_time": "16:00:00",
+            "reason": "texte libre"
+          }
+        ],
+        "translation": [
+          "indisponible de 14h00 à 16h00"
+        ],
+        "rejected": [
+          "matière difficile : Théories de l'incertain — rejetée : matière absente du message",
+          "matière difficile : Analyse multicritère — rejetée : matière absente du message",
+          "matière difficile : Introduction Avancée aux Réseaux de Neurones Artificiels — rejetée : matière absente du message",
+          "matière difficile : L’Apprentissage Profond en Pratique — rejetée : matière absente du message"
+        ],
+        "llm_constraints": 7,
+        "rule_constraints": 0
+      },
+      {
+        "id": "Q38",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 0.0,
+        "understood": [],
+        "questions": [],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": [],
+        "translation": [],
+        "rejected": [],
+        "llm_constraints": 0,
+        "rule_constraints": 0
+      },
+      {
+        "id": "Q39",
+        "passed": false,
+        "errors": [
+          "difficult"
+        ],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 2.27,
+        "understood": [
+          "Matière difficile : Théories de l'incertain.",
+          "Matière difficile : Analyse multicritère.",
+          "Matière difficile : Introduction Avancée aux Réseaux de Neurones Artificiels.",
+          "Matière difficile : L’Apprentissage Profond en Pratique."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [
+          "2IA-IASD-9.4.1",
+          "2IA-IASD-9.4.2",
+          "2IA-IASD-9.6.1",
+          "2IA-IASD-9.6.2"
+        ],
+        "unavailability": [],
+        "translation": [
+          "Théories de l'incertain : matière difficile",
+          "Analyse multicritère : matière difficile",
+          "Introduction Avancée aux Réseaux de Neurones Artificiels : matière difficile",
+          "L’Apprentissage Profond en Pratique : matière difficile"
+        ],
+        "rejected": [
+          "Indisponible le 14/12/2026 — rejetée : nombre 2026 absent du message",
+          "Indisponible le 20/12/2026 — rejetée : nombre 2026 absent du message"
+        ],
+        "llm_constraints": 4,
+        "rule_constraints": 0
+      },
+      {
+        "id": "Q40",
+        "passed": false,
+        "errors": [
+          "difficult"
+        ],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 2.48,
+        "understood": [
+          "Matière difficile : Théories de l'incertain.",
+          "Matière difficile : Analyse multicritère.",
+          "Matière difficile : Introduction Avancée aux Réseaux de Neurones Artificiels.",
+          "Matière difficile : L’Apprentissage Profond en Pratique."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [
+          "2IA-IASD-9.4.1",
+          "2IA-IASD-9.4.2",
+          "2IA-IASD-9.6.1",
+          "2IA-IASD-9.6.2"
+        ],
+        "unavailability": [],
+        "translation": [
+          "Théories de l'incertain : matière difficile",
+          "Analyse multicritère : matière difficile",
+          "Introduction Avancée aux Réseaux de Neurones Artificiels : matière difficile",
+          "L’Apprentissage Profond en Pratique : matière difficile"
+        ],
+        "rejected": [
+          "indisponible le 14/12/2026 — rejetée : nombre 2026 absent du message",
+          "indisponible le 20/12/2026 — rejetée : nombre 2026 absent du message",
+          "je préfère réviser le matin — rejetée : moment de la journée absent du message"
+        ],
+        "llm_constraints": 4,
+        "rule_constraints": 0
+      },
+      {
+        "id": "Q41",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 0.35,
+        "understood": [],
+        "questions": [],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": [],
+        "translation": [],
+        "rejected": [
+          "samedi: tous les jours — rejetée : le message parle de jours précis, pas de tous les jours"
+        ],
+        "llm_constraints": 0,
+        "rule_constraints": 0
+      },
+      {
+        "id": "Q42",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 0.83,
+        "understood": [],
+        "questions": [],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": [],
+        "translation": [],
+        "rejected": [
+          "Samedi, je suis disponible toute la journée — rejetée : phrase non applicable",
+          "Samedi, autre : travail toute la journée — rejetée : l'étudiant se dit disponible ce jour-là"
+        ],
+        "llm_constraints": 0,
+        "rule_constraints": 0
+      },
+      {
+        "id": "Q43",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 1.95,
+        "understood": [
+          "Indisponible chaque mercredi de 13:00 à 18:00."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": [
+          {
+            "weekday": "wednesday",
+            "all_day": false,
+            "start_time": "13:00:00",
+            "end_time": "18:00:00",
+            "reason": "texte libre"
+          }
+        ],
+        "translation": [],
+        "rejected": [
+          "indisponible le mercredi après 00h00 — rejetée : plus large que ce que dit le message pour ces jours",
+          "matière difficile : Théories de l'incertain — rejetée : matière absente du message",
+          "matière difficile : Analyse multicritère — rejetée : matière absente du message",
+          "matière difficile : Introduction Avancée aux Réseaux de Neurones Artificiels — rejetée : matière absente du message",
+          "matière difficile : L’Apprentissage Profond en Pratique — rejetée : matière absente du message"
+        ],
+        "llm_constraints": 0,
+        "rule_constraints": 1
+      },
+      {
+        "id": "Q44",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 1.87,
+        "understood": [
+          "Indisponible chaque vendredi de 18:00 à 22:00."
+        ],
+        "questions": [],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": [
+          {
+            "weekday": "friday",
+            "all_day": false,
+            "start_time": "18:00:00",
+            "end_time": "22:00:00",
+            "reason": "texte libre"
+          }
+        ],
+        "translation": [
+          "indisponible le vendredi soir"
+        ],
+        "rejected": [
+          "matière difficile : Théories de l'incertain — rejetée : matière absente du message",
+          "matière difficile : Analyse multicritère — rejetée : matière absente du message",
+          "matière difficile : Introduction Avancée aux Réseaux de Neurones Artificiels — rejetée : matière absente du message",
+          "matière difficile : L’Apprentissage Profond en Pratique — rejetée : matière absente du message"
+        ],
+        "llm_constraints": 1,
+        "rule_constraints": 0
+      },
+      {
+        "id": "Q45",
+        "passed": true,
+        "errors": [],
+        "missed_min": 0,
+        "invented_min": 0,
+        "seconds": 5.65,
+        "understood": [],
+        "questions": [],
+        "preferred": [],
+        "difficult": [],
+        "unavailability": [],
+        "translation": [],
+        "rejected": [
+          "indisponible le 14/12/2026 de 00h00 à 23h59 — rejetée : nombre 2026 absent du message",
+          "indisponible le 15/12/2026 de 00h00 à 23h59 — rejetée : nombre 2026 absent du message",
+          "indisponible le 16/12/2026 de 00h00 à 23h59 — rejetée : nombre 2026 absent du message",
+          "indisponible le 17/12/2026 de 00h00 à 23h59 — rejetée : nombre 2026 absent du message",
+          "indisponible le 18/12/2026 de 00h00 à 23h59 — rejetée : nombre 2026 absent du message",
+          "indisponible le 19/12/2026 de 00h00 à 23h59 — rejetée : nombre 2026 absent du message",
+          "indisponible le 20/12/2026 de 00h00 à 23h59 — rejetée : nombre 2026 absent du message",
+          "matière difficile : Théories de l'incertain — rejetée : matière absente du message",
+          "matière difficile : Analyse multicritère — rejetée : matière absente du message",
+          "matière difficile : Introduction Avancée aux Réseaux de Neurones Artificiels — rejetée : matière absente du message",
+          "matière difficile : L’Apprentissage Profond en Pratique — rejetée : matière absente du message"
+        ],
+        "llm_constraints": 0,
+        "rule_constraints": 0
+      }
+    ]
+  ]
+}
