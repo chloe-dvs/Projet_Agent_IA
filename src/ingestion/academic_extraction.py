@@ -1,7 +1,7 @@
 from pathlib import Path
 import logging
-from schemas import AcademicData
-from ingestion.document_parser import extract, INPUT_DIR
+from src.schemas import AcademicData
+from src.ingestion.document_parser import extract, INPUT_DIR
 
 logger = logging.getLogger(__name__)
 

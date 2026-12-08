@@ -7,7 +7,7 @@ from collections import Counter
 from datetime import date, datetime
 from dataclasses import dataclass, field
 
-from schemas import AcademicData
+from src.schemas import AcademicData
 
 
 @dataclass

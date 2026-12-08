@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import chromadb
 from sentence_transformers import SentenceTransformer
-from schemas import AcademicData
+from src.schemas import AcademicData
 
 BASE_DIR = Path(__file__).resolve().parents[2]
 DATA_PATH = BASE_DIR / "output" / "academic_data.json"
@@ -127,7 +127,7 @@ def main():
     if run_test_search:
         # Import local pour éviter un import circulaire
         # (retriever.py importe déjà des constantes depuis ce fichier).
-        from rag.retriever import AcademicRetriever
+        from src.rag.retriever import AcademicRetriever
 
         retriever = AcademicRetriever(index_dir)
         results = retriever.search(test_query, top_k=top_k)

@@ -5,11 +5,11 @@
 import logging
 from pathlib import Path
 
-from schemas import AcademicData
+from src.schemas import AcademicData
 
-from ingestion.document_parser import INPUT_DIR, OUTPUT_DIR
-from ingestion.academic_extraction import extract_academic_data
-from ingestion.validation import validate_academic_data
+from src.ingestion.document_parser import INPUT_DIR, OUTPUT_DIR
+from src.ingestion.academic_extraction import extract_academic_data
+from src.ingestion.validation import validate_academic_data
 
 
 logger = logging.getLogger(__name__)

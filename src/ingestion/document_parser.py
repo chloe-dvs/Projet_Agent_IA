@@ -32,7 +32,7 @@ from collections import Counter
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-from schemas import Module, Subject
+from src.schemas import Module, Subject
 from pydantic import Field
 
 import pdfplumber

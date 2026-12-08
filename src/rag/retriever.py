@@ -3,7 +3,7 @@
 """Search a previously built academic vector index."""
 from pathlib import Path
 
-from rag.ingestion import COLLECTION, INDEX_DIR, MODEL_NAME
+from src.rag.ingestion import COLLECTION, INDEX_DIR, MODEL_NAME
 
 
 class AcademicRetriever:
