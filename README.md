@@ -9,7 +9,7 @@
 |---|---|---|
 | P1 | Rihab SEMMAR | Base de connaissances, extraction, validation et RAG |
 | P2 | Bastien MORICONI | Préférences, personas et mémoire étudiante |
-| P3 | Chloé DESLAVIGNES | Décomposition pédagogique, créneaux, ToT, contraintes et scoring |
+| P3 | Chloé DESVIGNES | Décomposition pédagogique, créneaux, ToT, contraintes et scoring |
 | P4 | Kenza MOUKTABIL | Agent IA, Tool Calling, orchestration LangGraph, intégration, interface, HITL, export et tests end-to-end |
 
 **Dépôt :** [Projet_Agent_IA](https://github.com/chloe-dvs/Projet_Agent_IA.git)
