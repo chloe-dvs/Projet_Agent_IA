@@ -76,7 +76,7 @@ def test_validate_no_free_day():
 def test_extract_example_from_architecture_doc():
     """Exemple du document d'architecture : tout est lu par les règles, même si le LLM ne renvoie rien."""
     text = "Je ne suis pas disponible samedi, chaque mardi j'ai sport de 18h à 20h et je veux travailler davantage Bayes."
-    result = extract_preferences(text, _prefs(), SUBJECT_NAMES, llm=FakeLLM(T()))
+    result = extract_preferences(text, _prefs(), SUBJECT_NAMES, llm=FakeLLM(T(sentences=[])))
 
     assert not result.needs_clarification
     unav = result.preferences.unavailability
@@ -97,7 +97,7 @@ def test_extract_ambiguous_day_asks_question():
 
 def test_extract_unknown_subject_asks_question():
     """Le LLM n'a plus son mot à dire sur les matières : une matière introuvable déclenche une question."""
-    llm = FakeLLM(T())
+    llm = FakeLLM(T(sentences=[]))
     result = extract_preferences("Je galère en histoire.", _prefs(), SUBJECT_NAMES, llm=llm)
     assert result.needs_clarification
     assert result.preferences.difficult_subjects == []
@@ -147,7 +147,7 @@ def test_update_progress_replaces_same_session(tmp_path):
 def test_prefer_afternoon_is_understood_without_question():
     """Bug signalé : « je préfère travailler l'après-midi » déclenchait une demande de précision.
     On reproduit la pire sortie du LLM : rien de rangé, juste une « ambiguïté »."""
-    llm = FakeLLM(T(questions=["Peux-tu préciser ce que tu entends par l'après-midi ?"]))
+    llm = FakeLLM(T(sentences=[], questions=["Peux-tu préciser ce que tu entends par l'après-midi ?"]))
     result = extract_preferences("je préfère travailler l'après-midi", _prefs(), SUBJECT_NAMES, llm=llm)
     assert not result.needs_clarification
     assert result.preferences.preferred_periods == ["afternoon"]
@@ -174,7 +174,7 @@ def test_translation_is_applied():
 
 def test_daily_range_from_free_text():
     """Le cas signalé : « entre 12h30 et 14h15 » = tous les jours, pas tout l'après-midi."""
-    llm = FakeLLM(T())
+    llm = FakeLLM(T(sentences=[]))
     result = extract_preferences("Je ne veux pas travailler entre 12h30 et 14h15.", _prefs(), SUBJECT_NAMES, llm=llm)
     unav = result.preferences.unavailability
     assert len(unav) == 7 and {(u.start_time, u.end_time) for u in unav} == {(time(12, 30), time(14, 15))}
@@ -182,7 +182,7 @@ def test_daily_range_from_free_text():
 
 
 def test_never_in_the_evening_blocks_every_day():
-    llm = FakeLLM(T())
+    llm = FakeLLM(T(sentences=[]))
     result = extract_preferences("jamais le soir", _prefs(), SUBJECT_NAMES, llm=llm)
     evenings = [u for u in result.preferences.unavailability if u.start_time == time(18)]
     assert len(evenings) == 7 and {u.end_time for u in evenings} == {time(21)}   # fin de la fenêtre (21h)
@@ -213,7 +213,7 @@ def test_other_preferences_do_not_trigger_questions():
 
 
 def test_real_unplaceable_constraint_still_asks():
-    llm = FakeLLM(T(questions=["Quel jour n'es-tu pas disponible ?"]))
+    llm = FakeLLM(T(sentences=[], questions=["Quel jour n'es-tu pas disponible ?"]))
     result = extract_preferences("je ne suis pas dispo un jour", _prefs(), SUBJECT_NAMES, llm=llm)
     assert result.clarification_questions == ["Quel jour n'es-tu pas disponible ?"]
 

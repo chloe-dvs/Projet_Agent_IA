@@ -91,7 +91,9 @@ def validate_preferences(
 class TranslatedPreferences(BaseModel):
     """Sortie structurée demandée au LLM traducteur."""
 
-    sentences: list[str] = Field(default_factory=list, description="Phrases normalisées, une par information")
+    # Obligatoire (pas de valeur par défaut) : sinon Mistral omet la clé et la
+    # traduction est vide sans erreur (constaté à l'audit complet du 08/12).
+    sentences: list[str] = Field(description="Phrases normalisées, une par information ; liste vide si rien à traduire")
     questions: list[str] = Field(default_factory=list, description="Question si l'étudiant dit être absent sans dire quand")
 
 
