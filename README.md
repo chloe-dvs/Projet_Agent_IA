@@ -35,7 +35,7 @@ L'objectif est de transformer les informations académiques et les disponibilit�
 
 L'architecture sépare le traitement offline des données académiques de la planification interactive. Elle repose sur un agent unique, et non sur une architecture multi-agent.
 
-![Architecture de conception](Architecture%20du%20tuteur%20de%20planification%20des%20cours.png)
+Le schéma de conception initial est disponible dans [ce fichier](Architecture%20du%20tuteur%20de%20planification%20des%20cours.png). Le diagramme ci-dessous représente le workflow actuel.
 
 Le diagramme suivant résume le flux effectivement implémenté :
 
@@ -89,10 +89,10 @@ Le dépôt contient les statistiques suivantes, relevées directement dans les f
 | Indicateur | Valeur |
 |---|---:|
 | Fichiers PDF sources (dont une copie présente dans deux dossiers) | 18 |
-| Modules dans academic_data.json | 17 |
+| Modules (base académique) | 17 |
 | Matières distinctes | 44 |
 | Passages présents dans la base vectorielle | 261 |
-| Examens enregistrés dans le JSON livré | 0 |
+| Examens disponibles dans la base académique | 0 |
 | Événements d'emploi du temps enregistrés | 0 |
 
 Les dates d'examen peuvent être complétées dans l'interface. L'absence d'emploi du temps académique signifie que le système ne peut exclure automatiquement les cours qui ne lui ont pas été fournis.
@@ -120,7 +120,7 @@ Le pipeline `src/ingestion/pipeline.py` réalise l'extraction puis contrôle les
 - doublons et valeurs académiques incohérentes ;
 - cohérence des dates, lorsque celles-ci existent.
 
-Les anomalies sont distinguées en erreurs et avertissements. Une erreur bloquante empêche l'écriture de la base validée ; les avertissements sont journalisés. Le résultat est enregistré dans `output/academic_data.json`.
+Les anomalies sont distinguées en erreurs et avertissements. Une erreur bloquante empêche l'écriture de la base validée ; les avertissements sont journalisés. Le pipeline offline produit `output/academic_data.json` pour l’indexation. Dans la version livrée, `src/rag/academic_loader.py` reconstruit les objets `AcademicData` directement depuis les documents et métadonnées de ChromaDB, sans calculer d’embeddings. Le JSON intermédiaire n’est pas inclus dans la dernière archive.
 
 ### 4.4 Retrieval-Augmented Generation (RAG)
 
@@ -136,7 +136,7 @@ La phase d'indexation (`src/rag/ingestion.py`) :
 
 Lors de la recherche (`src/rag/retriever.py`), la requête est encodée avec le même modèle et le préfixe `query:`. Les résultats sont classés par proximité sémantique, avec un score égal à 1 moins la distance cosinus. Le retriever accepte des filtres par matière, module, programme et rubrique.
 
-L'agent récupère jusqu'à cinq passages par matière sélectionnée. Si l'index est indisponible ou ne retourne aucun résultat, il conserve le contexte issu du JSON académique (nom, résumé, prérequis et évaluation). Cette stratégie de repli rend la planification moins dépendante du moteur vectoriel.
+L'agent récupère jusqu'à cinq passages par matière sélectionnée. Si l'index est indisponible ou ne retourne aucun résultat, il conserve le contexte structuré déjà chargé en mémoire (nom, résumé, prérequis et évaluation). Ce repli concerne la recherche après chargement de la base académique ; l’index reste nécessaire au démarrage de cette version.
 
 Les informations exactes, notamment les dates, restent issues de données structurées et non de la similarité sémantique.
 
@@ -144,7 +144,7 @@ Les informations exactes, notamment les dates, restent issues de données struct
 
 ### 5.1 Préférences
 
-L'étudiant renseigne ses matières, ses difficultés, sa période de révision, sa durée de séance préférée (30, 60, 90 ou 120 minutes), ses horaires autorisés, sa charge quotidienne maximale, ses jours indisponibles et sa préférence concernant les week-ends.
+L'étudiant renseigne ses matières, ses difficultés, sa période de révision, sa durée de séance préférée (30, 60, 90 ou 120 minutes), ses horaires autorisés, sa charge quotidienne maximale, ses indisponibilités ponctuelles ou récurrentes et sa préférence de mélange des matières. La priorité et le style sont déduits du questionnaire d’habitudes. Le moteur conserve une contrainte week-end, mais le formulaire actuel ne propose pas de choix explicite pour celle-ci.
 
 Il peut également fournir des contraintes en langage naturel. Le LLM les convertit en informations structurées, ensuite contrôlées par Python. En présence d'une ambiguïté, une clarification est demandée plutôt que d'appliquer silencieusement une contrainte incertaine.
 
@@ -170,7 +170,7 @@ Ces poids sont des choix heuristiques de conception, non des paramètres appris 
 
 Le moteur fusionne les périodes occupées provenant des examens, de l'emploi du temps disponible, du calendrier personnel lorsqu'un chemin ICS est fourni et des indisponibilités déclarées. Il calcule ensuite les intervalles libres compatibles avec les préférences. Les dates sont normalisées dans le fuseau Europe/Paris.
 
-Le support ICS personnel existe dans la logique métier, mais aucun champ de téléversement ICS personnel n'est exposé dans l'interface principale actuelle.
+Le formulaire permet désormais de téléverser un calendrier ICS académique, personnel ou combiné. Les événements occupés sont pris en compte dans le calcul des créneaux et affichés dans le calendrier de résultats.
 
 ### 6.2 Décomposition pédagogique
 
@@ -239,14 +239,14 @@ L'agent (`src/agents/planning_agent.py`) utilise ChatOllama avec des outils Lang
 
 | Outil | Entrée | Sortie |
 |---|---|---|
-| retrieve_academic_context | Profil et base accessibles dans le contexte de l'agent | Contextes académiques par matière (JSON) |
+| retrieve_academic_context | Profil et base accessibles dans le contexte de l'agent | Contextes académiques par matière |
 | generate_study_schedule | Contextes récupérés | Résumé du planning : validité, séances, score et tâches restantes |
 
 Les deux outils sont exposés au LLM. D'autres fonctions Python réalisent les sous-étapes de calcul : calendrier, décomposition, génération de candidats, validation et export. Le LLM ne peut ni enregistrer ni approuver directement le résultat.
 
 ### 7.2 Intégration des composants
 
-L'interface construit un profil étudiant à partir des fonctions de P2. L'agent exploite la base JSON et le retriever de P1, puis transmet les contextes académiques par matière au pipeline de P3. Le moteur de planification conserve la responsabilité des contraintes et du scoring ; l'agent ne remplace pas ces algorithmes par une génération libre de texte.
+L'interface construit un profil étudiant à partir des fonctions de P2. L'agent exploite les données structurées reconstruites depuis ChromaDB et le retriever de P1, puis transmet les contextes académiques par matière au pipeline de P3. Le moteur de planification conserve la responsabilité des contraintes et du scoring ; l'agent ne remplace pas ces algorithmes par une génération libre de texte.
 
 ### 7.3 Orchestration LangGraph et état
 
@@ -279,7 +279,7 @@ Le mécanisme `interrupt()` suspend le graphe avant la sauvegarde. `InMemorySave
 
 ### 7.5 Interface Streamlit
 
-Le fichier `app.py` collecte les préférences, les matières, les difficultés, les examens et les indisponibilités. Il déclenche le workflow et présente les séances sous forme de calendrier hebdomadaire, liste et répartition par matière. Il affiche également le persona, le score, les tâches non planifiées et les détails de validation.
+Le fichier `app.py` s’appuie sur `src/ui/preferences_form.py` pour collecter les préférences, matières, difficultés, examens, indisponibilités et calendriers ICS. Il déclenche le workflow et présente les séances sous forme de calendrier hebdomadaire, liste et répartition par matière. Il affiche également le persona, le score, les tâches non planifiées, les événements occupés et les détails de validation. La progression de la génération remonte via `src/progress.py` et le flux `custom` de `graph.stream()` ; elle indique les étapes du traitement, pas une estimation du temps restant.
 
 ### 7.6 Sauvegarde et export ICS
 
@@ -287,7 +287,7 @@ Après approbation, le profil et le planning sont sauvegardés dans `data/studen
 
 ### 7.7 Observabilité et intégration
 
-Les logs permettent de suivre les appels aux outils, le nombre de passages RAG récupérés, les tentatives de décomposition LLM, les erreurs, les fallbacks, les durées de décomposition et la validation finale. L'interface expose les traces techniques dans une section dédiée. Les tests manuels end-to-end et les mesures disponibles sont présentés en section 11.
+Le retriever est mis en cache avec `lru_cache`. Les logs permettent de suivre les appels aux outils, le nombre de passages RAG récupérés, les tentatives de décomposition LLM, les erreurs, les fallbacks, les durées de décomposition et la validation finale. L'interface expose les traces techniques dans une section dédiée. Les tests manuels end-to-end et les mesures disponibles sont présentés en section 11.
 
 ### 7.8 Mémoire et adaptation (intégration P2/P3)
 
@@ -313,7 +313,6 @@ Projet_Agent_IA/
 ├── data/
 │   └── 2IA/                    # Guides et syllabi sources
 ├── output/
-│   ├── academic_data.json     # Base structurée
 │   └── chroma_db/              # Index vectoriel persistant
 ├── src/
 │   ├── schemas.py              # Modèles de données
@@ -325,7 +324,9 @@ Projet_Agent_IA/
 │   ├── agents/                 # Agent et outils exposés
 │   ├── tools/                  # Préférences, calendrier, export
 │   ├── graphs/                 # État et orchestration LangGraph
-│   └── memory/                 # Mémoire étudiante
+│   ├── memory/                 # Mémoire étudiante
+│   ├── ui/                     # Formulaire et affichage
+│   └── progress.py             # Progression du workflow
 ├── tests/                      # Tests automatisés
 ├── evaluation/                 # Scénarios à compléter
 └── docs/                       # Documentation complémentaire
@@ -373,7 +374,7 @@ Attention : cette reconstruction remplace le JSON existant par les données extr
 
 Après une reconstruction, relancer l’application avec `streamlit run app.py`.
 
-Le JSON et l'index sont déjà présents dans l'archive livrée ; la reconstruction est donc facultative pour une première démonstration. Le modèle E5 doit néanmoins être accessible localement ou téléchargeable.
+L’index est déjà présent dans l’archive livrée ; la reconstruction est donc facultative pour une première démonstration. Le modèle E5 doit néanmoins être accessible localement ou téléchargeable.
 
 ## 11. Tests et évaluation
 
@@ -398,21 +399,23 @@ python -m pytest -q
 
 Le 8 décembre 2026, l'exécution locale sous Windows a donné **43 tests réussis sur 43 en 1,90 seconde**, avec 17 avertissements de dépréciation non bloquants. Ces tests couvrent principalement P2 et P3 ; ils ne constituent pas une couverture complète du workflow P4.
 
-| Scénario fonctionnel manuel | Résultat observé |
-|---|---|
-| Génération avec une matière | Réussie |
-| Génération avec plusieurs matières | Réussie |
-| Recherche RAG | 5 passages par matière dans les essais observés |
-| Appel des deux outils | Traces des deux outils présentes |
-| Attribution du persona | Balanced et Deadline-Driven observés |
-| Respect des indisponibilités | Vérifié sur un scénario avec journée bloquée |
-| Respect de la charge quotidienne | Vérifié sur les plannings examinés |
-| Approbation | Téléchargement ICS proposé |
-| Refus | Fin du workflow observée ; absence d'écriture à confirmer par comparaison des fichiers |
-| Modification | Retour au formulaire et possibilité de régénérer |
-| Export ICS | Fichier généré et contenu inspecté : cinq événements sans chevauchement sur un essai |
+| Scénario fonctionnel manuel | Résultat attendu | Résultat observé |
+|---|---|---|
+| Génération avec une matière | Planning valide non vide | Réussie |
+| Génération avec plusieurs matières | Séances pour plusieurs matières | Réussie |
+| Recherche RAG | Contexte pertinent par matière | 5 passages par matière dans les essais observés |
+| Appel des deux outils | Deux appels présents dans les traces | Traces des deux outils présentes |
+| Attribution du persona | Persona correspondant aux préférences | Balanced et Deadline-Driven observés |
+| Respect des indisponibilités | Aucune séance pendant la période bloquée | Vérifié sur un scénario avec journée bloquée |
+| Respect de la charge quotidienne | Charge inférieure ou égale au maximum | Vérifié sur les plannings examinés |
+| Approbation | Sauvegarde et téléchargement autorisés | Téléchargement ICS proposé |
+| Refus | Fin sans nouvelle sauvegarde | Fin du workflow observée ; absence d'écriture à confirmer par comparaison des fichiers |
+| Modification | Retour au formulaire | Retour au formulaire et possibilité de régénérer |
+| Export ICS | Événements correspondant aux séances | Fichier généré et contenu inspecté : cinq événements sans chevauchement sur un essai |
 
-Les tests automatisés dédiés à l'ingestion, au RAG, au workflow complet et à l'export restent à compléter. Les scénarios manuels ci-dessus ne remplacent pas ces tests de régression.
+Un audit partiel de la version du 8 décembre a également relevé 90 tests réussis ; la suite complète n’a pas été exécutée dans cet environnement en raison de dépendances manquantes. Les tests du formulaire, de l’affichage et du chargement académique ont été ajoutés depuis les premiers essais. Les tests automatisés dédiés à l’ingestion, au RAG, au workflow complet et à l’export restent à compléter. Les scénarios manuels ci-dessus ne remplacent pas ces tests de régression.
+
+Les scénarios ci-dessus documentent des essais historiques ; ils doivent être rejoués sur la version finale pour établir un taux de réussite de bout en bout. Le fichier `evaluation/scenarios.json` reste à compléter si l’équipe souhaite une représentation exploitable automatiquement.
 
 ### Performances observées
 
@@ -452,9 +455,10 @@ Un deuxième scénario peut imposer un temps insuffisant afin de vérifier que l
 | Recherche ToT bornée | Étudier le compromis entre temps de calcul, couverture et qualité |
 | Personas heuristiques | Calibrer les pondérations à partir de retours étudiants |
 | Suivi de progression non intégré à l'interface | Connecter la mémoire et proposer une replanification incrémentale |
-| Import ICS personnel non exposé dans l'UI | Ajouter un téléversement et sa validation |
+| Import ICS enregistré avant approbation du planning | Envisager une zone temporaire avant sauvegarde définitive |
 | Latence des appels LLM séquentiels sur CPU | Instrumenter les étapes, mettre en cache les ressources et réutiliser les tâches lorsque pertinent |
 | Évaluation expérimentale incomplète | Compléter les tests et mener une étude utilisateur |
+| Validation de certains cas limites | Renforcer le contrôle des dates de séances et des bornes des indisponibilités récurrentes |
 
 ### Protection des données
 
