@@ -41,7 +41,7 @@ def duration_label(minutes):
     return f'{h} h {m:02d}' if h and m else (f'{h} h' if h else f'{m} min')
 
 def clear_result():
-    for key in ('result', 'config', 'decision', 'input_snapshot'):
+    for key in ('result', 'config', 'decision', 'input_snapshot', 'understood'):
         st.session_state.pop(key, None)
 
 st.title('📚 Course Planning Tutor')
@@ -94,6 +94,7 @@ if st.button('Générer un planning', type='primary'):
             st.warning('Veuillez préciser vos préférences : ' + ' ; '.join(extracted.clarification_questions))
             st.stop()
         prefs = extracted.preferences
+        st.session_state.understood = extracted.understood
         report = validate_preferences(prefs, academic)
         if not report.is_valid:
             raise ValueError(' ; '.join(report.violations))
@@ -127,6 +128,8 @@ elif result:
         sessions = sorted(schedule.sessions, key=lambda s: local(s.start))
         total = sum((local(s.end)-local(s.start)).total_seconds()/60 for s in sessions)
         st.subheader('4. Votre planning personnalisé')
+        if st.session_state.get('understood'):
+            st.info('Ce que j’ai compris de votre texte libre :\n\n' + '\n'.join(f'- {u}' for u in st.session_state.understood))
         if schedule.approved:
             st.success('Planning approuvé.')
         elif result.get('__interrupt__'):

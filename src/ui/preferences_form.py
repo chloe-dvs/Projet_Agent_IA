@@ -101,14 +101,29 @@ def _is_empty(value) -> bool:
     return value is None or (isinstance(value, float) and math.isnan(value)) or value == ""
 
 
+_TIME_PATTERN = re.compile(r"^\s*(\d{1,2})\s*(?:[:h]\s*(\d{1,2})?)?(?::\d{1,2}(?:\.\d+)?)?\s*$", re.IGNORECASE)
+
+
 def _to_time(value) -> time:
+    """Lit une heure, quel que soit le format renvoyé par le tableau ou saisi.
+
+    Accepte : objet time/datetime, "8h", "8h30", "08:00", "08:00:00",
+    "08:00:00.000" (format renvoyé par le tableau Streamlit), durée depuis minuit.
+    """
     if isinstance(value, time):
         return value
-    if isinstance(value, datetime):
+    if isinstance(value, datetime):          # inclut pandas.Timestamp
         return value.time()
-    if isinstance(value, str):  # "18:30" ou "18h30"
-        hours, _, minutes = value.strip().lower().replace("h", ":").partition(":")
-        return time(int(hours), int(minutes or 0))
+    if isinstance(value, timedelta):         # inclut pandas.Timedelta
+        minutes = int(value.total_seconds() // 60)
+        if 0 <= minutes < 24 * 60:
+            return time(minutes // 60, minutes % 60)
+    if isinstance(value, str):
+        match = _TIME_PATTERN.match(value)
+        if match:
+            hours, minutes = int(match.group(1)), int(match.group(2) or 0)
+            if hours < 24 and minutes < 60:
+                return time(hours, minutes)
     raise ValueError(f"heure illisible : {value!r}")
 
 
@@ -184,6 +199,72 @@ def format_validation_error(exc) -> list[str]:
     return messages
 
 
+TABLE_COLUMNS = ("Jour", "Début", "Fin", "Supprimer")
+
+
+def clean_table_rows(rows: list[dict]) -> list[dict]:
+    """Retire les lignes cochées « Supprimer » et normalise les heures lisibles.
+
+    Les heures illisibles sont laissées telles quelles : rows_to_unavailability
+    signalera l'erreur à l'étudiant.
+    """
+    kept = []
+    for row in rows:
+        if row.get("Supprimer") is True:
+            continue
+        clean = {"Jour": row.get("Jour"), "Début": row.get("Début"), "Fin": row.get("Fin"), "Supprimer": False}
+        for col in ("Début", "Fin"):
+            if not _is_empty(clean[col]):
+                try:
+                    clean[col] = _to_time(clean[col])
+                except ValueError:
+                    pass
+        kept.append(clean)
+    return kept
+
+
+def _render_unavailability_table(approx: str) -> list[dict]:
+    """Tableau Jour / Début / Fin avec suppression explicite des lignes.
+
+    Les lignes sont gardées dans st.session_state ; le tableau est reconstruit
+    (nouvelle clé) après chaque suppression.
+    """
+    import pandas as pd
+    import streamlit as st
+
+    store, version_key = f"rows_{approx}", f"rows_{approx}_version"
+    st.session_state.setdefault(store, [])
+    st.session_state.setdefault(version_key, 0)
+
+    frame = pd.DataFrame(st.session_state[store], columns=list(TABLE_COLUMNS)).astype(
+        {"Jour": "object", "Début": "object", "Fin": "object"})
+    frame["Supprimer"] = frame["Supprimer"].fillna(False).astype(bool)
+    table = st.data_editor(
+        frame, num_rows="dynamic", hide_index=True,
+        key=f"table_{approx}_{st.session_state[version_key]}",
+        column_config={
+            "Jour": st.column_config.SelectboxColumn("Jour", options=DAYS_FR, required=True),
+            "Début": st.column_config.TimeColumn("Début", format="HH:mm", step=900),
+            "Fin": st.column_config.TimeColumn("Fin", format="HH:mm", step=900),
+            "Supprimer": st.column_config.CheckboxColumn("Supprimer", default=False),
+        },
+    )
+    rows = table.to_dict("records")
+
+    a, b = st.columns(2)
+    if a.button("Supprimer les lignes cochées", key=f"del_{approx}"):
+        st.session_state[store] = clean_table_rows(rows)
+        st.session_state[version_key] += 1
+        st.rerun()
+    if b.button("Vider le tableau", key=f"clear_{approx}"):
+        st.session_state[store] = []
+        st.session_state[version_key] += 1
+        st.rerun()
+
+    # Une ligne cochée « Supprimer » n'est jamais prise en compte, même sans clic.
+    return [r for r in rows if r.get("Supprimer") is not True]
+
+
 def save_calendar_file(content: bytes, student_id: str, base_dir=DEFAULT_BASE_DIR) -> str:
     """Enregistre le .ics importé dans le dossier de l'étudiant et renvoie son chemin."""
     folder = _student_dir(student_id, base_dir)
@@ -210,7 +291,6 @@ def _toggle_semester(semester: str, ids: list[str]) -> None:
 
 def render_preferences_form(names: dict[str, str]) -> dict:
     """Affiche le formulaire et renvoie les réponses (sans les valider)."""
-    import pandas as pd
     import streamlit as st
 
     answers: dict = {}
@@ -272,18 +352,10 @@ def render_preferences_form(names: dict[str, str]) -> dict:
         answers["approx_rows"] = []
         if approx:
             st.write(TABLE_PROMPTS[approx])
-            st.caption("Une ligne par plage indisponible. Ex. : Lundi 08:00–16:00, puis Lundi 18:00–19:30.")
-            table = st.data_editor(
-                pd.DataFrame({"Jour": pd.Series(dtype="object"), "Début": pd.Series(dtype="object"),
-                              "Fin": pd.Series(dtype="object")}),
-                num_rows="dynamic", hide_index=True, key=f"table_{approx}",
-                column_config={
-                    "Jour": st.column_config.SelectboxColumn("Jour", options=DAYS_FR, required=True),
-                    "Début": st.column_config.TimeColumn("Début", format="HH:mm", step=900),
-                    "Fin": st.column_config.TimeColumn("Fin", format="HH:mm", step=900),
-                },
-            )
-            answers["approx_rows"] = table.to_dict("records")
+            st.caption("Une ligne par plage indisponible (« + » sous le tableau pour en ajouter). "
+                       "Ex. : Lundi 08:00–16:00, puis Lundi 18:00–19:30. "
+                       "Pour retirer une ligne : coche « Supprimer », puis clique sur le bouton.")
+            answers["approx_rows"] = _render_unavailability_table(approx)
 
     # 4. Examens (saisie manuelle tant que les données académiques n'en ont pas)
     with st.container(border=True):

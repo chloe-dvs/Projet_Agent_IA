@@ -71,6 +71,33 @@ def test_rows_to_unavailability_example():
     ]
 
 
+@pytest.mark.parametrize("value, expected", [
+    ("08:00:00", time(8)),            # format renvoyé par le tableau Streamlit
+    ("18:30:00.000", time(18, 30)),
+    ("08:00", time(8)),
+    ("8h", time(8)),
+    ("8h30", time(8, 30)),
+    ("19H30", time(19, 30)),
+    (" 9 h ", time(9)),
+])
+def test_time_formats_accepted(value, expected):
+    unav, errors = rows_to_unavailability([{"Jour": "Lundi", "Début": value, "Fin": "23:59:00"}], "personal")
+    assert errors == [] and unav[0].start_time == expected
+
+
+@pytest.mark.parametrize("value", ["25:00", "8h75", "midi", "12:30:00:00"])
+def test_time_formats_rejected(value):
+    _, errors = rows_to_unavailability([{"Jour": "Lundi", "Début": value, "Fin": "23:00"}], "personal")
+    assert errors == ["Ligne 1 : heure illisible."]
+
+
+def test_time_from_pandas_types():
+    import pandas as pd
+    rows = [{"Jour": "Mardi", "Début": pd.Timestamp("2026-01-01 18:00"), "Fin": pd.Timedelta(hours=20)}]
+    unav, errors = rows_to_unavailability(rows, "personal")
+    assert errors == [] and (unav[0].start_time, unav[0].end_time) == (time(18), time(20))
+
+
 def test_rows_to_unavailability_errors():
     rows = [
         {"Jour": "Mardi", "Début": time(10), "Fin": None},
@@ -85,7 +112,7 @@ def test_calendar_path_and_kind_go_together(tmp_path):
     base = {"selected_subjects": ["A"], "start_date": date(2026, 12, 7), "end_date": date(2026, 12, 13)}
     path = save_calendar_file(b"BEGIN:VCALENDAR\nEND:VCALENDAR\n", "student_001", base_dir=tmp_path)
     prefs = StudentPreferences(**base, calendar_path=path, calendar_kind="complete")
-    assert prefs.personal_calendar_path == path          # compatibilité avec le code P3 actuel
+    assert prefs.calendar_path == path
     with pytest.raises(ValueError):
         StudentPreferences(**base, calendar_path=path)    # fichier sans étiquette
 
@@ -139,3 +166,16 @@ def test_format_validation_error_is_readable():
         messages = format_validation_error(info.value)
         assert any(expected in m for m in messages), messages
         assert not any("pydantic" in m or "Value error" in m for m in messages)
+
+
+def test_clean_table_rows_removes_checked_and_normalizes_times():
+    from src.ui.preferences_form import clean_table_rows
+    rows = [
+        {"Jour": "Lundi", "Début": "08:00:00.000", "Fin": "16:00:00.000", "Supprimer": False},
+        {"Jour": "Mardi", "Début": time(18), "Fin": time(20), "Supprimer": True},
+        {"Jour": "Jeudi", "Début": "midi", "Fin": None, "Supprimer": None},
+    ]
+    kept = clean_table_rows(rows)
+    assert [r["Jour"] for r in kept] == ["Lundi", "Jeudi"]
+    assert kept[0]["Début"] == time(8) and kept[0]["Fin"] == time(16)
+    assert kept[1]["Début"] == "midi"          # laissé tel quel : l'erreur sera signalée

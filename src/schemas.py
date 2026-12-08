@@ -178,6 +178,14 @@ Weekday = Literal["monday", "tuesday", "wednesday", "thursday", "friday", "satur
 # Ce que contient un emploi du temps (fichier importé ou plages estimées)
 CalendarKind = Literal["academic", "personal", "complete"]
 
+# Moments de la journée (texte libre : « je préfère l'après-midi », « jamais le soir »)
+DayPeriod = Literal["morning", "afternoon", "evening"]
+PERIOD_HOURS: dict[str, tuple[time, time]] = {
+    "morning": (time(8, 0), time(12, 0)),
+    "afternoon": (time(13, 0), time(18, 0)),
+    "evening": (time(18, 0), time(22, 0)),
+}
+
 
 class Unavailability(BaseModel):
     """Indisponibilité ponctuelle, sur plusieurs jours ou récurrente.
@@ -252,6 +260,11 @@ class StudentPreferences(BaseModel):
     # Réponses aux questions d'habitudes (1 = pas du tout, 5 = tout à fait),
     # une par critère de PERSONA_CRITERIA. Sert uniquement au matching de persona.
     habits: dict[str, int] = Field(default_factory=dict)
+    # Moments PRÉFÉRÉS pour réviser (préférence douce, pas une contrainte) :
+    # le planning doit les favoriser sans interdire le reste. Plages horaires
+    # correspondantes : PERIOD_HOURS. Les moments REFUSÉS (« jamais le soir »)
+    # deviennent, eux, des Unavailability récurrentes.
+    preferred_periods: list[DayPeriod] = Field(default_factory=list)
 
     @field_validator("habits")
     @classmethod
@@ -275,11 +288,6 @@ class StudentPreferences(BaseModel):
         if v not in SESSION_DURATIONS:
             raise ValueError(f"La durée d'une séance doit être de {', '.join(map(str, SESSION_DURATIONS))} minutes.")
         return v
-
-    @property
-    def personal_calendar_path(self) -> Optional[str]:
-        """Compatibilité temporaire avec l'ancien nom (code P3) : à supprimer."""
-        return self.calendar_path
 
     @model_validator(mode="after")
     def _cross(self):
