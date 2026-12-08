@@ -4,6 +4,7 @@ from statistics import pstdev
 from zoneinfo import ZoneInfo
 
 from src.schemas import (
+    PERIOD_HOURS,
     AvailableSlot,
     Exam,
     RevisionTask,
@@ -18,6 +19,9 @@ TZ = ZoneInfo("Europe/Paris")
 def _norm(dt: datetime) -> datetime:
     return dt.replace(tzinfo=TZ) if dt.tzinfo is None else dt.astimezone(TZ)
 
+def _in_preferred_period(session: StudySession, periods: list[str]) -> bool:
+    start = _norm(session.start).time()
+    return any(PERIOD_HOURS[p][0] <= start < PERIOD_HOURS[p][1] for p in periods)
 
 def score_schedule(
     sessions: list[StudySession],
@@ -36,6 +40,7 @@ def score_schedule(
             "regularity": 0.0,
             "balance": 0.0,
             "flexibility": 0.0,
+            "preferred_share": 0.0,
         }
 
     # 0. Taux de couverture (minutes planifiées / minutes totales demandées)
@@ -139,6 +144,17 @@ def score_schedule(
         if mixed_days > 0:
             final_score = round(max(0.0, final_score - 0.05 * mixed_days), 4)
 
+    preferred_share = 0.0
+    
+    if preferences.preferred_periods and scheduled_min > 0:
+        preferred_min = sum(
+            dur
+            for s, dur in zip(sessions, session_durations)
+            if _in_preferred_period(s, preferences.preferred_periods)
+        )
+        preferred_share = preferred_min / scheduled_min
+        final_score = round(min(1.0, final_score + 0.05 * preferred_share), 4)
+
     details = {
         "coverage": round(coverage, 4),
         "urgency": round(u_score, 4),
@@ -146,5 +162,6 @@ def score_schedule(
         "regularity": round(r_score, 4),
         "balance": round(b_score, 4),
         "flexibility": round(f_score, 4),
+        "preferred_share": round(preferred_share, 4),
     }
     return final_score, details

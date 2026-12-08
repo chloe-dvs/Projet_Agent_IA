@@ -12,6 +12,7 @@ from src.planning.constraints import (
 )
 from src.planning.scoring import score_schedule
 from src.schemas import (
+    PERIOD_HOURS,
     AvailableSlot,
     Exam,
     RevisionTask,
@@ -46,6 +47,9 @@ class ToTNode:
 def _norm(dt: datetime) -> datetime:
     return dt.replace(tzinfo=TZ) if dt.tzinfo is None else dt.astimezone(TZ)
 
+def _in_preferred_period(session: StudySession, periods: list[str]) -> bool:
+    start = _norm(session.start).time()
+    return any(PERIOD_HOURS[p][0] <= start < PERIOD_HOURS[p][1] for p in periods)
 
 def _subtract_sessions_from_slots(
     slots: list[AvailableSlot],
@@ -161,20 +165,38 @@ class TreeOfThoughtsPlanner:
         for free_start, free_end in free_intervals:
             if (free_end - free_start) < duration:
                 continue
-            cand = StudySession(
-                id=self._next_id("sess"),
-                task_id=task.id,
-                subject_id=task.subject_id,
-                document_id=task.document_id,
-                objective=task.objective,
-                start=free_start,
-                end=free_start + duration,
-            )
-            ok, _ = can_place_session(
-                cand, existing_sessions, busy_intervals, preferences, exams_by_subject
-            )
-            if ok:
-                valid_candidates.append(cand)
+
+            # Départs à tester dans cet intervalle libre :
+            # toujours free_start, plus le début des plages préférées si renseignées
+            candidate_starts: list[datetime] = [free_start]
+            if preferences.preferred_periods:
+                for period in preferences.preferred_periods:
+                    p_start_time, p_end_time = PERIOD_HOURS[period]
+                    p_start = datetime.combine(free_start.date(), p_start_time, tzinfo=TZ)
+                    p_end = datetime.combine(free_start.date(), p_end_time, tzinfo=TZ)
+                    eff_start = max(free_start, p_start)
+                    if (
+                        eff_start < p_end
+                        and eff_start + duration <= free_end
+                        and eff_start not in candidate_starts
+                    ):
+                        candidate_starts.append(eff_start)
+
+            for start_dt in candidate_starts:
+                cand = StudySession(
+                    id=self._next_id("sess"),
+                    task_id=task.id,
+                    subject_id=task.subject_id,
+                    document_id=task.document_id,
+                    objective=task.objective,
+                    start=start_dt,
+                    end=start_dt + duration,
+                )
+                ok, _ = can_place_session(
+                    cand, existing_sessions, busy_intervals, preferences, exams_by_subject
+                )
+                if ok:
+                    valid_candidates.append(cand)
 
         if not valid_candidates:
             return []
@@ -191,6 +213,13 @@ class TreeOfThoughtsPlanner:
         else:
             candidate_pool = valid_candidates
 
+        # Préférence douce preferred_periods : placer en tête les créneaux dans les moments préférés
+        if preferences.preferred_periods:
+            candidate_pool = sorted(
+                candidate_pool,
+                key=lambda c: not _in_preferred_period(c, preferences.preferred_periods),
+            )
+
         chosen: list[StudySession] = []
         seen_starts: set[datetime] = set()
 
@@ -199,11 +228,14 @@ class TreeOfThoughtsPlanner:
                 seen_starts.add(session.start)
                 chosen.append(session)
 
-        # 1. Au plus tôt (urgence)
+        # 1. Au plus tôt (dans l'ordre de candidate_pool, donc période préférée d'abord)
         _add_if_new(candidate_pool[0])
 
-        # 2. Jour le moins chargé (régularité / flexibilité)
-        least_loaded = min(candidate_pool, key=lambda c: (daily_load[c.start.date()], c.start))
+        # 2. Jour le moins chargé (en préservant l'ordre de candidate_pool en cas d'égalité)
+        _, least_loaded = min(
+            enumerate(candidate_pool),
+            key=lambda item: (daily_load[item[1].start.date()], item[0]),
+        )
         _add_if_new(least_loaded)
 
         # 3. Heuristique adaptée à mix_subjects

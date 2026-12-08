@@ -297,3 +297,31 @@ def test_scores_and_subscores_stay_within_bounds():
 
     assert 0.0 <= score <= 1.0
     assert all(0.0 <= value <= 1.0 for value in details.values())
+
+def test_preferred_periods_bonus_favors_afternoon_and_stays_bounded():
+    """À charge égale, un planning l'après-midi score mieux quand preferred_periods=['afternoon']."""
+    prefs = _make_prefs(preferred_periods=["afternoon"])
+    tasks = [_make_task("t1", "BAYES", 60)]
+
+    morning_session = _make_session(
+        "s_morning", "t1", "BAYES",
+        datetime(2026, 12, 2, 9, 0, tzinfo=TZ),
+        datetime(2026, 12, 2, 10, 0, tzinfo=TZ),
+    )
+    afternoon_session = _make_session(
+        "s_afternoon", "t1", "BAYES",
+        datetime(2026, 12, 2, 14, 0, tzinfo=TZ),
+        datetime(2026, 12, 2, 15, 0, tzinfo=TZ),
+    )
+
+    morning_score, morning_details = score_schedule(
+        [morning_session], tasks, PERSONAS["Balanced"], prefs, []
+    )
+    afternoon_score, afternoon_details = score_schedule(
+        [afternoon_session], tasks, PERSONAS["Balanced"], prefs, []
+    )
+
+    assert afternoon_details["preferred_share"] == 1.0
+    assert morning_details["preferred_share"] == 0.0
+    assert afternoon_score > morning_score
+    assert 0.0 <= afternoon_score <= 1.0

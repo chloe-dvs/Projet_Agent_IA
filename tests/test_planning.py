@@ -305,3 +305,82 @@ def test_mix_subjects_true_still_schedules_all_tasks():
     assert schedule.validation.is_valid
     assert len(schedule.sessions) == 4
     assert schedule.unscheduled_tasks == []
+
+def test_preferred_periods_places_sessions_in_afternoon():
+    """Avec preferred_periods=['afternoon'], les séances sont placées l'après-midi."""
+    prefs_afternoon = _make_prefs(
+        selected_subjects=["BAYES"],
+        difficult_subjects=[],
+        start_date=date(2026, 12, 2),
+        end_date=date(2026, 12, 3),
+        earliest_time=time(8, 0),
+        latest_time=time(18, 0),
+        max_daily_hours=2.0,
+        preferred_periods=["afternoon"],
+    )
+    tasks = [
+        RevisionTask(id="b1", subject_id="BAYES", title="Bayes 1", objective="Obj 1", estimated_duration=60, priority=0.8),
+        RevisionTask(id="b2", subject_id="BAYES", title="Bayes 2", objective="Obj 2", estimated_duration=60, priority=0.8),
+    ]
+
+    slots = calculate_available_slots([], prefs_afternoon)
+    schedule, _ = TreeOfThoughtsPlanner(beam_width=3).search(
+        student_id="student_001",
+        tasks=tasks,
+        slots=slots,
+        persona=_make_persona("Balanced"),
+        preferences=prefs_afternoon,
+        exams=[],
+        busy_intervals=[],
+    )
+
+    assert schedule.validation.is_valid
+    assert len(schedule.sessions) == 2
+    assert all(time(13, 0) <= s.start.time() < time(18, 0) for s in schedule.sessions)
+
+    # Sans preferred_periods, le comportement par défaut (au plus tôt le matin) est conservé
+    prefs_default = prefs_afternoon.model_copy(update={"preferred_periods": []})
+    schedule_default, _ = TreeOfThoughtsPlanner(beam_width=3).search(
+        student_id="student_001",
+        tasks=tasks,
+        slots=slots,
+        persona=_make_persona("Balanced"),
+        preferences=prefs_default,
+        exams=[],
+        busy_intervals=[],
+    )
+    assert schedule_default.validation.is_valid
+    assert schedule_default.sessions[0].start.time() == time(8, 0)
+
+
+def test_preferred_periods_is_soft_when_unavailable():
+    """preferred_periods=['evening'] sans créneau le soir : les tâches sont quand même planifiées."""
+    prefs = _make_prefs(
+        selected_subjects=["BAYES"],
+        difficult_subjects=[],
+        start_date=date(2026, 12, 2),
+        end_date=date(2026, 12, 2),
+        earliest_time=time(8, 0),
+        latest_time=time(17, 0),  # aucun créneau >= 18h
+        max_daily_hours=2.0,
+        preferred_periods=["evening"],
+    )
+    tasks = [
+        RevisionTask(id="b1", subject_id="BAYES", title="Bayes 1", objective="Obj 1", estimated_duration=60, priority=0.8),
+        RevisionTask(id="b2", subject_id="BAYES", title="Bayes 2", objective="Obj 2", estimated_duration=60, priority=0.8),
+    ]
+
+    slots = calculate_available_slots([], prefs)
+    schedule, _ = TreeOfThoughtsPlanner(beam_width=3).search(
+        student_id="student_001",
+        tasks=tasks,
+        slots=slots,
+        persona=_make_persona("Balanced"),
+        preferences=prefs,
+        exams=[],
+        busy_intervals=[],
+    )
+
+    assert schedule.validation.is_valid
+    assert len(schedule.sessions) == 2
+    assert schedule.unscheduled_tasks == []
