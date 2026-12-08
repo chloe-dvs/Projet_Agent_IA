@@ -6,6 +6,7 @@
     python -m evaluation.audit_free_text --model qwen2.5:7b
     python -m evaluation.audit_free_text --cases Q01 Q32     # quelques cas seulement
     python -m evaluation.audit_free_text --runs 3            # stabilité (3 passages par cas)
+    python -m evaluation.audit_free_text --holdout           # jeu de validation (25 phrases jamais vues)
 
 Pour chaque cas de evaluation/free_text_cases.json, on compare ce que l'agent a
 compris avec ce qu'il aurait dû comprendre :
@@ -154,6 +155,10 @@ def run_case(case: dict, defaults: dict, subject_names: dict, llm) -> dict:
             "questions": list(result.clarification_questions),
             "understood": list(result.understood),
             "unavailability": [u.model_dump(mode="json", exclude_defaults=True) for u in out_prefs.unavailability],
+            "translation": list(result.translation),
+            "rejected": list(result.rejected),
+            "llm_constraints": result.llm_constraints,
+            "rule_constraints": result.rule_constraints,
         }
     except Exception as exc:   # le banc doit continuer même si un cas plante
         return {"id": case["id"], "passed": False, "errors": ["crash"], "detail": repr(exc),
@@ -169,6 +174,8 @@ def run_case(case: dict, defaults: dict, subject_names: dict, llm) -> dict:
         "understood": outcome["understood"], "questions": outcome["questions"],
         "preferred": outcome["preferred"], "difficult": outcome["difficult"],
         "unavailability": outcome["unavailability"],
+        "translation": outcome["translation"], "rejected": outcome["rejected"],
+        "llm_constraints": outcome["llm_constraints"], "rule_constraints": outcome["rule_constraints"],
     }
 
 
@@ -195,6 +202,10 @@ def write_report(cases: list[dict], runs: list[list[dict]], model: str, out_base
             if len(outcomes) > 1:
                 unstable.append(cid)
     latencies = [r["seconds"] for r in flat if "seconds" in r]
+    llm_c = sum(r.get("llm_constraints", 0) for r in flat)
+    rule_c = sum(r.get("rule_constraints", 0) for r in flat)
+    rejected = sum(len(r.get("rejected", [])) for r in flat)
+    accepted = sum(len(r.get("translation", [])) for r in flat)
 
     summary = {
         "model": model, "date": datetime.now().isoformat(timespec="seconds"),
@@ -205,6 +216,9 @@ def write_report(cases: list[dict], runs: list[list[dict]], model: str, out_base
         "invented_rate": round(errors["invented"] / n, 3) if n else 0.0,
         "useless_question_rate": round(errors["useless_question"] / n, 3) if n else 0.0,
         "unstable_cases": unstable,
+        "provenance": {"llm_constraints": llm_c, "rule_constraints": rule_c,
+                       "llm_share": round(llm_c / (llm_c + rule_c), 3) if llm_c + rule_c else None,
+                       "translations_accepted": accepted, "translations_rejected": rejected},
         "latency_s": {"mean": round(statistics.mean(latencies), 2) if latencies else None,
                       "max": max(latencies) if latencies else None},
     }
@@ -218,6 +232,12 @@ def write_report(cases: list[dict], runs: list[list[dict]], model: str, out_base
         f"- Contraintes inventées ou trop larges : {summary['invented_rate']:.0%} des cas",
         f"- Questions de clarification inutiles : {summary['useless_question_rate']:.0%} des cas",
         f"- Latence moyenne : {summary['latency_s']['mean']} s (max {summary['latency_s']['max']} s)", "",
+        "## Provenance des contraintes", "",
+        f"- Apportées par la traduction du LLM : {llm_c}",
+        f"- Ajoutées par le filet des règles : {rule_c}",
+        f"- Part du LLM : {summary['provenance']['llm_share']:.0%}" if summary['provenance']['llm_share'] is not None
+        else "- Part du LLM : (aucune contrainte)",
+        f"- Phrases traduites acceptées / rejetées : {accepted} / {rejected}", "",
         "## Par catégorie", "", "| Catégorie | Réussite |", "|---|---:|",
         *[f"| {k} | {v:.0%} |" for k, v in summary["per_category"].items()], "",
         "## Types d'erreurs", "", "| Erreur | Nombre de cas |", "|---|---:|",
@@ -238,7 +258,14 @@ def write_report(cases: list[dict], runs: list[list[dict]], model: str, out_base
             lines += [f"- Minutes oubliées / inventées : {r['missed_min']} / {r['invented_min']}",
                       f"- Compris : {'; '.join(r['understood']) or '(rien)'}",
                       f"- Questions posées : {'; '.join(r['questions']) or '(aucune)'}",
-                      f"- Matières difficiles : {r['difficult']} · moments préférés : {r['preferred']}"]
+                      f"- Matières difficiles : {r['difficult']} · moments préférés : {r['preferred']}",
+                      f"- Traduction acceptée : {'; '.join(r.get('translation', [])) or '(aucune)'}",
+                      f"- Traduction rejetée : {'; '.join(r.get('rejected', [])) or '(aucune)'}"]
+        lines.append("")
+    caught = [(r["id"], x) for r in runs[0] for x in r.get("rejected", [])]
+    if caught:
+        lines += ["## Traductions rejetées par la vérification (tous cas)", ""]
+        lines += [f"- {cid} : {x}" for cid, x in caught]
         lines.append("")
     out_base.with_suffix(".md").write_text("\n".join(lines), encoding="utf-8")
     return summary
@@ -246,18 +273,20 @@ def write_report(cases: list[dict], runs: list[list[dict]], model: str, out_base
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Audit de la compréhension du texte libre")
-    parser.add_argument("--model", help="modèle Ollama (par défaut : OLLAMA_MODEL de src/config.py)")
+    parser.add_argument("--model", help="modèle Ollama (par défaut : OLLAMA_PREFERENCES_MODEL de src/config.py)")
     parser.add_argument("--runs", type=int, default=1, help="nombre de passages par cas")
     parser.add_argument("--cases", nargs="*", help="identifiants des cas à lancer (par défaut : tous)")
+    parser.add_argument("--holdout", action="store_true", help="utiliser le jeu de validation free_text_holdout.json")
     args = parser.parse_args(argv)
 
     from langchain_ollama import ChatOllama
-    from src.config import OLLAMA_BASE_URL, OLLAMA_MODEL
+    from src.config import OLLAMA_BASE_URL, OLLAMA_PREFERENCES_MODEL
 
-    model = args.model or OLLAMA_MODEL
+    model = args.model or OLLAMA_PREFERENCES_MODEL
     llm = ChatOllama(model=model, base_url=OLLAMA_BASE_URL, temperature=0)
 
-    data = json.loads(CASES_PATH.read_text(encoding="utf-8"))
+    cases_path = CASES_PATH.with_name("free_text_holdout.json") if args.holdout else CASES_PATH
+    data = json.loads(cases_path.read_text(encoding="utf-8"))
     cases = [c for c in data["cases"] if not args.cases or c["id"] in args.cases]
     runs = []
     for run_index in range(args.runs):
@@ -271,7 +300,8 @@ def main(argv=None) -> int:
 
     RESULTS_DIR.mkdir(exist_ok=True)
     stamp = datetime.now().strftime("%Y%m%d_%H%M")
-    out = RESULTS_DIR / f"free_text_audit_{model.replace(':', '-')}_{stamp}"
+    suffix = "_holdout" if args.holdout else ""
+    out = RESULTS_DIR / f"free_text_audit_{model.replace(':', '-')}{suffix}_{stamp}"
     summary = write_report(cases, runs, model, out)
     print(f"\nTaux de réussite : {summary['success_rate']:.0%} — rapport : {out.with_suffix('.md')}")
     return 0

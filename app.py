@@ -42,7 +42,7 @@ def duration_label(minutes):
     return f'{h} h {m:02d}' if h and m else (f'{h} h' if h else f'{m} min')
 
 def clear_result():
-    for key in ('result', 'config', 'decision', 'input_snapshot', 'understood'):
+    for key in ('result', 'config', 'decision', 'input_snapshot', 'understood', 'free_text_reading'):
         st.session_state.pop(key, None)
 
 st.title('Course Planning Tutor')
@@ -103,6 +103,8 @@ if st.button('Générer un planning', type='primary'):
             st.stop()
         prefs = extracted.preferences
         st.session_state.understood = extracted.understood
+        st.session_state.free_text_reading = {'translation': extracted.translation, 'rejected': extracted.rejected,
+                                              'llm': extracted.llm_constraints, 'rules': extracted.rule_constraints}
         report = validate_preferences(prefs, academic)
         if not report.is_valid:
             raise ValueError(' ; '.join(report.violations))
@@ -150,6 +152,16 @@ elif result:
         st.subheader('4. Votre planning personnalisé')
         if st.session_state.get('understood'):
             st.info('Ce que j’ai compris de votre texte libre :\n\n' + '\n'.join(f'- {u}' for u in st.session_state.understood))
+            reading = st.session_state.get('free_text_reading')
+            if reading:
+                with st.expander('Comment l’agent a lu votre texte'):
+                    st.markdown('**1. Traduction par le modèle** (phrases vérifiées contre votre texte, puis appliquées)')
+                    st.markdown('\n'.join(f'- {t}' for t in reading['translation']) or '_Aucune phrase retenue._')
+                    if reading['rejected']:
+                        st.markdown('**Phrases du modèle rejetées** (non prouvées par votre texte)')
+                        st.markdown('\n'.join(f'- {t}' for t in reading['rejected']))
+                    st.caption(f"Contraintes apportées par le modèle : {reading['llm']} · "
+                               f"complétées par les règles : {reading['rules']}")
         if schedule.approved:
             st.success('Planning approuvé.')
         elif result.get('__interrupt__'):
