@@ -1,0 +1,94 @@
+{
+  "id": "audit_18",
+  "archetype": "structured",
+  "calendar_mode": "academic_ics",
+  "free_text": "Rien avant 10h s'il te plaît.",
+  "subjects": [
+    "2IA-IL-9.7.2",
+    "2IA-IASD-9.6.1"
+  ],
+  "extraction": {
+    "understood": [
+      "Indisponible tous les jours de 09:00 à 10:00."
+    ],
+    "questions": [],
+    "translation": [],
+    "rejected": [],
+    "llm_constraints": 0,
+    "rule_constraints": 7
+  },
+  "understood_profile": {
+    "difficult": [
+      "2IA-IL-9.7.2"
+    ],
+    "preferred": []
+  },
+  "persona": "structured",
+  "error": "",
+  "trace": [
+    "JSON fallback: No module named 'sentence_transformers'",
+    "retrieve_academic_context",
+    "generate_study_schedule"
+  ],
+  "interrupt": true,
+  "written_before_approval": false,
+  "schedule": {
+    "sessions": [
+      {
+        "subject_id": "2IA-IL-9.7.2",
+        "start": "2027-01-04T10:15:00+01:00",
+        "end": "2027-01-04T12:15:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IASD-9.6.1",
+        "start": "2027-01-05T10:15:00+01:00",
+        "end": "2027-01-05T12:15:00+01:00"
+      }
+    ],
+    "unscheduled": [],
+    "valid": true,
+    "violations": [],
+    "score": 0.8937
+  },
+  "timings_s": {
+    "texte_libre": 3.0,
+    "agent_et_rag": 3.7,
+    "decoupage": 0.0,
+    "tree_of_thoughts": 0.0,
+    "graphe_total": 3.7,
+    "total": 6.7
+  },
+  "checks": {
+    "violations": {},
+    "generated": true,
+    "tools_ok": true,
+    "rag_used": false,
+    "persona_ok": true,
+    "hitl_ok": true,
+    "free_text_ok": true,
+    "hard_ok": true,
+    "validator_agrees": true,
+    "coverage": 1.0,
+    "minutes_by_subject": {
+      "2IA-IL-9.7.2": 120,
+      "2IA-IASD-9.6.1": 120
+    },
+    "difficult_ratio": 1.0,
+    "days_before_exam": [
+      6.86,
+      6.07
+    ],
+    "period_share": {
+      "morning": 1.0,
+      "afternoon": 0.0,
+      "evening": 0.0
+    },
+    "multi_subject_day_rate": 0.0,
+    "free_text_detail": {
+      "sessions_on_text_constraints": 0,
+      "preferences_ok": true,
+      "difficult_ok": true
+    },
+    "success": true
+  }
+}

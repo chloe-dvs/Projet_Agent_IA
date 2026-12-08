@@ -1,0 +1,175 @@
+{
+  "id": "audit_05",
+  "archetype": "balanced",
+  "calendar_mode": "complete_ics",
+  "free_text": "Je ne suis pas disponible le 20. Je ne travaille pas entre 12h30 et 14h. Je préfère réviser le matin.",
+  "subjects": [
+    "2IA-8.4.3",
+    "2IA-8.2.1",
+    "2IA-8.3.3",
+    "2IA-8.4.2"
+  ],
+  "extraction": {
+    "understood": [
+      "Indisponible tous les jours de 12:30 à 14:00.",
+      "Indisponible le dimanche 20/12 toute la journée.",
+      "Tu préfères réviser le matin (le planning le favorisera, sans l'imposer)."
+    ],
+    "questions": [],
+    "translation": [],
+    "rejected": [],
+    "llm_constraints": 0,
+    "rule_constraints": 9
+  },
+  "understood_profile": {
+    "difficult": [],
+    "preferred": [
+      "morning"
+    ]
+  },
+  "persona": "balanced",
+  "error": "",
+  "trace": [
+    "JSON fallback: No module named 'sentence_transformers'",
+    "retrieve_academic_context",
+    "generate_study_schedule"
+  ],
+  "interrupt": true,
+  "written_before_approval": false,
+  "schedule": {
+    "sessions": [
+      {
+        "subject_id": "2IA-8.2.1",
+        "start": "2026-12-14T09:00:00+01:00",
+        "end": "2026-12-14T10:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.4.2",
+        "start": "2026-12-14T10:15:00+01:00",
+        "end": "2026-12-14T11:15:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.3.3",
+        "start": "2026-12-15T09:00:00+01:00",
+        "end": "2026-12-15T10:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.4.3",
+        "start": "2026-12-15T10:15:00+01:00",
+        "end": "2026-12-15T11:15:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.4.2",
+        "start": "2026-12-16T10:15:00+01:00",
+        "end": "2026-12-16T10:45:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.2.1",
+        "start": "2026-12-16T11:00:00+01:00",
+        "end": "2026-12-16T12:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.4.3",
+        "start": "2026-12-16T14:15:00+01:00",
+        "end": "2026-12-16T14:45:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.4.3",
+        "start": "2026-12-17T09:00:00+01:00",
+        "end": "2026-12-17T09:30:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.2.1",
+        "start": "2026-12-17T14:15:00+01:00",
+        "end": "2026-12-17T15:15:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.3.3",
+        "start": "2026-12-17T15:30:00+01:00",
+        "end": "2026-12-17T16:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.3.3",
+        "start": "2026-12-19T09:00:00+01:00",
+        "end": "2026-12-19T10:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.3.3",
+        "start": "2026-12-19T10:15:00+01:00",
+        "end": "2026-12-19T11:15:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.3.3",
+        "start": "2026-12-21T09:00:00+01:00",
+        "end": "2026-12-21T10:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.3.3",
+        "start": "2026-12-21T10:15:00+01:00",
+        "end": "2026-12-21T11:15:00+01:00"
+      }
+    ],
+    "unscheduled": [
+      "2ia-8.4.2_task_3",
+      "2ia-8.4.3_task_3_p1",
+      "2ia-8.2.1_task_4",
+      "2ia-8.4.2_task_5_p1",
+      "2ia-8.2.1_task_5",
+      "2ia-8.4.2_task_5_p2",
+      "2ia-8.4.3_task_4",
+      "2ia-8.4.2_task_4",
+      "2ia-8.4.3_task_5"
+    ],
+    "valid": true,
+    "violations": [],
+    "score": 0.5253
+  },
+  "timings_s": {
+    "texte_libre": 2.6,
+    "agent_et_rag": 3.1,
+    "decoupage": 35.2,
+    "tree_of_thoughts": 0.1,
+    "graphe_total": 38.4,
+    "total": 41.1
+  },
+  "checks": {
+    "violations": {},
+    "generated": true,
+    "tools_ok": true,
+    "rag_used": false,
+    "persona_ok": true,
+    "hitl_ok": true,
+    "free_text_ok": true,
+    "hard_ok": true,
+    "validator_agrees": true,
+    "coverage": 0.6086956521739131,
+    "minutes_by_subject": {
+      "2IA-8.2.1": 180,
+      "2IA-8.4.2": 90,
+      "2IA-8.3.3": 330,
+      "2IA-8.4.3": 120
+    },
+    "days_before_exam": [
+      4.17,
+      4.11,
+      2.91,
+      2.14,
+      2.08,
+      1.76,
+      0.98,
+      0.95
+    ],
+    "period_share": {
+      "morning": 0.833,
+      "afternoon": 0.167,
+      "evening": 0.0
+    },
+    "multi_subject_day_rate": 0.667,
+    "free_text_detail": {
+      "sessions_on_text_constraints": 0,
+      "preferences_ok": true,
+      "difficult_ok": true
+    },
+    "success": false
+  }
+}

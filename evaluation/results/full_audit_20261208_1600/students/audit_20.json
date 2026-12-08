@@ -1,0 +1,106 @@
+{
+  "id": "audit_20",
+  "archetype": "balanced",
+  "calendar_mode": "table_only",
+  "free_text": "Rien avant 10h s'il te plaît. Je ne suis pas disponible le 14.",
+  "subjects": [
+    "2IA-8.3.1",
+    "2IA-8.3.3",
+    "2IA-8.2.2",
+    "2IA-8.2.3"
+  ],
+  "extraction": {
+    "understood": [
+      "Indisponible tous les jours de 09:00 à 10:00.",
+      "Indisponible le lundi 14/12 toute la journée."
+    ],
+    "questions": [],
+    "translation": [],
+    "rejected": [],
+    "llm_constraints": 0,
+    "rule_constraints": 8
+  },
+  "understood_profile": {
+    "difficult": [],
+    "preferred": []
+  },
+  "persona": "balanced",
+  "error": "",
+  "trace": [
+    "JSON fallback: No module named 'sentence_transformers'",
+    "retrieve_academic_context",
+    "generate_study_schedule"
+  ],
+  "interrupt": true,
+  "written_before_approval": false,
+  "schedule": {
+    "sessions": [
+      {
+        "subject_id": "2IA-8.2.3",
+        "start": "2026-12-15T10:15:00+01:00",
+        "end": "2026-12-15T11:15:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.3.3",
+        "start": "2026-12-16T10:15:00+01:00",
+        "end": "2026-12-16T11:15:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.2.2",
+        "start": "2026-12-17T10:15:00+01:00",
+        "end": "2026-12-17T11:15:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.3.1",
+        "start": "2026-12-18T13:15:00+01:00",
+        "end": "2026-12-18T14:15:00+01:00"
+      }
+    ],
+    "unscheduled": [],
+    "valid": true,
+    "violations": [],
+    "score": 0.8679
+  },
+  "timings_s": {
+    "texte_libre": 3.1,
+    "agent_et_rag": 3.7,
+    "decoupage": 0.0,
+    "tree_of_thoughts": 0.0,
+    "graphe_total": 3.7,
+    "total": 6.9
+  },
+  "checks": {
+    "violations": {},
+    "generated": true,
+    "tools_ok": true,
+    "rag_used": false,
+    "persona_ok": true,
+    "hitl_ok": true,
+    "free_text_ok": true,
+    "hard_ok": true,
+    "validator_agrees": true,
+    "coverage": 1.0,
+    "minutes_by_subject": {
+      "2IA-8.2.3": 60,
+      "2IA-8.3.3": 60,
+      "2IA-8.2.2": 60,
+      "2IA-8.3.1": 60
+    },
+    "days_before_exam": [
+      5.91,
+      5.11
+    ],
+    "period_share": {
+      "morning": 0.75,
+      "afternoon": 0.25,
+      "evening": 0.0
+    },
+    "multi_subject_day_rate": 0.0,
+    "free_text_detail": {
+      "sessions_on_text_constraints": 0,
+      "preferences_ok": true,
+      "difficult_ok": true
+    },
+    "success": true
+  }
+}

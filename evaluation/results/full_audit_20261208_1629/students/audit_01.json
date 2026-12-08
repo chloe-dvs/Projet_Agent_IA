@@ -1,0 +1,149 @@
+{
+  "id": "audit_01",
+  "archetype": "deadline",
+  "calendar_mode": "complete_ics",
+  "free_text": "Je ne travaille pas entre 12h30 et 14h. Rien avant 10h s'il te plaît.",
+  "subjects": [
+    "2IACOGNIT_10_1-1",
+    "2IAIAIL_10_2-2"
+  ],
+  "extraction": {
+    "understood": [
+      "Indisponible tous les jours de 08:00 à 10:00.",
+      "Indisponible tous les jours de 12:30 à 14:00."
+    ],
+    "questions": [],
+    "translation": [],
+    "rejected": [],
+    "llm_constraints": 0,
+    "rule_constraints": 14
+  },
+  "understood_profile": {
+    "difficult": [
+      "2IACOGNIT_10_1-1"
+    ],
+    "preferred": []
+  },
+  "persona": "deadline_driven",
+  "error": "",
+  "trace": [
+    "RAG:2IACOGNIT_10_1-1:5 passages",
+    "RAG:2IAIAIL_10_2-2:5 passages",
+    "retrieve_academic_context",
+    "generate_study_schedule"
+  ],
+  "interrupt": true,
+  "written_before_approval": false,
+  "schedule": {
+    "sessions": [
+      {
+        "subject_id": "2IAIAIL_10_2-2",
+        "start": "2026-12-14T14:15:00+01:00",
+        "end": "2026-12-14T15:15:00+01:00"
+      },
+      {
+        "subject_id": "2IAIAIL_10_2-2",
+        "start": "2026-12-15T10:15:00+01:00",
+        "end": "2026-12-15T11:15:00+01:00"
+      },
+      {
+        "subject_id": "2IAIAIL_10_2-2",
+        "start": "2026-12-16T10:15:00+01:00",
+        "end": "2026-12-16T11:15:00+01:00"
+      },
+      {
+        "subject_id": "2IAIAIL_10_2-2",
+        "start": "2026-12-17T10:15:00+01:00",
+        "end": "2026-12-17T11:15:00+01:00"
+      },
+      {
+        "subject_id": "2IACOGNIT_10_1-1",
+        "start": "2026-12-18T20:00:00+01:00",
+        "end": "2026-12-18T21:00:00+01:00"
+      },
+      {
+        "subject_id": "2IACOGNIT_10_1-1",
+        "start": "2026-12-19T18:45:00+01:00",
+        "end": "2026-12-19T19:45:00+01:00"
+      },
+      {
+        "subject_id": "2IACOGNIT_10_1-1",
+        "start": "2026-12-19T20:00:00+01:00",
+        "end": "2026-12-19T21:00:00+01:00"
+      },
+      {
+        "subject_id": "2IACOGNIT_10_1-1",
+        "start": "2026-12-20T19:15:00+01:00",
+        "end": "2026-12-20T20:15:00+01:00"
+      },
+      {
+        "subject_id": "2IACOGNIT_10_1-1",
+        "start": "2026-12-20T20:30:00+01:00",
+        "end": "2026-12-20T21:00:00+01:00"
+      },
+      {
+        "subject_id": "2IAIAIL_10_2-2",
+        "start": "2026-12-21T14:15:00+01:00",
+        "end": "2026-12-21T15:15:00+01:00"
+      },
+      {
+        "subject_id": "2IAIAIL_10_2-2",
+        "start": "2026-12-22T10:15:00+01:00",
+        "end": "2026-12-22T11:15:00+01:00"
+      },
+      {
+        "subject_id": "2IAIAIL_10_2-2",
+        "start": "2026-12-23T10:15:00+01:00",
+        "end": "2026-12-23T11:15:00+01:00"
+      }
+    ],
+    "unscheduled": [],
+    "valid": true,
+    "violations": [],
+    "score": 0.7971
+  },
+  "timings_s": {
+    "texte_libre": 10.5,
+    "agent_et_rag": 14.0,
+    "decoupage": 19.9,
+    "tree_of_thoughts": 0.0,
+    "graphe_total": 33.9,
+    "total": 44.5
+  },
+  "checks": {
+    "violations": {},
+    "generated": true,
+    "tools_ok": true,
+    "rag_used": true,
+    "persona_ok": true,
+    "hitl_ok": true,
+    "free_text_ok": true,
+    "hard_ok": true,
+    "validator_agrees": true,
+    "coverage": 1.0,
+    "minutes_by_subject": {
+      "2IAIAIL_10_2-2": 420,
+      "2IACOGNIT_10_1-1": 270
+    },
+    "difficult_ratio": 0.64,
+    "days_before_exam": [
+      2.5,
+      1.55,
+      1.5,
+      0.53,
+      0.5
+    ],
+    "period_share": {
+      "morning": 0.435,
+      "afternoon": 0.174,
+      "evening": 0.391
+    },
+    "multi_subject_day_rate": 0.0,
+    "free_text_detail": {
+      "sessions_on_text_constraints": 0,
+      "preferences_ok": true,
+      "difficult_ok": true
+    },
+    "success": true
+  }
+}

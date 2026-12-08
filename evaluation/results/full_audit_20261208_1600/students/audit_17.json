@@ -1,0 +1,96 @@
+{
+  "id": "audit_17",
+  "archetype": "improvement",
+  "calendar_mode": "complete_ics",
+  "free_text": "Je préfère réviser l'après-midi. Chaque lundi j'ai entraînement de 19h à 21h.",
+  "subjects": [
+    "2IAIAIL_10_2-1",
+    "2IACOGNIT_10_2-1"
+  ],
+  "extraction": {
+    "understood": [
+      "Indisponible chaque lundi de 19:00 à 20:00 (entrainement).",
+      "Tu préfères réviser l'après-midi (le planning le favorisera, sans l'imposer)."
+    ],
+    "questions": [],
+    "translation": [],
+    "rejected": [],
+    "llm_constraints": 0,
+    "rule_constraints": 2
+  },
+  "understood_profile": {
+    "difficult": [
+      "2IAIAIL_10_2-1"
+    ],
+    "preferred": [
+      "afternoon"
+    ]
+  },
+  "persona": "improvement_focused",
+  "error": "",
+  "trace": [
+    "JSON fallback: No module named 'sentence_transformers'",
+    "retrieve_academic_context",
+    "generate_study_schedule"
+  ],
+  "interrupt": true,
+  "written_before_approval": false,
+  "schedule": {
+    "sessions": [
+      {
+        "subject_id": "2IACOGNIT_10_2-1",
+        "start": "2027-01-04T15:30:00+01:00",
+        "end": "2027-01-04T17:00:00+01:00"
+      },
+      {
+        "subject_id": "2IAIAIL_10_2-1",
+        "start": "2027-01-04T17:15:00+01:00",
+        "end": "2027-01-04T18:45:00+01:00"
+      }
+    ],
+    "unscheduled": [],
+    "valid": true,
+    "violations": [],
+    "score": 0.8668
+  },
+  "timings_s": {
+    "texte_libre": 4.3,
+    "agent_et_rag": 3.7,
+    "decoupage": 0.0,
+    "tree_of_thoughts": 0.0,
+    "graphe_total": 3.8,
+    "total": 8.1
+  },
+  "checks": {
+    "violations": {},
+    "generated": true,
+    "tools_ok": true,
+    "rag_used": false,
+    "persona_ok": true,
+    "hitl_ok": true,
+    "free_text_ok": true,
+    "hard_ok": true,
+    "validator_agrees": true,
+    "coverage": 1.0,
+    "minutes_by_subject": {
+      "2IACOGNIT_10_2-1": 90,
+      "2IAIAIL_10_2-1": 90
+    },
+    "difficult_ratio": 1.0,
+    "days_before_exam": [
+      3.67
+    ],
+    "period_share": {
+      "morning": 0.0,
+      "afternoon": 1.0,
+      "evening": 0.0
+    },
+    "multi_subject_day_rate": 1.0,
+    "free_text_detail": {
+      "sessions_on_text_constraints": 0,
+      "preferences_ok": true,
+      "difficult_ok": true
+    },
+    "success": true
+  }
+}

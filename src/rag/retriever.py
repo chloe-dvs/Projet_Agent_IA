@@ -1,7 +1,12 @@
 """Retriever — implementation pending."""
 """Search a previously built academic vector index."""
 """Search a previously built academic vector index."""
+import os
 from pathlib import Path
+
+# transformers >= 5 essaie par défaut d'utiliser le paquet optionnel « kernels »
+# (accélérations GPU). Inutile ici (CPU) et bloqué sur certains PC Windows.
+os.environ.setdefault("USE_HUB_KERNELS", "NO")
 
 from src.rag.ingestion import COLLECTION, INDEX_DIR, MODEL_NAME
 

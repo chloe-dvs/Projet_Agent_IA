@@ -1,0 +1,272 @@
+{
+  "id": "audit_24",
+  "archetype": "flexible",
+  "calendar_mode": "table_only",
+  "free_text": "J'ai du mal en développement web avancé. Rien avant 10h s'il te plaît.",
+  "subjects": [
+    "2IA-IASD-9.4.2",
+    "2IA-IL-9.5.2",
+    "2IA-IASD-9.6.1"
+  ],
+  "extraction": {
+    "understood": [
+      "Indisponible tous les jours de 09:00 à 10:00.",
+      "Matière difficile : Développement Web avancé."
+    ],
+    "questions": [],
+    "translation": [],
+    "rejected": [],
+    "llm_constraints": 0,
+    "rule_constraints": 8
+  },
+  "understood_profile": {
+    "difficult": [
+      "2IA-IASD-9.6.1",
+      "2IA-IL-9.5.2"
+    ],
+    "preferred": []
+  },
+  "persona": "flexible",
+  "error": "",
+  "trace": [
+    "RAG:2IA-IASD-9.4.2:5 passages",
+    "RAG:2IA-IL-9.5.2:5 passages",
+    "RAG:2IA-IASD-9.6.1:5 passages",
+    "retrieve_academic_context",
+    "generate_study_schedule"
+  ],
+  "interrupt": true,
+  "written_before_approval": false,
+  "schedule": {
+    "sessions": [
+      {
+        "subject_id": "2IA-IASD-9.6.1",
+        "start": "2026-12-14T10:15:00+01:00",
+        "end": "2026-12-14T10:45:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IASD-9.6.1",
+        "start": "2026-12-14T11:00:00+01:00",
+        "end": "2026-12-14T11:30:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IASD-9.6.1",
+        "start": "2026-12-15T10:15:00+01:00",
+        "end": "2026-12-15T10:45:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IASD-9.6.1",
+        "start": "2026-12-15T11:00:00+01:00",
+        "end": "2026-12-15T11:30:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IASD-9.6.1",
+        "start": "2026-12-16T10:15:00+01:00",
+        "end": "2026-12-16T10:45:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IASD-9.6.1",
+        "start": "2026-12-16T11:00:00+01:00",
+        "end": "2026-12-16T11:30:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IASD-9.6.1",
+        "start": "2026-12-17T12:15:00+01:00",
+        "end": "2026-12-17T12:45:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IASD-9.6.1",
+        "start": "2026-12-17T13:00:00+01:00",
+        "end": "2026-12-17T13:30:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IASD-9.6.1",
+        "start": "2026-12-18T10:15:00+01:00",
+        "end": "2026-12-18T10:45:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IASD-9.6.1",
+        "start": "2026-12-18T11:00:00+01:00",
+        "end": "2026-12-18T11:30:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IASD-9.6.1",
+        "start": "2026-12-19T10:15:00+01:00",
+        "end": "2026-12-19T10:45:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IASD-9.6.1",
+        "start": "2026-12-19T11:00:00+01:00",
+        "end": "2026-12-19T11:30:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IASD-9.6.1",
+        "start": "2026-12-20T10:15:00+01:00",
+        "end": "2026-12-20T10:45:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IASD-9.6.1",
+        "start": "2026-12-20T11:00:00+01:00",
+        "end": "2026-12-20T11:30:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IASD-9.6.1",
+        "start": "2026-12-21T10:15:00+01:00",
+        "end": "2026-12-21T10:45:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IASD-9.6.1",
+        "start": "2026-12-21T11:00:00+01:00",
+        "end": "2026-12-21T11:30:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IASD-9.6.1",
+        "start": "2026-12-22T10:15:00+01:00",
+        "end": "2026-12-22T10:45:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IASD-9.6.1",
+        "start": "2026-12-23T11:15:00+01:00",
+        "end": "2026-12-23T11:45:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IL-9.5.2",
+        "start": "2026-12-24T12:15:00+01:00",
+        "end": "2026-12-24T12:45:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IL-9.5.2",
+        "start": "2026-12-24T13:00:00+01:00",
+        "end": "2026-12-24T13:30:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IL-9.5.2",
+        "start": "2026-12-24T13:45:00+01:00",
+        "end": "2026-12-24T14:15:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IL-9.5.2",
+        "start": "2026-12-25T10:15:00+01:00",
+        "end": "2026-12-25T10:45:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IL-9.5.2",
+        "start": "2026-12-25T11:00:00+01:00",
+        "end": "2026-12-25T11:30:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IL-9.5.2",
+        "start": "2026-12-25T11:45:00+01:00",
+        "end": "2026-12-25T12:15:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IL-9.5.2",
+        "start": "2026-12-26T10:15:00+01:00",
+        "end": "2026-12-26T10:45:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IL-9.5.2",
+        "start": "2026-12-26T11:00:00+01:00",
+        "end": "2026-12-26T11:30:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IL-9.5.2",
+        "start": "2026-12-26T11:45:00+01:00",
+        "end": "2026-12-26T12:15:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IL-9.5.2",
+        "start": "2026-12-27T10:15:00+01:00",
+        "end": "2026-12-27T10:45:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IL-9.5.2",
+        "start": "2026-12-27T11:00:00+01:00",
+        "end": "2026-12-27T11:30:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IL-9.5.2",
+        "start": "2026-12-27T18:15:00+01:00",
+        "end": "2026-12-27T18:45:00+01:00"
+      }
+    ],
+    "unscheduled": [
+      "2ia-il-9.5.2_task_1_p1",
+      "2ia-il-9.5.2_task_1_p2",
+      "2ia-iasd-9.4.2_task_1_p1",
+      "2ia-iasd-9.4.2_task_1_p2",
+      "2ia-iasd-9.4.2_task_2_p1",
+      "2ia-iasd-9.4.2_task_2_p2",
+      "2ia-iasd-9.4.2_task_2_p3",
+      "2ia-iasd-9.4.2_task_3_p1",
+      "2ia-iasd-9.4.2_task_3_p2",
+      "2ia-iasd-9.4.2_task_3_p3",
+      "2ia-iasd-9.4.2_task_5_p1",
+      "2ia-iasd-9.4.2_task_5_p2",
+      "2ia-iasd-9.4.2_task_5_p3",
+      "2ia-iasd-9.4.2_task_4_p1",
+      "2ia-iasd-9.4.2_task_4_p2",
+      "2ia-iasd-9.4.2_task_4_p3"
+    ],
+    "valid": true,
+    "violations": [],
+    "score": 0.5718
+  },
+  "timings_s": {
+    "texte_libre": 3.0,
+    "agent_et_rag": 3.3,
+    "decoupage": 27.8,
+    "tree_of_thoughts": 0.2,
+    "graphe_total": 31.4,
+    "total": 34.4
+  },
+  "checks": {
+    "violations": {},
+    "generated": true,
+    "tools_ok": true,
+    "rag_used": true,
+    "persona_ok": true,
+    "hitl_ok": true,
+    "free_text_ok": true,
+    "hard_ok": true,
+    "validator_agrees": true,
+    "coverage": 0.6521739130434783,
+    "minutes_by_subject": {
+      "2IA-IASD-9.6.1": 540,
+      "2IA-IL-9.5.2": 360
+    },
+    "difficult_ratio": null,
+    "days_before_exam": [
+      9.14,
+      9.1,
+      8.14,
+      8.1,
+      7.14,
+      7.1,
+      6.05,
+      6.02,
+      5.14,
+      5.1,
+      4.14,
+      4.1,
+      3.14,
+      3.1,
+      2.14,
+      2.1,
+      1.14,
+      0.09
+    ],
+    "period_share": {
+      "morning": 0.8,
+      "afternoon": 0.1,
+      "evening": 0.033
+    },
+    "multi_subject_day_rate": 0.0,
+    "free_text_detail": {
+      "sessions_on_text_constraints": 0,
+      "preferences_ok": true,
+      "difficult_ok": true
+    },
+    "success": false
+  }
+}

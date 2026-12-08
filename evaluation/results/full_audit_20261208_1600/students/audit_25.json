@@ -1,0 +1,101 @@
+{
+  "id": "audit_25",
+  "archetype": "balanced",
+  "calendar_mode": "complete_ics",
+  "free_text": "Chaque lundi j'ai entraînement de 18h à 20h.",
+  "subjects": [
+    "2IA-IASD-9.6.2",
+    "2IA-IASD-9.3.2",
+    "2IA-IL-9.7.2"
+  ],
+  "extraction": {
+    "understood": [
+      "Indisponible chaque lundi de 18:00 à 20:00 (entrainement)."
+    ],
+    "questions": [],
+    "translation": [],
+    "rejected": [],
+    "llm_constraints": 0,
+    "rule_constraints": 1
+  },
+  "understood_profile": {
+    "difficult": [
+      "2IA-IASD-9.3.2"
+    ],
+    "preferred": []
+  },
+  "persona": "balanced",
+  "error": "",
+  "trace": [
+    "JSON fallback: No module named 'sentence_transformers'",
+    "retrieve_academic_context",
+    "generate_study_schedule"
+  ],
+  "interrupt": true,
+  "written_before_approval": false,
+  "schedule": {
+    "sessions": [
+      {
+        "subject_id": "2IA-IASD-9.3.2",
+        "start": "2026-12-14T08:00:00+01:00",
+        "end": "2026-12-14T09:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IASD-9.6.2",
+        "start": "2026-12-15T08:00:00+01:00",
+        "end": "2026-12-15T09:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IL-9.7.2",
+        "start": "2026-12-16T08:00:00+01:00",
+        "end": "2026-12-16T09:00:00+01:00"
+      }
+    ],
+    "unscheduled": [],
+    "valid": true,
+    "violations": [],
+    "score": 0.8648
+  },
+  "timings_s": {
+    "texte_libre": 3.2,
+    "agent_et_rag": 3.8,
+    "decoupage": 0.0,
+    "tree_of_thoughts": 0.0,
+    "graphe_total": 3.8,
+    "total": 7.0
+  },
+  "checks": {
+    "violations": {},
+    "generated": true,
+    "tools_ok": true,
+    "rag_used": false,
+    "persona_ok": true,
+    "hitl_ok": true,
+    "free_text_ok": true,
+    "hard_ok": true,
+    "validator_agrees": true,
+    "coverage": 1.0,
+    "minutes_by_subject": {
+      "2IA-IASD-9.3.2": 60,
+      "2IA-IASD-9.6.2": 60,
+      "2IA-IL-9.7.2": 60
+    },
+    "difficult_ratio": 1.0,
+    "days_before_exam": [
+      9.21,
+      5.21
+    ],
+    "period_share": {
+      "morning": 1.0,
+      "afternoon": 0.0,
+      "evening": 0.0
+    },
+    "multi_subject_day_rate": 0.0,
+    "free_text_detail": {
+      "sessions_on_text_constraints": 0,
+      "preferences_ok": true,
+      "difficult_ok": true
+    },
+    "success": true
+  }
+}

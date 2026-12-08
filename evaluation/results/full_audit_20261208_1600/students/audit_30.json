@@ -1,0 +1,102 @@
+{
+  "id": "audit_30",
+  "archetype": "balanced",
+  "calendar_mode": "academic_ics",
+  "free_text": "Je préfère réviser l'après-midi. Chaque lundi j'ai musique de 19h à 21h.",
+  "subjects": [
+    "2IA-8.3.3",
+    "2IA-8.3.2",
+    "2IA-8.4.1"
+  ],
+  "extraction": {
+    "understood": [
+      "Indisponible chaque lundi de 19:00 à 20:00.",
+      "Tu préfères réviser l'après-midi (le planning le favorisera, sans l'imposer)."
+    ],
+    "questions": [],
+    "translation": [],
+    "rejected": [],
+    "llm_constraints": 0,
+    "rule_constraints": 2
+  },
+  "understood_profile": {
+    "difficult": [],
+    "preferred": [
+      "afternoon"
+    ]
+  },
+  "persona": "balanced",
+  "error": "",
+  "trace": [
+    "JSON fallback: No module named 'sentence_transformers'",
+    "retrieve_academic_context",
+    "generate_study_schedule"
+  ],
+  "interrupt": true,
+  "written_before_approval": false,
+  "schedule": {
+    "sessions": [
+      {
+        "subject_id": "2IA-8.3.2",
+        "start": "2027-01-04T16:15:00+01:00",
+        "end": "2027-01-04T17:15:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.4.1",
+        "start": "2027-01-05T16:45:00+01:00",
+        "end": "2027-01-05T17:45:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.3.3",
+        "start": "2027-01-06T13:00:00+01:00",
+        "end": "2027-01-06T14:00:00+01:00"
+      }
+    ],
+    "unscheduled": [],
+    "valid": true,
+    "violations": [],
+    "score": 0.9185
+  },
+  "timings_s": {
+    "texte_libre": 3.5,
+    "agent_et_rag": 3.7,
+    "decoupage": 0.0,
+    "tree_of_thoughts": 0.0,
+    "graphe_total": 3.7,
+    "total": 7.2
+  },
+  "checks": {
+    "violations": {},
+    "generated": true,
+    "tools_ok": true,
+    "rag_used": false,
+    "persona_ok": true,
+    "hitl_ok": true,
+    "free_text_ok": true,
+    "hard_ok": true,
+    "validator_agrees": true,
+    "coverage": 1.0,
+    "minutes_by_subject": {
+      "2IA-8.3.2": 60,
+      "2IA-8.4.1": 60,
+      "2IA-8.3.3": 60
+    },
+    "days_before_exam": [
+      3.66,
+      2.84,
+      4.79
+    ],
+    "period_share": {
+      "morning": 0.0,
+      "afternoon": 1.0,
+      "evening": 0.0
+    },
+    "multi_subject_day_rate": 0.0,
+    "free_text_detail": {
+      "sessions_on_text_constraints": 0,
+      "preferences_ok": true,
+      "difficult_ok": true
+    },
+    "success": true
+  }
+}

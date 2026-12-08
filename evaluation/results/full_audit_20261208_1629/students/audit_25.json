@@ -1,0 +1,237 @@
+{
+  "id": "audit_25",
+  "archetype": "balanced",
+  "calendar_mode": "complete_ics",
+  "free_text": "Chaque lundi j'ai entraînement de 18h à 20h.",
+  "subjects": [
+    "2IA-IASD-9.6.2",
+    "2IA-IASD-9.3.2",
+    "2IA-IL-9.7.2"
+  ],
+  "extraction": {
+    "understood": [
+      "Indisponible chaque lundi de 18:00 à 20:00 (entrainement)."
+    ],
+    "questions": [],
+    "translation": [],
+    "rejected": [],
+    "llm_constraints": 0,
+    "rule_constraints": 1
+  },
+  "understood_profile": {
+    "difficult": [
+      "2IA-IASD-9.3.2"
+    ],
+    "preferred": []
+  },
+  "persona": "balanced",
+  "error": "",
+  "trace": [
+    "RAG:2IA-IASD-9.6.2:5 passages",
+    "RAG:2IA-IASD-9.3.2:5 passages",
+    "RAG:2IA-IL-9.7.2:5 passages",
+    "retrieve_academic_context",
+    "generate_study_schedule"
+  ],
+  "interrupt": true,
+  "written_before_approval": false,
+  "schedule": {
+    "sessions": [
+      {
+        "subject_id": "2IA-IASD-9.3.2",
+        "start": "2026-12-14T08:00:00+01:00",
+        "end": "2026-12-14T09:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IL-9.7.2",
+        "start": "2026-12-14T09:15:00+01:00",
+        "end": "2026-12-14T10:15:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IASD-9.6.2",
+        "start": "2026-12-15T08:00:00+01:00",
+        "end": "2026-12-15T09:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IASD-9.3.2",
+        "start": "2026-12-15T09:15:00+01:00",
+        "end": "2026-12-15T09:45:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IASD-9.3.2",
+        "start": "2026-12-15T10:00:00+01:00",
+        "end": "2026-12-15T10:30:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IL-9.7.2",
+        "start": "2026-12-16T08:00:00+01:00",
+        "end": "2026-12-16T09:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IL-9.7.2",
+        "start": "2026-12-16T09:15:00+01:00",
+        "end": "2026-12-16T10:15:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IASD-9.3.2",
+        "start": "2026-12-17T08:00:00+01:00",
+        "end": "2026-12-17T08:30:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IL-9.7.2",
+        "start": "2026-12-17T08:45:00+01:00",
+        "end": "2026-12-17T09:15:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IASD-9.3.2",
+        "start": "2026-12-17T13:15:00+01:00",
+        "end": "2026-12-17T14:15:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IASD-9.6.2",
+        "start": "2026-12-18T08:00:00+01:00",
+        "end": "2026-12-18T08:30:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IL-9.7.2",
+        "start": "2026-12-18T08:45:00+01:00",
+        "end": "2026-12-18T09:45:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IL-9.7.2",
+        "start": "2026-12-19T12:15:00+01:00",
+        "end": "2026-12-19T13:15:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IL-9.7.2",
+        "start": "2026-12-19T13:30:00+01:00",
+        "end": "2026-12-19T14:30:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IASD-9.3.2",
+        "start": "2026-12-20T08:00:00+01:00",
+        "end": "2026-12-20T09:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IASD-9.3.2",
+        "start": "2026-12-20T09:15:00+01:00",
+        "end": "2026-12-20T09:45:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IASD-9.6.2",
+        "start": "2026-12-21T08:00:00+01:00",
+        "end": "2026-12-21T09:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IASD-9.6.2",
+        "start": "2026-12-21T09:15:00+01:00",
+        "end": "2026-12-21T10:15:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IASD-9.3.2",
+        "start": "2026-12-22T08:00:00+01:00",
+        "end": "2026-12-22T08:30:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IASD-9.3.2",
+        "start": "2026-12-22T08:45:00+01:00",
+        "end": "2026-12-22T09:45:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IASD-9.6.2",
+        "start": "2026-12-23T08:00:00+01:00",
+        "end": "2026-12-23T09:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IASD-9.3.2",
+        "start": "2026-12-23T09:15:00+01:00",
+        "end": "2026-12-23T10:15:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IASD-9.6.2",
+        "start": "2026-12-24T08:00:00+01:00",
+        "end": "2026-12-24T09:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IASD-9.6.2",
+        "start": "2026-12-24T13:15:00+01:00",
+        "end": "2026-12-24T14:15:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IASD-9.6.2",
+        "start": "2026-12-25T08:00:00+01:00",
+        "end": "2026-12-25T09:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IASD-9.6.2",
+        "start": "2026-12-26T12:15:00+01:00",
+        "end": "2026-12-26T13:15:00+01:00"
+      }
+    ],
+    "unscheduled": [
+      "2ia-iasd-9.3.2_task_6_p1",
+      "2ia-iasd-9.3.2_task_6_p2",
+      "2ia-iasd-9.3.2_task_6_p3"
+    ],
+    "valid": true,
+    "violations": [],
+    "score": 0.7355
+  },
+  "timings_s": {
+    "texte_libre": 3.0,
+    "agent_et_rag": 3.4,
+    "decoupage": 31.5,
+    "tree_of_thoughts": 0.3,
+    "graphe_total": 35.3,
+    "total": 38.3
+  },
+  "checks": {
+    "violations": {},
+    "generated": true,
+    "tools_ok": true,
+    "rag_used": true,
+    "persona_ok": true,
+    "hitl_ok": true,
+    "free_text_ok": true,
+    "hard_ok": true,
+    "validator_agrees": true,
+    "coverage": 0.896551724137931,
+    "minutes_by_subject": {
+      "2IA-IASD-9.3.2": 450,
+      "2IA-IL-9.7.2": 390,
+      "2IA-IASD-9.6.2": 510
+    },
+    "difficult_ratio": 1.0,
+    "days_before_exam": [
+      9.21,
+      7.16,
+      8.18,
+      8.15,
+      5.21,
+      5.16,
+      6.23,
+      4.2,
+      5.99,
+      3.18,
+      2.03,
+      1.98,
+      3.21,
+      3.18,
+      1.23,
+      1.18,
+      0.16
+    ],
+    "period_share": {
+      "morning": 0.778,
+      "afternoon": 0.133,
+      "evening": 0.0
+    },
+    "multi_subject_day_rate": 0.385,
+    "free_text_detail": {
+      "sessions_on_text_constraints": 0,
+      "preferences_ok": true,
+      "difficult_ok": true
+    },
+    "success": true
+  }
+}

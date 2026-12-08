@@ -1,0 +1,103 @@
+{
+  "id": "audit_24",
+  "archetype": "flexible",
+  "calendar_mode": "table_only",
+  "free_text": "J'ai du mal en développement web avancé. Rien avant 10h s'il te plaît.",
+  "subjects": [
+    "2IA-IASD-9.4.2",
+    "2IA-IL-9.5.2",
+    "2IA-IASD-9.6.1"
+  ],
+  "extraction": {
+    "understood": [
+      "Indisponible tous les jours de 09:00 à 10:00.",
+      "Matière difficile : Développement Web avancé."
+    ],
+    "questions": [],
+    "translation": [],
+    "rejected": [],
+    "llm_constraints": 0,
+    "rule_constraints": 8
+  },
+  "understood_profile": {
+    "difficult": [
+      "2IA-IASD-9.6.1",
+      "2IA-IL-9.5.2"
+    ],
+    "preferred": []
+  },
+  "persona": "flexible",
+  "error": "",
+  "trace": [
+    "JSON fallback: No module named 'sentence_transformers'",
+    "retrieve_academic_context",
+    "generate_study_schedule"
+  ],
+  "interrupt": true,
+  "written_before_approval": false,
+  "schedule": {
+    "sessions": [
+      {
+        "subject_id": "2IA-IASD-9.6.1",
+        "start": "2026-12-14T10:15:00+01:00",
+        "end": "2026-12-14T10:45:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IL-9.5.2",
+        "start": "2026-12-15T10:15:00+01:00",
+        "end": "2026-12-15T10:45:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IASD-9.4.2",
+        "start": "2026-12-16T10:15:00+01:00",
+        "end": "2026-12-16T10:45:00+01:00"
+      }
+    ],
+    "unscheduled": [],
+    "valid": true,
+    "violations": [],
+    "score": 0.9068
+  },
+  "timings_s": {
+    "texte_libre": 3.4,
+    "agent_et_rag": 3.8,
+    "decoupage": 0.0,
+    "tree_of_thoughts": 0.2,
+    "graphe_total": 4.0,
+    "total": 7.4
+  },
+  "checks": {
+    "violations": {},
+    "generated": true,
+    "tools_ok": true,
+    "rag_used": false,
+    "persona_ok": true,
+    "hitl_ok": true,
+    "free_text_ok": true,
+    "hard_ok": true,
+    "validator_agrees": true,
+    "coverage": 1.0,
+    "minutes_by_subject": {
+      "2IA-IASD-9.6.1": 30,
+      "2IA-IL-9.5.2": 30,
+      "2IA-IASD-9.4.2": 30
+    },
+    "difficult_ratio": 1.0,
+    "days_before_exam": [
+      9.14,
+      6.93
+    ],
+    "period_share": {
+      "morning": 1.0,
+      "afternoon": 0.0,
+      "evening": 0.0
+    },
+    "multi_subject_day_rate": 0.0,
+    "free_text_detail": {
+      "sessions_on_text_constraints": 0,
+      "preferences_ok": true,
+      "difficult_ok": true
+    },
+    "success": true
+  }
+}

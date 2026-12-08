@@ -1,0 +1,83 @@
+{
+  "id": "audit_23",
+  "archetype": "structured",
+  "calendar_mode": "personal_ics",
+  "free_text": "",
+  "subjects": [
+    "2IA-IL-9.4.1",
+    "2IA-9.5.1"
+  ],
+  "extraction": {
+    "understood": [],
+    "questions": [],
+    "translation": [],
+    "rejected": [],
+    "llm_constraints": 0,
+    "rule_constraints": 0
+  },
+  "understood_profile": {
+    "difficult": [],
+    "preferred": []
+  },
+  "persona": "structured",
+  "error": "",
+  "trace": [
+    "JSON fallback: No module named 'sentence_transformers'",
+    "retrieve_academic_context",
+    "generate_study_schedule"
+  ],
+  "interrupt": true,
+  "written_before_approval": false,
+  "schedule": {
+    "sessions": [
+      {
+        "subject_id": "2IA-9.5.1",
+        "start": "2027-01-04T10:15:00+01:00",
+        "end": "2027-01-04T11:45:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IL-9.4.1",
+        "start": "2027-01-05T13:15:00+01:00",
+        "end": "2027-01-05T14:45:00+01:00"
+      }
+    ],
+    "unscheduled": [],
+    "valid": true,
+    "violations": [],
+    "score": 0.885
+  },
+  "timings_s": {
+    "texte_libre": 0.0,
+    "agent_et_rag": 3.7,
+    "decoupage": 0.0,
+    "tree_of_thoughts": 0.0,
+    "graphe_total": 3.8,
+    "total": 3.8
+  },
+  "checks": {
+    "violations": {},
+    "generated": true,
+    "tools_ok": true,
+    "rag_used": false,
+    "persona_ok": true,
+    "hitl_ok": true,
+    "hard_ok": true,
+    "validator_agrees": true,
+    "coverage": 1.0,
+    "minutes_by_subject": {
+      "2IA-9.5.1": 90,
+      "2IA-IL-9.4.1": 90
+    },
+    "days_before_exam": [
+      8.89,
+      8.97
+    ],
+    "period_share": {
+      "morning": 0.5,
+      "afternoon": 0.5,
+      "evening": 0.0
+    },
+    "multi_subject_day_rate": 0.0,
+    "success": true
+  }
+}

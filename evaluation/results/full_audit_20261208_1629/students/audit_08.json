@@ -1,0 +1,184 @@
+{
+  "id": "audit_08",
+  "archetype": "structured",
+  "calendar_mode": "table_only",
+  "free_text": "Rien avant 10h s'il te plaît.",
+  "subjects": [
+    "2IAIASD_10_2CON-2",
+    "2IAIASD_10_2DEEP-1",
+    "2IACOGNIT_10_2-2"
+  ],
+  "extraction": {
+    "understood": [
+      "Indisponible tous les jours de 08:00 à 10:00."
+    ],
+    "questions": [],
+    "translation": [],
+    "rejected": [],
+    "llm_constraints": 0,
+    "rule_constraints": 7
+  },
+  "understood_profile": {
+    "difficult": [
+      "2IAIASD_10_2CON-2"
+    ],
+    "preferred": []
+  },
+  "persona": "structured",
+  "error": "",
+  "trace": [
+    "RAG:2IAIASD_10_2CON-2:1 passages",
+    "RAG:2IAIASD_10_2DEEP-1:5 passages",
+    "RAG:2IACOGNIT_10_2-2:5 passages",
+    "retrieve_academic_context",
+    "generate_study_schedule"
+  ],
+  "interrupt": true,
+  "written_before_approval": false,
+  "schedule": {
+    "sessions": [
+      {
+        "subject_id": "2IACOGNIT_10_2-2",
+        "start": "2026-12-14T10:15:00+01:00",
+        "end": "2026-12-14T11:15:00+01:00"
+      },
+      {
+        "subject_id": "2IACOGNIT_10_2-2",
+        "start": "2026-12-14T11:30:00+01:00",
+        "end": "2026-12-14T12:00:00+01:00"
+      },
+      {
+        "subject_id": "2IAIASD_10_2CON-2",
+        "start": "2026-12-14T12:15:00+01:00",
+        "end": "2026-12-14T13:15:00+01:00"
+      },
+      {
+        "subject_id": "2IACOGNIT_10_2-2",
+        "start": "2026-12-15T12:15:00+01:00",
+        "end": "2026-12-15T13:15:00+01:00"
+      },
+      {
+        "subject_id": "2IACOGNIT_10_2-2",
+        "start": "2026-12-15T13:30:00+01:00",
+        "end": "2026-12-15T14:00:00+01:00"
+      },
+      {
+        "subject_id": "2IAIASD_10_2CON-2",
+        "start": "2026-12-15T14:15:00+01:00",
+        "end": "2026-12-15T15:15:00+01:00"
+      },
+      {
+        "subject_id": "2IACOGNIT_10_2-2",
+        "start": "2026-12-16T11:15:00+01:00",
+        "end": "2026-12-16T12:45:00+01:00"
+      },
+      {
+        "subject_id": "2IAIASD_10_2DEEP-1",
+        "start": "2026-12-17T13:15:00+01:00",
+        "end": "2026-12-17T14:45:00+01:00"
+      },
+      {
+        "subject_id": "2IAIASD_10_2DEEP-1",
+        "start": "2026-12-18T10:15:00+01:00",
+        "end": "2026-12-18T10:45:00+01:00"
+      },
+      {
+        "subject_id": "2IAIASD_10_2DEEP-1",
+        "start": "2026-12-18T11:00:00+01:00",
+        "end": "2026-12-18T12:30:00+01:00"
+      },
+      {
+        "subject_id": "2IAIASD_10_2DEEP-1",
+        "start": "2026-12-19T10:15:00+01:00",
+        "end": "2026-12-19T11:45:00+01:00"
+      },
+      {
+        "subject_id": "2IAIASD_10_2DEEP-1",
+        "start": "2026-12-20T10:15:00+01:00",
+        "end": "2026-12-20T10:45:00+01:00"
+      },
+      {
+        "subject_id": "2IAIASD_10_2DEEP-1",
+        "start": "2026-12-20T11:00:00+01:00",
+        "end": "2026-12-20T12:30:00+01:00"
+      },
+      {
+        "subject_id": "2IAIASD_10_2CON-2",
+        "start": "2026-12-21T11:15:00+01:00",
+        "end": "2026-12-21T11:45:00+01:00"
+      },
+      {
+        "subject_id": "2IAIASD_10_2CON-2",
+        "start": "2026-12-21T12:00:00+01:00",
+        "end": "2026-12-21T13:00:00+01:00"
+      },
+      {
+        "subject_id": "2IAIASD_10_2CON-2",
+        "start": "2026-12-21T13:15:00+01:00",
+        "end": "2026-12-21T13:45:00+01:00"
+      }
+    ],
+    "unscheduled": [
+      "2iaiasd_10_2deep-1_task_1"
+    ],
+    "valid": true,
+    "violations": [],
+    "score": 0.62
+  },
+  "timings_s": {
+    "texte_libre": 2.8,
+    "agent_et_rag": 3.3,
+    "decoupage": 24.7,
+    "tree_of_thoughts": 0.1,
+    "graphe_total": 28.1,
+    "total": 30.9
+  },
+  "checks": {
+    "violations": {},
+    "generated": true,
+    "tools_ok": true,
+    "rag_used": true,
+    "persona_ok": true,
+    "hitl_ok": true,
+    "free_text_ok": true,
+    "hard_ok": true,
+    "validator_agrees": true,
+    "coverage": 0.9411764705882353,
+    "minutes_by_subject": {
+      "2IACOGNIT_10_2-2": 270,
+      "2IAIASD_10_2CON-2": 240,
+      "2IAIASD_10_2DEEP-1": 420
+    },
+    "difficult_ratio": 0.7,
+    "days_before_exam": [
+      6.91,
+      6.88,
+      7.03,
+      5.82,
+      5.79,
+      5.95,
+      4.84,
+      3.76,
+      2.93,
+      2.85,
+      1.89,
+      0.93,
+      0.85,
+      0.09,
+      0.04,
+      0.01
+    ],
+    "period_share": {
+      "morning": 0.581,
+      "afternoon": 0.226,
+      "evening": 0.0
+    },
+    "multi_subject_day_rate": 0.25,
+    "free_text_detail": {
+      "sessions_on_text_constraints": 0,
+      "preferences_ok": true,
+      "difficult_ok": true
+    },
+    "success": true
+  }
+}

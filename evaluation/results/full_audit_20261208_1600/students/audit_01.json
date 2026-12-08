@@ -1,0 +1,94 @@
+{
+  "id": "audit_01",
+  "archetype": "deadline",
+  "calendar_mode": "complete_ics",
+  "free_text": "Je ne travaille pas entre 12h30 et 14h. Rien avant 10h s'il te plaît.",
+  "subjects": [
+    "2IACOGNIT_10_1-1",
+    "2IAIAIL_10_2-2"
+  ],
+  "extraction": {
+    "understood": [
+      "Indisponible tous les jours de 08:00 à 10:00.",
+      "Indisponible tous les jours de 12:30 à 14:00."
+    ],
+    "questions": [],
+    "translation": [],
+    "rejected": [],
+    "llm_constraints": 0,
+    "rule_constraints": 14
+  },
+  "understood_profile": {
+    "difficult": [
+      "2IACOGNIT_10_1-1"
+    ],
+    "preferred": []
+  },
+  "persona": "deadline_driven",
+  "error": "",
+  "trace": [
+    "JSON fallback: No module named 'sentence_transformers'",
+    "retrieve_academic_context",
+    "generate_study_schedule"
+  ],
+  "interrupt": true,
+  "written_before_approval": false,
+  "schedule": {
+    "sessions": [
+      {
+        "subject_id": "2IAIAIL_10_2-2",
+        "start": "2026-12-14T14:15:00+01:00",
+        "end": "2026-12-14T15:15:00+01:00"
+      },
+      {
+        "subject_id": "2IACOGNIT_10_1-1",
+        "start": "2026-12-20T20:00:00+01:00",
+        "end": "2026-12-20T21:00:00+01:00"
+      }
+    ],
+    "unscheduled": [],
+    "valid": true,
+    "violations": [],
+    "score": 0.8542
+  },
+  "timings_s": {
+    "texte_libre": 12.3,
+    "agent_et_rag": 3.8,
+    "decoupage": 0.0,
+    "tree_of_thoughts": 0.0,
+    "graphe_total": 3.8,
+    "total": 16.2
+  },
+  "checks": {
+    "violations": {},
+    "generated": true,
+    "tools_ok": true,
+    "rag_used": false,
+    "persona_ok": true,
+    "hitl_ok": true,
+    "free_text_ok": true,
+    "hard_ok": true,
+    "validator_agrees": true,
+    "coverage": 1.0,
+    "minutes_by_subject": {
+      "2IAIAIL_10_2-2": 60,
+      "2IACOGNIT_10_1-1": 60
+    },
+    "difficult_ratio": 1.0,
+    "days_before_exam": [
+      0.5
+    ],
+    "period_share": {
+      "morning": 0.0,
+      "afternoon": 0.5,
+      "evening": 0.5
+    },
+    "multi_subject_day_rate": 0.0,
+    "free_text_detail": {
+      "sessions_on_text_constraints": 0,
+      "preferences_ok": true,
+      "difficult_ok": true
+    },
+    "success": true
+  }
+}

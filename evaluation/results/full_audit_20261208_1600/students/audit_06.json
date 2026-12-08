@@ -1,0 +1,91 @@
+{
+  "id": "audit_06",
+  "archetype": "deadline",
+  "calendar_mode": "academic_ics",
+  "free_text": "Chaque mardi j'ai théâtre de 18h à 20h.",
+  "subjects": [
+    "2IA-8.2.1",
+    "2IA-8.3.3"
+  ],
+  "extraction": {
+    "understood": [
+      "Indisponible chaque mardi de 18:00 à 20:00."
+    ],
+    "questions": [],
+    "translation": [],
+    "rejected": [],
+    "llm_constraints": 0,
+    "rule_constraints": 1
+  },
+  "understood_profile": {
+    "difficult": [],
+    "preferred": []
+  },
+  "persona": "deadline_driven",
+  "error": "",
+  "trace": [
+    "JSON fallback: No module named 'sentence_transformers'",
+    "retrieve_academic_context",
+    "generate_study_schedule"
+  ],
+  "interrupt": true,
+  "written_before_approval": false,
+  "schedule": {
+    "sessions": [
+      {
+        "subject_id": "2IA-8.3.3",
+        "start": "2026-12-20T19:30:00+01:00",
+        "end": "2026-12-20T21:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.2.1",
+        "start": "2026-12-21T19:30:00+01:00",
+        "end": "2026-12-21T21:00:00+01:00"
+      }
+    ],
+    "unscheduled": [],
+    "valid": true,
+    "violations": [],
+    "score": 0.912
+  },
+  "timings_s": {
+    "texte_libre": 3.4,
+    "agent_et_rag": 3.7,
+    "decoupage": 0.0,
+    "tree_of_thoughts": 0.0,
+    "graphe_total": 3.7,
+    "total": 7.1
+  },
+  "checks": {
+    "violations": {},
+    "generated": true,
+    "tools_ok": true,
+    "rag_used": false,
+    "persona_ok": true,
+    "hitl_ok": true,
+    "free_text_ok": true,
+    "hard_ok": true,
+    "validator_agrees": true,
+    "coverage": 1.0,
+    "minutes_by_subject": {
+      "2IA-8.3.3": 90,
+      "2IA-8.2.1": 90
+    },
+    "days_before_exam": [
+      0.5,
+      0.5
+    ],
+    "period_share": {
+      "morning": 0.0,
+      "afternoon": 0.0,
+      "evening": 1.0
+    },
+    "multi_subject_day_rate": 0.0,
+    "free_text_detail": {
+      "sessions_on_text_constraints": 0,
+      "preferences_ok": true,
+      "difficult_ok": true
+    },
+    "success": true
+  }
+}

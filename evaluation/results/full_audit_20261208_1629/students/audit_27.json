@@ -1,0 +1,170 @@
+{
+  "id": "audit_27",
+  "archetype": "improvement",
+  "calendar_mode": "personal_ics",
+  "free_text": "",
+  "subjects": [
+    "2IA-8.2.1",
+    "2IA-8.3.2",
+    "2IA-8.3.3"
+  ],
+  "extraction": {
+    "understood": [],
+    "questions": [],
+    "translation": [],
+    "rejected": [],
+    "llm_constraints": 0,
+    "rule_constraints": 0
+  },
+  "understood_profile": {
+    "difficult": [
+      "2IA-8.2.1"
+    ],
+    "preferred": []
+  },
+  "persona": "improvement_focused",
+  "error": "",
+  "trace": [
+    "RAG:2IA-8.2.1:5 passages",
+    "RAG:2IA-8.3.2:5 passages",
+    "RAG:2IA-8.3.3:5 passages",
+    "retrieve_academic_context",
+    "generate_study_schedule"
+  ],
+  "interrupt": true,
+  "written_before_approval": false,
+  "schedule": {
+    "sessions": [
+      {
+        "subject_id": "2IA-8.2.1",
+        "start": "2027-01-04T08:00:00+01:00",
+        "end": "2027-01-04T09:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.3.3",
+        "start": "2027-01-04T09:15:00+01:00",
+        "end": "2027-01-04T09:45:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.3.3",
+        "start": "2027-01-04T14:15:00+01:00",
+        "end": "2027-01-04T15:15:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.2.1",
+        "start": "2027-01-05T08:00:00+01:00",
+        "end": "2027-01-05T09:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.3.3",
+        "start": "2027-01-05T09:15:00+01:00",
+        "end": "2027-01-05T09:45:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.3.3",
+        "start": "2027-01-05T13:15:00+01:00",
+        "end": "2027-01-05T14:15:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.2.1",
+        "start": "2027-01-06T08:00:00+01:00",
+        "end": "2027-01-06T09:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.3.3",
+        "start": "2027-01-06T09:15:00+01:00",
+        "end": "2027-01-06T10:45:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.2.1",
+        "start": "2027-01-07T08:00:00+01:00",
+        "end": "2027-01-07T08:30:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.3.3",
+        "start": "2027-01-07T08:45:00+01:00",
+        "end": "2027-01-07T10:15:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.2.1",
+        "start": "2027-01-08T08:00:00+01:00",
+        "end": "2027-01-08T08:30:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.3.3",
+        "start": "2027-01-08T08:45:00+01:00",
+        "end": "2027-01-08T10:15:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.3.2",
+        "start": "2027-01-09T08:00:00+01:00",
+        "end": "2027-01-09T08:30:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.3.2",
+        "start": "2027-01-09T08:45:00+01:00",
+        "end": "2027-01-09T09:45:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.3.2",
+        "start": "2027-01-09T10:00:00+01:00",
+        "end": "2027-01-09T11:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.3.2",
+        "start": "2027-01-10T08:00:00+01:00",
+        "end": "2027-01-10T09:30:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.3.2",
+        "start": "2027-01-10T12:15:00+01:00",
+        "end": "2027-01-10T13:15:00+01:00"
+      }
+    ],
+    "unscheduled": [],
+    "valid": true,
+    "violations": [],
+    "score": 0.7191
+  },
+  "timings_s": {
+    "texte_libre": 0.0,
+    "agent_et_rag": 3.4,
+    "decoupage": 26.6,
+    "tree_of_thoughts": 0.2,
+    "graphe_total": 30.2,
+    "total": 30.2
+  },
+  "checks": {
+    "violations": {},
+    "generated": true,
+    "tools_ok": true,
+    "rag_used": true,
+    "persona_ok": true,
+    "hitl_ok": true,
+    "hard_ok": true,
+    "validator_agrees": true,
+    "coverage": 1.0,
+    "minutes_by_subject": {
+      "2IA-8.2.1": 240,
+      "2IA-8.3.3": 450,
+      "2IA-8.3.2": 300
+    },
+    "difficult_ratio": 0.64,
+    "days_before_exam": [
+      9.97,
+      9.74,
+      8.97,
+      8.78,
+      7.93,
+      6.95,
+      5.95
+    ],
+    "period_share": {
+      "morning": 0.818,
+      "afternoon": 0.121,
+      "evening": 0.0
+    },
+    "multi_subject_day_rate": 0.714,
+    "success": true
+  }
+}

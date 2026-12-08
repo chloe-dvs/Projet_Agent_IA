@@ -1,0 +1,144 @@
+{
+  "id": "audit_23",
+  "archetype": "structured",
+  "calendar_mode": "personal_ics",
+  "free_text": "",
+  "subjects": [
+    "2IA-IL-9.4.1",
+    "2IA-9.5.1"
+  ],
+  "extraction": {
+    "understood": [],
+    "questions": [],
+    "translation": [],
+    "rejected": [],
+    "llm_constraints": 0,
+    "rule_constraints": 0
+  },
+  "understood_profile": {
+    "difficult": [],
+    "preferred": []
+  },
+  "persona": "structured",
+  "error": "",
+  "trace": [
+    "RAG:2IA-IL-9.4.1:5 passages",
+    "RAG:2IA-9.5.1:5 passages",
+    "retrieve_academic_context",
+    "generate_study_schedule"
+  ],
+  "interrupt": true,
+  "written_before_approval": false,
+  "schedule": {
+    "sessions": [
+      {
+        "subject_id": "2IA-9.5.1",
+        "start": "2027-01-04T10:15:00+01:00",
+        "end": "2027-01-04T11:45:00+01:00"
+      },
+      {
+        "subject_id": "2IA-9.5.1",
+        "start": "2027-01-05T13:15:00+01:00",
+        "end": "2027-01-05T14:45:00+01:00"
+      },
+      {
+        "subject_id": "2IA-9.5.1",
+        "start": "2027-01-06T09:00:00+01:00",
+        "end": "2027-01-06T10:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-9.5.1",
+        "start": "2027-01-07T13:15:00+01:00",
+        "end": "2027-01-07T14:15:00+01:00"
+      },
+      {
+        "subject_id": "2IA-9.5.1",
+        "start": "2027-01-08T13:15:00+01:00",
+        "end": "2027-01-08T14:15:00+01:00"
+      },
+      {
+        "subject_id": "2IA-9.5.1",
+        "start": "2027-01-09T09:00:00+01:00",
+        "end": "2027-01-09T10:30:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IL-9.4.1",
+        "start": "2027-01-10T09:00:00+01:00",
+        "end": "2027-01-10T10:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IL-9.4.1",
+        "start": "2027-01-10T10:15:00+01:00",
+        "end": "2027-01-10T11:45:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IL-9.4.1",
+        "start": "2027-01-11T10:15:00+01:00",
+        "end": "2027-01-11T11:15:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IL-9.4.1",
+        "start": "2027-01-11T11:30:00+01:00",
+        "end": "2027-01-11T12:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IL-9.4.1",
+        "start": "2027-01-12T13:15:00+01:00",
+        "end": "2027-01-12T14:15:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IL-9.4.1",
+        "start": "2027-01-13T11:15:00+01:00",
+        "end": "2027-01-13T12:15:00+01:00"
+      }
+    ],
+    "unscheduled": [],
+    "valid": true,
+    "violations": [],
+    "score": 0.8194
+  },
+  "timings_s": {
+    "texte_libre": 0.0,
+    "agent_et_rag": 3.5,
+    "decoupage": 19.4,
+    "tree_of_thoughts": 0.1,
+    "graphe_total": 23.0,
+    "total": 23.0
+  },
+  "checks": {
+    "violations": {},
+    "generated": true,
+    "tools_ok": true,
+    "rag_used": true,
+    "persona_ok": true,
+    "hitl_ok": true,
+    "hard_ok": true,
+    "validator_agrees": true,
+    "coverage": 1.0,
+    "minutes_by_subject": {
+      "2IA-9.5.1": 450,
+      "2IA-IL-9.4.1": 360
+    },
+    "days_before_exam": [
+      8.89,
+      7.76,
+      6.96,
+      5.78,
+      4.78,
+      3.94,
+      4.17,
+      4.09,
+      3.11,
+      3.08,
+      1.99,
+      1.07
+    ],
+    "period_share": {
+      "morning": 0.667,
+      "afternoon": 0.333,
+      "evening": 0.0
+    },
+    "multi_subject_day_rate": 0.0,
+    "success": true
+  }
+}

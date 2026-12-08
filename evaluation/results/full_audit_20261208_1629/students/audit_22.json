@@ -1,0 +1,153 @@
+{
+  "id": "audit_22",
+  "archetype": "improvement",
+  "calendar_mode": "academic_ics",
+  "free_text": "J'ai du mal en programmation c. Chaque vendredi j'ai théâtre de 19h à 21h.",
+  "subjects": [
+    "2IA-8.4.3",
+    "2IA-8.2.2"
+  ],
+  "extraction": {
+    "understood": [
+      "Indisponible chaque vendredi de 19:00 à 20:00.",
+      "Matière difficile : Programmation C."
+    ],
+    "questions": [],
+    "translation": [],
+    "rejected": [],
+    "llm_constraints": 0,
+    "rule_constraints": 2
+  },
+  "understood_profile": {
+    "difficult": [
+      "2IA-8.4.3",
+      "2IA-8.2.2"
+    ],
+    "preferred": []
+  },
+  "persona": "improvement_focused",
+  "error": "",
+  "trace": [
+    "RAG:2IA-8.4.3:5 passages",
+    "RAG:2IA-8.2.2:5 passages",
+    "retrieve_academic_context",
+    "generate_study_schedule"
+  ],
+  "interrupt": true,
+  "written_before_approval": false,
+  "schedule": {
+    "sessions": [
+      {
+        "subject_id": "2IA-8.2.2",
+        "start": "2026-12-14T12:15:00+01:00",
+        "end": "2026-12-14T13:45:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.2.2",
+        "start": "2026-12-14T14:00:00+01:00",
+        "end": "2026-12-14T15:30:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.2.2",
+        "start": "2026-12-15T11:15:00+01:00",
+        "end": "2026-12-15T12:45:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.2.2",
+        "start": "2026-12-15T13:00:00+01:00",
+        "end": "2026-12-15T14:30:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.2.2",
+        "start": "2026-12-16T10:15:00+01:00",
+        "end": "2026-12-16T11:45:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.4.3",
+        "start": "2026-12-16T12:00:00+01:00",
+        "end": "2026-12-16T13:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.4.3",
+        "start": "2026-12-16T13:15:00+01:00",
+        "end": "2026-12-16T13:45:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.4.3",
+        "start": "2026-12-17T11:15:00+01:00",
+        "end": "2026-12-17T11:45:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.4.3",
+        "start": "2026-12-17T12:00:00+01:00",
+        "end": "2026-12-17T13:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.4.3",
+        "start": "2026-12-17T13:15:00+01:00",
+        "end": "2026-12-17T14:15:00+01:00"
+      },
+      {
+        "subject_id": "2IA-8.4.3",
+        "start": "2026-12-17T14:30:00+01:00",
+        "end": "2026-12-17T15:00:00+01:00"
+      }
+    ],
+    "unscheduled": [
+      "2ia-8.4.3_task_5_p1",
+      "2ia-8.4.3_task_6"
+    ],
+    "valid": true,
+    "violations": [],
+    "score": 0.7016
+  },
+  "timings_s": {
+    "texte_libre": 3.1,
+    "agent_et_rag": 3.3,
+    "decoupage": 19.8,
+    "tree_of_thoughts": 0.0,
+    "graphe_total": 23.3,
+    "total": 26.4
+  },
+  "checks": {
+    "violations": {},
+    "generated": true,
+    "tools_ok": true,
+    "rag_used": true,
+    "persona_ok": true,
+    "hitl_ok": true,
+    "free_text_ok": true,
+    "hard_ok": true,
+    "validator_agrees": true,
+    "coverage": 0.8461538461538461,
+    "minutes_by_subject": {
+      "2IA-8.2.2": 450,
+      "2IA-8.4.3": 270
+    },
+    "days_before_exam": [
+      2.8,
+      2.73,
+      1.84,
+      1.77,
+      0.89,
+      1.83,
+      1.8,
+      0.89,
+      0.83,
+      0.78,
+      0.75
+    ],
+    "period_share": {
+      "morning": 0.292,
+      "afternoon": 0.417,
+      "evening": 0.0
+    },
+    "multi_subject_day_rate": 0.25,
+    "free_text_detail": {
+      "sessions_on_text_constraints": 0,
+      "preferences_ok": true,
+      "difficult_ok": true
+    },
+    "success": true
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "id": "audit_16",
+  "archetype": "deadline",
+  "calendar_mode": "table_only",
+  "free_text": "Je ne suis pas disponible le 4.",
+  "subjects": [
+    "2IACOGNIT_10_1-1",
+    "2IAIASD_10_1DEEP-1",
+    "2IAIASD_10_2DEEP-1",
+    "2IACOGNIT_10_1-3"
+  ],
+  "extraction": {
+    "understood": [
+      "Indisponible le lundi 04/01 toute la journée."
+    ],
+    "questions": [],
+    "translation": [],
+    "rejected": [],
+    "llm_constraints": 0,
+    "rule_constraints": 1
+  },
+  "understood_profile": {
+    "difficult": [
+      "2IAIASD_10_2DEEP-1"
+    ],
+    "preferred": []
+  },
+  "persona": "deadline_driven",
+  "error": "",
+  "trace": [
+    "JSON fallback: No module named 'sentence_transformers'",
+    "retrieve_academic_context",
+    "generate_study_schedule"
+  ],
+  "interrupt": true,
+  "written_before_approval": false,
+  "schedule": {
+    "sessions": [
+      {
+        "subject_id": "2IAIASD_10_2DEEP-1",
+        "start": "2027-01-05T09:00:00+01:00",
+        "end": "2027-01-05T10:00:00+01:00"
+      },
+      {
+        "subject_id": "2IACOGNIT_10_1-1",
+        "start": "2027-01-06T11:15:00+01:00",
+        "end": "2027-01-06T12:15:00+01:00"
+      },
+      {
+        "subject_id": "2IAIASD_10_1DEEP-1",
+        "start": "2027-01-07T12:15:00+01:00",
+        "end": "2027-01-07T13:15:00+01:00"
+      },
+      {
+        "subject_id": "2IACOGNIT_10_1-3",
+        "start": "2027-01-11T12:45:00+01:00",
+        "end": "2027-01-11T13:45:00+01:00"
+      }
+    ],
+    "unscheduled": [],
+    "valid": true,
+    "violations": [],
+    "score": 0.7977
+  },
+  "timings_s": {
+    "texte_libre": 3.2,
+    "agent_et_rag": 3.8,
+    "decoupage": 0.0,
+    "tree_of_thoughts": 0.0,
+    "graphe_total": 3.8,
+    "total": 7.1
+  },
+  "checks": {
+    "violations": {},
+    "generated": true,
+    "tools_ok": true,
+    "rag_used": false,
+    "persona_ok": true,
+    "hitl_ok": true,
+    "free_text_ok": true,
+    "hard_ok": true,
+    "validator_agrees": true,
+    "coverage": 1.0,
+    "minutes_by_subject": {
+      "2IAIASD_10_2DEEP-1": 60,
+      "2IACOGNIT_10_1-1": 60,
+      "2IAIASD_10_1DEEP-1": 60,
+      "2IACOGNIT_10_1-3": 60
+    },
+    "difficult_ratio": 1.0,
+    "days_before_exam": [
+      0.01
+    ],
+    "period_share": {
+      "morning": 0.5,
+      "afternoon": 0.0,
+      "evening": 0.0
+    },
+    "multi_subject_day_rate": 0.0,
+    "free_text_detail": {
+      "sessions_on_text_constraints": 0,
+      "preferences_ok": true,
+      "difficult_ok": true
+    },
+    "success": true
+  }
+}

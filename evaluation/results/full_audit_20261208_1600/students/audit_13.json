@@ -1,0 +1,106 @@
+{
+  "id": "audit_13",
+  "archetype": "structured",
+  "calendar_mode": "complete_ics",
+  "free_text": "Chaque mardi j'ai entraînement de 19h à 21h. Je ne suis pas disponible le 4.",
+  "subjects": [
+    "2IA-IL-9.4.1",
+    "2IA-IL-9.4.2",
+    "2IA-IASD-9.4.2",
+    "2IA-IASD-9.6.2"
+  ],
+  "extraction": {
+    "understood": [
+      "Indisponible chaque mardi de 19:00 à 21:00 (entrainement).",
+      "Indisponible le lundi 04/01 toute la journée."
+    ],
+    "questions": [],
+    "translation": [],
+    "rejected": [],
+    "llm_constraints": 0,
+    "rule_constraints": 2
+  },
+  "understood_profile": {
+    "difficult": [],
+    "preferred": []
+  },
+  "persona": "structured",
+  "error": "",
+  "trace": [
+    "JSON fallback: No module named 'sentence_transformers'",
+    "retrieve_academic_context",
+    "generate_study_schedule"
+  ],
+  "interrupt": true,
+  "written_before_approval": false,
+  "schedule": {
+    "sessions": [
+      {
+        "subject_id": "2IA-IL-9.4.1",
+        "start": "2027-01-05T08:00:00+01:00",
+        "end": "2027-01-05T10:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IASD-9.4.2",
+        "start": "2027-01-06T08:00:00+01:00",
+        "end": "2027-01-06T10:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IASD-9.6.2",
+        "start": "2027-01-07T08:00:00+01:00",
+        "end": "2027-01-07T10:00:00+01:00"
+      },
+      {
+        "subject_id": "2IA-IL-9.4.2",
+        "start": "2027-01-08T08:00:00+01:00",
+        "end": "2027-01-08T10:00:00+01:00"
+      }
+    ],
+    "unscheduled": [],
+    "valid": true,
+    "violations": [],
+    "score": 0.8842
+  },
+  "timings_s": {
+    "texte_libre": 2.9,
+    "agent_et_rag": 3.7,
+    "decoupage": 0.0,
+    "tree_of_thoughts": 0.0,
+    "graphe_total": 3.8,
+    "total": 6.7
+  },
+  "checks": {
+    "violations": {},
+    "generated": true,
+    "tools_ok": true,
+    "rag_used": false,
+    "persona_ok": true,
+    "hitl_ok": true,
+    "free_text_ok": true,
+    "hard_ok": true,
+    "validator_agrees": true,
+    "coverage": 1.0,
+    "minutes_by_subject": {
+      "2IA-IL-9.4.1": 120,
+      "2IA-IASD-9.4.2": 120,
+      "2IA-IASD-9.6.2": 120,
+      "2IA-IL-9.4.2": 120
+    },
+    "days_before_exam": [
+      6.96,
+      6.17
+    ],
+    "period_share": {
+      "morning": 1.0,
+      "afternoon": 0.0,
+      "evening": 0.0
+    },
+    "multi_subject_day_rate": 0.0,
+    "free_text_detail": {
+      "sessions_on_text_constraints": 0,
+      "preferences_ok": true,
+      "difficult_ok": true
+    },
+    "success": true
+  }
+}

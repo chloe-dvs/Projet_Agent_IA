@@ -1,0 +1,102 @@
+{
+  "id": "audit_08",
+  "archetype": "structured",
+  "calendar_mode": "table_only",
+  "free_text": "Rien avant 10h s'il te plaît.",
+  "subjects": [
+    "2IAIASD_10_2CON-2",
+    "2IAIASD_10_2DEEP-1",
+    "2IACOGNIT_10_2-2"
+  ],
+  "extraction": {
+    "understood": [
+      "Indisponible tous les jours de 08:00 à 10:00."
+    ],
+    "questions": [],
+    "translation": [],
+    "rejected": [],
+    "llm_constraints": 0,
+    "rule_constraints": 7
+  },
+  "understood_profile": {
+    "difficult": [
+      "2IAIASD_10_2CON-2"
+    ],
+    "preferred": []
+  },
+  "persona": "structured",
+  "error": "",
+  "trace": [
+    "JSON fallback: No module named 'sentence_transformers'",
+    "retrieve_academic_context",
+    "generate_study_schedule"
+  ],
+  "interrupt": true,
+  "written_before_approval": false,
+  "schedule": {
+    "sessions": [
+      {
+        "subject_id": "2IAIASD_10_2CON-2",
+        "start": "2026-12-14T10:15:00+01:00",
+        "end": "2026-12-14T11:45:00+01:00"
+      },
+      {
+        "subject_id": "2IACOGNIT_10_2-2",
+        "start": "2026-12-15T12:15:00+01:00",
+        "end": "2026-12-15T13:45:00+01:00"
+      },
+      {
+        "subject_id": "2IAIASD_10_2DEEP-1",
+        "start": "2026-12-16T11:15:00+01:00",
+        "end": "2026-12-16T12:45:00+01:00"
+      }
+    ],
+    "unscheduled": [],
+    "valid": true,
+    "violations": [],
+    "score": 0.8802
+  },
+  "timings_s": {
+    "texte_libre": 3.0,
+    "agent_et_rag": 3.7,
+    "decoupage": 0.0,
+    "tree_of_thoughts": 0.0,
+    "graphe_total": 3.7,
+    "total": 6.8
+  },
+  "checks": {
+    "violations": {},
+    "generated": true,
+    "tools_ok": true,
+    "rag_used": false,
+    "persona_ok": true,
+    "hitl_ok": true,
+    "free_text_ok": true,
+    "hard_ok": true,
+    "validator_agrees": true,
+    "coverage": 1.0,
+    "minutes_by_subject": {
+      "2IAIASD_10_2CON-2": 90,
+      "2IACOGNIT_10_2-2": 90,
+      "2IAIASD_10_2DEEP-1": 90
+    },
+    "difficult_ratio": 1.0,
+    "days_before_exam": [
+      7.09,
+      5.8,
+      4.84
+    ],
+    "period_share": {
+      "morning": 0.667,
+      "afternoon": 0.0,
+      "evening": 0.0
+    },
+    "multi_subject_day_rate": 0.0,
+    "free_text_detail": {
+      "sessions_on_text_constraints": 0,
+      "preferences_ok": true,
+      "difficult_ok": true
+    },
+    "success": true
+  }
+}
