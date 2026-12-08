@@ -164,7 +164,7 @@ Le matching est déterministe : les réponses au questionnaire (de 1 à 5), la p
 
 Ces poids sont des choix heuristiques de conception, non des paramètres appris ni des valeurs validées scientifiquement.
 
-## 6. P3 — Moteur intelligent de planification (Chloé DESLAVIGNES)
+## 6. P3 — Moteur intelligent de planification (Chloé DESVIGNES)
 
 ### 6.1 Calcul des créneaux
 
