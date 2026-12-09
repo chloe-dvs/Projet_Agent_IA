@@ -1,5 +1,6 @@
 import logging
 import re
+import time
 from collections import defaultdict
 from datetime import timedelta
 from uuid import uuid4
@@ -14,6 +15,7 @@ from src.personas.matching import match_persona, derive_style
 from src.tools.preference_tools import validate_preferences, extract_preferences
 from src.graphs.planning_graph import build_graph
 from src.tools.export_tools import export_ics
+from src.utils.metrics import constraint_violation_rate, task_completion_rate, tool_calling_accuracy
 from pydantic import ValidationError
 from src.ui.preferences_form import render_preferences_form, rows_to_unavailability, save_calendar_file, format_validation_error
 
@@ -113,6 +115,7 @@ if st.button('Générer un planning', type='primary'):
         st.session_state.config = config
         # Génération en flux : les étapes remontent via report_progress (src/progress.py)
         final_state = None
+        started = time.perf_counter()
         for mode, chunk in graph.stream({'profile': profile, 'academic': academic}, config,
                                         stream_mode=['custom', 'values']):
             if mode == 'custom' and 'progress' in chunk:
@@ -120,6 +123,7 @@ if st.button('Générer un planning', type='primary'):
             elif mode == 'values':
                 final_state = chunk
         progress.empty()
+        st.session_state.execution_time = time.perf_counter() - started
         st.session_state.result = final_state
         st.session_state.input_snapshot = {'start': start, 'end': end}
     except ValidationError as exc:
@@ -172,6 +176,14 @@ elif result:
         c.metric('Temps de révision', duration_label(total))
         d.metric('Séances', len(sessions))
         st.caption(PERSONAS.get(profile.persona.name, '') + ' Le score évalue le planning, pas votre niveau de maîtrise.')
+        st.markdown('**Métriques d’évaluation du planning**')
+        m1, m2, m3 = st.columns(3)
+        m1.metric('CVR — Faisabilité', f"{constraint_violation_rate(schedule, profile.preferences, result['academic'].exams):.1f} %",
+                  help='Contrôles échoués / contrôles effectués × 100 · cible : 0 %')
+        m2.metric('TCR — Complétude', f'{task_completion_rate(schedule):.1f} %',
+                  help='Tâches planifiées / tâches demandées × 100 · cible : 100 % si possible')
+        m3.metric('PQS — Personnalisation', f'{schedule.score:.2f}',
+                  help='C × (0,35 + 0,65 × Q) : couverture × qualité selon le persona · cible : proche de 1')
         if schedule.unscheduled_tasks:
             st.warning(f'{len(schedule.unscheduled_tasks)} tâche(s) non planifiée(s).')
             with st.expander('Tâches non planifiées'):
@@ -252,6 +264,12 @@ elif result:
         else:
             st.info('Aucun planning approuvable. Modifiez le formulaire et régénérez.')
         with st.expander('Observabilité de l’agent — détails techniques'):
+            t1, t2 = st.columns(2)
+            t1.metric('Tool Calling Accuracy', f"{tool_calling_accuracy(result.get('trace', [])):.0f} %",
+                      help='Appels attendus, dans l’ordre / appels de tools effectués × 100')
+            if st.session_state.get('execution_time') is not None:
+                t2.metric('Execution Time', f"{st.session_state.execution_time:.1f} s",
+                          help='Durée de génération du planning (graphe complet)')
             st.write('Trace RAG et appels de tools')
             st.json(result.get('trace', []))
             st.write('Validation', schedule.validation.model_dump(mode='json'))
